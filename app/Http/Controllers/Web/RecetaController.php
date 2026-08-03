@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\GastoFijo;
 use App\Models\Material;
+use App\Models\Preparacion;
 use App\Models\Receta;
 use App\Models\Ingrediente;
 use Illuminate\Http\Request;
@@ -38,12 +39,17 @@ class RecetaController extends Controller
             ->orderBy('nombre')
             ->get();
 
+        $preparaciones = Preparacion::where('user_id', $request->user()->id)
+            ->activas()
+            ->orderBy('nombre')
+            ->get();
+
         $overhead = GastoFijo::overheadPorProducto($request->user()->id);
         $totalGastosFijos = GastoFijo::totalMensual($request->user()->id);
         $productosEstimados = $request->user()->productos_mensuales_estimados ?? 50;
         $costoHoraCocina = $request->user()->costo_hora_cocina ?? 0;
 
-        return view('recetas.create', compact('ingredientes', 'materiales', 'overhead', 'totalGastosFijos', 'productosEstimados', 'costoHoraCocina'));
+        return view('recetas.create', compact('ingredientes', 'materiales', 'preparaciones', 'overhead', 'totalGastosFijos', 'productosEstimados', 'costoHoraCocina'));
     }
 
     public function store(Request $request)
@@ -62,6 +68,7 @@ class RecetaController extends Controller
             'precio_venta' => 'required|numeric|min:0',
             'ingredientes_data' => 'required|string',
             'pasos_data' => 'nullable|string',
+            'preparaciones_data' => 'nullable|string',
         ]);
 
         return DB::transaction(function () use ($request) {
@@ -72,6 +79,11 @@ class RecetaController extends Controller
                 return !empty($item['ingrediente_id']) && !empty($item['cantidad']);
             });
 
+            $preparacionesData = json_decode($request->preparaciones_data ?? '[]', true) ?? [];
+            $preparacionesData = array_filter($preparacionesData, fn($item) =>
+                !empty($item['preparacion_id']) && is_numeric($item['cantidad']) && $item['cantidad'] > 0
+            );
+
             $costoIngredientes = 0;
             foreach ($ingredientesData as $item) {
                 $ingrediente = Ingrediente::find($item['ingrediente_id']);
@@ -80,10 +92,17 @@ class RecetaController extends Controller
                 $costoIngredientes += $costoUnitario * $item['cantidad'];
             }
 
+            $costoPreparaciones = 0;
+            foreach ($preparacionesData as $item) {
+                $preparacion = Preparacion::find($item['preparacion_id']);
+                if (!$preparacion) continue;
+                $costoPreparaciones += $preparacion->calcularCostoUsado((float) $item['cantidad']);
+            }
+
             $costoManoObra = $request->costo_mano_obra ?? 0;
             $costoServicios = $request->costo_servicios ?? 0;
             $costoOtros = $request->costo_otros ?? 0;
-            $costoTotal = $costoIngredientes + $costoManoObra + $costoServicios + $costoOtros;
+            $costoTotal = $costoIngredientes + $costoPreparaciones + $costoManoObra + $costoServicios + $costoOtros;
 
             $imagenPath = null;
             if ($request->hasFile('imagen')) {
@@ -136,6 +155,17 @@ class RecetaController extends Controller
                 ]);
             }
 
+            foreach ($preparacionesData as $item) {
+                $preparacion = Preparacion::find($item['preparacion_id']);
+                if (!$preparacion) continue;
+                $costo = $preparacion->calcularCostoUsado((float) $item['cantidad']);
+                $receta->preparaciones()->attach($item['preparacion_id'], [
+                    'cantidad' => $item['cantidad'],
+                    'unidad'   => $preparacion->rendimiento_unidad,
+                    'costo'    => $costo,
+                ]);
+            }
+
             $pasosData = array_filter($pasosData, fn($paso) => !empty($paso['descripcion']));
             foreach (array_values($pasosData) as $index => $paso) {
                 $receta->pasos()->create([
@@ -153,7 +183,7 @@ class RecetaController extends Controller
     public function show(Receta $receta)
     {
         $this->authorize('view', $receta);
-        $receta->load(['ingredientes', 'pasos']);
+        $receta->load(['ingredientes', 'pasos', 'materiales', 'preparaciones']);
         return view('recetas.show', compact('receta'));
     }
 
@@ -173,14 +203,19 @@ class RecetaController extends Controller
             ->orderBy('nombre')
             ->get();
 
-        $receta->load(['ingredientes', 'pasos', 'materiales']);
-        
+        $preparaciones = Preparacion::where('user_id', $request->user()->id)
+            ->activas()
+            ->orderBy('nombre')
+            ->get();
+
+        $receta->load(['ingredientes', 'pasos', 'materiales', 'preparaciones']);
+
         $overhead = GastoFijo::overheadPorProducto($request->user()->id);
         $totalGastosFijos = GastoFijo::totalMensual($request->user()->id);
         $productosEstimados = $request->user()->productos_mensuales_estimados ?? 50;
         $costoHoraCocina = $request->user()->costo_hora_cocina ?? 0;
-        
-        return view('recetas.edit', compact('receta', 'ingredientes', 'materiales', 'overhead', 'totalGastosFijos', 'productosEstimados', 'costoHoraCocina'));
+
+        return view('recetas.edit', compact('receta', 'ingredientes', 'materiales', 'preparaciones', 'overhead', 'totalGastosFijos', 'productosEstimados', 'costoHoraCocina'));
     }
 
     public function update(Request $request, Receta $receta)
@@ -201,6 +236,7 @@ class RecetaController extends Controller
             'precio_venta' => 'required|numeric|min:0',
             'ingredientes_data' => 'required|string',
             'pasos_data' => 'nullable|string',
+            'preparaciones_data' => 'nullable|string',
         ]);
 
         return DB::transaction(function () use ($request, $receta) {
@@ -211,6 +247,11 @@ class RecetaController extends Controller
                 return !empty($item['ingrediente_id']) && !empty($item['cantidad']);
             });
 
+            $preparacionesData = json_decode($request->preparaciones_data ?? '[]', true) ?? [];
+            $preparacionesData = array_filter($preparacionesData, fn($item) =>
+                !empty($item['preparacion_id']) && is_numeric($item['cantidad']) && $item['cantidad'] > 0
+            );
+
             $costoIngredientes = 0;
             foreach ($ingredientesData as $item) {
                 $ingrediente = Ingrediente::find($item['ingrediente_id']);
@@ -219,10 +260,17 @@ class RecetaController extends Controller
                 $costoIngredientes += $costoUnitario * $item['cantidad'];
             }
 
+            $costoPreparaciones = 0;
+            foreach ($preparacionesData as $item) {
+                $preparacion = Preparacion::find($item['preparacion_id']);
+                if (!$preparacion) continue;
+                $costoPreparaciones += $preparacion->calcularCostoUsado((float) $item['cantidad']);
+            }
+
             $costoManoObra = $request->costo_mano_obra ?? 0;
             $costoServicios = $request->costo_servicios ?? 0;
             $costoOtros = $request->costo_otros ?? 0;
-            $costoTotal = $costoIngredientes + $costoManoObra + $costoServicios + $costoOtros;
+            $costoTotal = $costoIngredientes + $costoPreparaciones + $costoManoObra + $costoServicios + $costoOtros;
 
             $imagenPath = $receta->getRawOriginal('imagen');
 
@@ -284,6 +332,18 @@ class RecetaController extends Controller
                 $receta->materiales()->attach($item['material_id'], [
                     'cantidad' => $item['cantidad'],
                     'costo_unitario' => $material->costo,
+                ]);
+            }
+
+            $receta->preparaciones()->detach();
+            foreach ($preparacionesData as $item) {
+                $preparacion = Preparacion::find($item['preparacion_id']);
+                if (!$preparacion) continue;
+                $costo = $preparacion->calcularCostoUsado((float) $item['cantidad']);
+                $receta->preparaciones()->attach($item['preparacion_id'], [
+                    'cantidad' => $item['cantidad'],
+                    'unidad'   => $preparacion->rendimiento_unidad,
+                    'costo'    => $costo,
                 ]);
             }
 
