@@ -50,7 +50,9 @@ class PreparacionController extends Controller
 
             $costoTotal = 0;
             foreach ($ingredientesData as $item) {
-                $ingrediente = Ingrediente::find($item['ingrediente_id']);
+                $ingrediente = Ingrediente::where('id', $item['ingrediente_id'])
+                    ->where('user_id', $request->user()->id)
+                    ->first();
                 if (!$ingrediente) continue;
                 $costoUnitario = $ingrediente->getCostoConvertido($item['unidad']) ?? $ingrediente->costo_base;
                 $costoTotal += $costoUnitario * $item['cantidad'];
@@ -66,7 +68,9 @@ class PreparacionController extends Controller
             ]);
 
             foreach ($ingredientesData as $item) {
-                $ingrediente = Ingrediente::find($item['ingrediente_id']);
+                $ingrediente = Ingrediente::where('id', $item['ingrediente_id'])
+                    ->where('user_id', $request->user()->id)
+                    ->first();
                 if (!$ingrediente) continue;
                 $costoUnitario = $ingrediente->getCostoConvertido($item['unidad']) ?? $ingrediente->costo_base;
                 $preparacion->ingredientes()->attach($item['ingrediente_id'], [
@@ -123,7 +127,9 @@ class PreparacionController extends Controller
 
             $costoTotal = 0;
             foreach ($ingredientesData as $item) {
-                $ingrediente = Ingrediente::find($item['ingrediente_id']);
+                $ingrediente = Ingrediente::where('id', $item['ingrediente_id'])
+                    ->where('user_id', $request->user()->id)
+                    ->first();
                 if (!$ingrediente) continue;
                 $costoUnitario = $ingrediente->getCostoConvertido($item['unidad']) ?? $ingrediente->costo_base;
                 $costoTotal += $costoUnitario * $item['cantidad'];
@@ -139,7 +145,9 @@ class PreparacionController extends Controller
 
             $preparacion->ingredientes()->detach();
             foreach ($ingredientesData as $item) {
-                $ingrediente = Ingrediente::find($item['ingrediente_id']);
+                $ingrediente = Ingrediente::where('id', $item['ingrediente_id'])
+                    ->where('user_id', $request->user()->id)
+                    ->first();
                 if (!$ingrediente) continue;
                 $costoUnitario = $ingrediente->getCostoConvertido($item['unidad']) ?? $ingrediente->costo_base;
                 $preparacion->ingredientes()->attach($item['ingrediente_id'], [

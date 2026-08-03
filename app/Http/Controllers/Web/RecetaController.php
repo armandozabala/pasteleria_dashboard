@@ -94,7 +94,9 @@ class RecetaController extends Controller
 
             $costoPreparaciones = 0;
             foreach ($preparacionesData as $item) {
-                $preparacion = Preparacion::find($item['preparacion_id']);
+                $preparacion = Preparacion::where('id', $item['preparacion_id'])
+                    ->where('user_id', $request->user()->id)
+                    ->first();
                 if (!$preparacion) continue;
                 $costoPreparaciones += $preparacion->calcularCostoUsado((float) $item['cantidad']);
             }
@@ -156,7 +158,9 @@ class RecetaController extends Controller
             }
 
             foreach ($preparacionesData as $item) {
-                $preparacion = Preparacion::find($item['preparacion_id']);
+                $preparacion = Preparacion::where('id', $item['preparacion_id'])
+                    ->where('user_id', $request->user()->id)
+                    ->first();
                 if (!$preparacion) continue;
                 $costo = $preparacion->calcularCostoUsado((float) $item['cantidad']);
                 $receta->preparaciones()->attach($item['preparacion_id'], [
@@ -262,7 +266,9 @@ class RecetaController extends Controller
 
             $costoPreparaciones = 0;
             foreach ($preparacionesData as $item) {
-                $preparacion = Preparacion::find($item['preparacion_id']);
+                $preparacion = Preparacion::where('id', $item['preparacion_id'])
+                    ->where('user_id', $request->user()->id)
+                    ->first();
                 if (!$preparacion) continue;
                 $costoPreparaciones += $preparacion->calcularCostoUsado((float) $item['cantidad']);
             }
@@ -337,7 +343,9 @@ class RecetaController extends Controller
 
             $receta->preparaciones()->detach();
             foreach ($preparacionesData as $item) {
-                $preparacion = Preparacion::find($item['preparacion_id']);
+                $preparacion = Preparacion::where('id', $item['preparacion_id'])
+                    ->where('user_id', $request->user()->id)
+                    ->first();
                 if (!$preparacion) continue;
                 $costo = $preparacion->calcularCostoUsado((float) $item['cantidad']);
                 $receta->preparaciones()->attach($item['preparacion_id'], [
