@@ -67,4 +67,28 @@ class Preparacion extends Model
         if ($rendimiento <= 0) return 0;
         return ($cantidadUsada / $rendimiento) * $costo;
     }
+
+    public function calcularCostoUsadoConUnidad(float $cantidadUsada, string $unidadUsada): float
+    {
+        $aBase = [
+            'g' => 1, 'gr' => 1, 'gramo' => 1, 'gramos' => 1,
+            'kg' => 1000, 'kilo' => 1000, 'kilos' => 1000, 'kilogramo' => 1000, 'kilogramos' => 1000,
+            'mg' => 0.001,
+            'ml' => 1, 'cc' => 1,
+            'l' => 1000, 'lt' => 1000, 'litro' => 1000, 'litros' => 1000,
+        ];
+
+        $rendimiento    = (float) ($this->attributes['rendimiento_cantidad'] ?? 1);
+        $unidadRend     = strtolower(trim($this->attributes['rendimiento_unidad'] ?? ''));
+        $costo          = (float) ($this->attributes['costo_total'] ?? 0);
+
+        $factorUsada    = $aBase[strtolower(trim($unidadUsada))] ?? 1;
+        $factorRend     = $aBase[$unidadRend] ?? 1;
+
+        $cantidadBase   = $cantidadUsada * $factorUsada;
+        $rendimientoBase = $rendimiento * $factorRend;
+
+        if ($rendimientoBase <= 0) return 0;
+        return ($cantidadBase / $rendimientoBase) * $costo;
+    }
 }

@@ -98,7 +98,8 @@ class RecetaController extends Controller
                     ->where('user_id', $request->user()->id)
                     ->first();
                 if (!$preparacion) continue;
-                $costoPreparaciones += $preparacion->calcularCostoUsado((float) $item['cantidad']);
+                $unidadUsada = $item['unidad'] ?? $preparacion->rendimiento_unidad;
+                $costoPreparaciones += $preparacion->calcularCostoUsadoConUnidad((float) $item['cantidad'], $unidadUsada);
             }
 
             $costoManoObra = $request->costo_mano_obra ?? 0;
@@ -111,8 +112,8 @@ class RecetaController extends Controller
                 $imagenPath = 'uploads/' . $request->file('imagen')->store('recetas', 'uploads');
             }
 
-            $margenGanancia = $request->precio_venta > 0 
-                ? (($request->precio_venta - $costoTotal) / $request->precio_venta) * 100 
+            $margenGanancia = $request->precio_venta > 0
+                ? (($request->precio_venta - $costoTotal) / $request->precio_venta) * 100
                 : 0;
 
             $receta = Receta::create([
@@ -162,10 +163,11 @@ class RecetaController extends Controller
                     ->where('user_id', $request->user()->id)
                     ->first();
                 if (!$preparacion) continue;
-                $costo = $preparacion->calcularCostoUsado((float) $item['cantidad']);
+                $unidadUsada = $item['unidad'] ?? $preparacion->rendimiento_unidad;
+                $costo = $preparacion->calcularCostoUsadoConUnidad((float) $item['cantidad'], $unidadUsada);
                 $receta->preparaciones()->attach($item['preparacion_id'], [
                     'cantidad' => $item['cantidad'],
-                    'unidad'   => $preparacion->rendimiento_unidad,
+                    'unidad'   => $unidadUsada,
                     'costo'    => $costo,
                 ]);
             }
@@ -270,7 +272,8 @@ class RecetaController extends Controller
                     ->where('user_id', $request->user()->id)
                     ->first();
                 if (!$preparacion) continue;
-                $costoPreparaciones += $preparacion->calcularCostoUsado((float) $item['cantidad']);
+                $unidadUsada = $item['unidad'] ?? $preparacion->rendimiento_unidad;
+                $costoPreparaciones += $preparacion->calcularCostoUsadoConUnidad((float) $item['cantidad'], $unidadUsada);
             }
 
             $costoManoObra = $request->costo_mano_obra ?? 0;
@@ -347,10 +350,11 @@ class RecetaController extends Controller
                     ->where('user_id', $request->user()->id)
                     ->first();
                 if (!$preparacion) continue;
-                $costo = $preparacion->calcularCostoUsado((float) $item['cantidad']);
+                $unidadUsada = $item['unidad'] ?? $preparacion->rendimiento_unidad;
+                $costo = $preparacion->calcularCostoUsadoConUnidad((float) $item['cantidad'], $unidadUsada);
                 $receta->preparaciones()->attach($item['preparacion_id'], [
                     'cantidad' => $item['cantidad'],
-                    'unidad'   => $preparacion->rendimiento_unidad,
+                    'unidad'   => $unidadUsada,
                     'costo'    => $costo,
                 ]);
             }

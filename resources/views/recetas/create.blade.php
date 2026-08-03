@@ -293,7 +293,9 @@
                                         {{-- Selector --}}
                                         <div>
                                             <label class="form-label text-xs">Preparación</label>
-                                            <select x-model="item.preparacion_id" class="form-select">
+                                            <select x-model="item.preparacion_id"
+                                                    @change="onPreparacionChange(index)"
+                                                    class="form-select">
                                                 <option value="">-- Seleccioná una preparación --</option>
                                                 <template x-for="prep in preparaciones" :key="prep.id">
                                                     <option :value="prep.id" x-text="prep.nombre"></option>
@@ -322,23 +324,23 @@
                                             </div>
                                         </template>
 
-                                        {{-- Cantidad a usar --}}
+                                        {{-- Cantidad + unidad --}}
                                         <template x-if="item.preparacion_id">
                                             <div>
-                                                <label class="form-label text-xs">¿Cuánto usás de esta preparación?</label>
+                                                <label class="form-label text-xs">¿Cuánto usás?</label>
                                                 <div class="flex items-center gap-2">
                                                     <input type="number" x-model="item.cantidad" step="0.001" min="0"
                                                            class="form-input flex-1" placeholder="0">
-                                                    <span class="text-sm font-medium text-gray-600 flex-shrink-0"
-                                                          x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span>
-                                                    <span class="text-xs text-gray-400 flex-shrink-0"
-                                                          x-show="item.cantidad > 0"
-                                                          x-text="'de ' + parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) + ' total'"></span>
+                                                    <select x-model="item.unidad" class="form-select w-20 flex-shrink-0">
+                                                        <template x-for="u in getUnidadesCompatibles(getPreparacion(item.preparacion_id)?.rendimiento_unidad)" :key="u">
+                                                            <option :value="u" x-text="u"></option>
+                                                        </template>
+                                                    </select>
                                                 </div>
                                                 <div class="mt-1.5 flex items-center justify-between">
                                                     <span class="text-xs text-gray-400"
-                                                          x-show="item.cantidad > 0 && parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) > 0"
-                                                          x-text="((parseFloat(item.cantidad) / parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad)) * 100).toFixed(1) + '% del lote'"></span>
+                                                          x-show="item.cantidad > 0"
+                                                          x-text="getPorcentajeLote(index) + '% del lote'"></span>
                                                     <p class="text-xs text-violet-700 font-mono font-semibold ml-auto"
                                                        x-show="item.cantidad > 0"
                                                        x-text="'Costo: $' + formatMoney(calcularCostoPreparacion(index))"></p>
@@ -1067,8 +1069,16 @@
                     return total;
                 },
                 
+                prepABase: {
+                    'g':1,'gr':1,'gramo':1,'gramos':1,
+                    'kg':1000,'kilo':1000,'kilos':1000,'kilogramo':1000,'kilogramos':1000,
+                    'mg':0.001,
+                    'ml':1,'cc':1,
+                    'l':1000,'lt':1000,'litro':1000,'litros':1000,
+                },
+
                 addPreparacion() {
-                    this.selectedPreparaciones.push({ preparacion_id: '', cantidad: '' });
+                    this.selectedPreparaciones.push({ preparacion_id: '', cantidad: '', unidad: '' });
                 },
 
                 removePreparacion(index) {
@@ -1079,12 +1089,44 @@
                     return this.preparaciones.find(p => p.id == id) ?? null;
                 },
 
+                onPreparacionChange(index) {
+                    const prep = this.getPreparacion(this.selectedPreparaciones[index].preparacion_id);
+                    this.selectedPreparaciones[index].unidad = prep ? prep.rendimiento_unidad : '';
+                },
+
+                getUnidadesCompatibles(rendimientoUnidad) {
+                    const u = (rendimientoUnidad || '').toLowerCase();
+                    const pesos = ['g','gr','gramo','gramos','kg','kilo','kilos','kilogramo','kilogramos','mg'];
+                    const vol   = ['ml','cc','l','lt','litro','litros'];
+                    if (pesos.includes(u)) return ['g', 'kg'];
+                    if (vol.includes(u))  return ['ml', 'l'];
+                    return [rendimientoUnidad];
+                },
+
                 calcularCostoPreparacion(index) {
                     const item = this.selectedPreparaciones[index];
                     if (!item.preparacion_id || !item.cantidad) return 0;
                     const prep = this.getPreparacion(item.preparacion_id);
-                    if (!prep || parseFloat(prep.rendimiento_cantidad) <= 0) return 0;
-                    return (parseFloat(item.cantidad) / parseFloat(prep.rendimiento_cantidad)) * parseFloat(prep.costo_total);
+                    if (!prep) return 0;
+                    const fUsada = this.prepABase[(item.unidad || '').toLowerCase()] ?? 1;
+                    const fRend  = this.prepABase[(prep.rendimiento_unidad || '').toLowerCase()] ?? 1;
+                    const cantBase = parseFloat(item.cantidad) * fUsada;
+                    const rendBase = parseFloat(prep.rendimiento_cantidad) * fRend;
+                    if (rendBase <= 0) return 0;
+                    return (cantBase / rendBase) * parseFloat(prep.costo_total);
+                },
+
+                getPorcentajeLote(index) {
+                    const item = this.selectedPreparaciones[index];
+                    if (!item.preparacion_id || !item.cantidad) return '0.0';
+                    const prep = this.getPreparacion(item.preparacion_id);
+                    if (!prep) return '0.0';
+                    const fUsada = this.prepABase[(item.unidad || '').toLowerCase()] ?? 1;
+                    const fRend  = this.prepABase[(prep.rendimiento_unidad || '').toLowerCase()] ?? 1;
+                    const cantBase = parseFloat(item.cantidad) * fUsada;
+                    const rendBase = parseFloat(prep.rendimiento_cantidad) * fRend;
+                    if (rendBase <= 0) return '0.0';
+                    return ((cantBase / rendBase) * 100).toFixed(1);
                 },
 
                 calcularCostoTotalPreparaciones() {

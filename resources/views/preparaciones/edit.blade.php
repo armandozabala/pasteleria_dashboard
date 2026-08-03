@@ -42,17 +42,21 @@
                 </div>
 
                 <div>
-                    <label class="form-label">Rendimiento del lote *</label>
-                    <div class="flex gap-3">
-                        <input type="number" name="rendimiento_cantidad" step="0.01" min="0.01"
-                               value="{{ old('rendimiento_cantidad', $preparacion->rendimiento_cantidad) }}"
-                               class="form-input flex-1" required>
-                        <select name="rendimiento_unidad" class="form-select w-32">
-                            @foreach(['kg','g','litros','ml','unidades','porciones'] as $u)
+                    <label class="form-label">Unidad del rendimiento *</label>
+                    <div class="flex gap-3 items-center">
+                        <select name="rendimiento_unidad" x-model="rendimientoUnidad" class="form-select w-32">
+                            @foreach(['g','kg','ml','litros','unidades','porciones'] as $u)
                                 <option value="{{ $u }}" @selected(old('rendimiento_unidad', $preparacion->rendimiento_unidad) === $u)>{{ $u }}</option>
                             @endforeach
                         </select>
+                        <div class="flex-1 bg-cream-50 border border-cream-200 rounded-xl px-4 py-2.5 flex items-center justify-between">
+                            <span class="text-sm text-gray-500">Rendimiento calculado:</span>
+                            <span class="font-mono font-semibold text-pastry-dark"
+                                  x-text="calcularRendimientoEnUnidad(rendimientoUnidad).toFixed(2) + ' ' + rendimientoUnidad"></span>
+                        </div>
                     </div>
+                    <p class="text-xs text-gray-400 mt-1">El rendimiento se calcula automáticamente sumando los ingredientes</p>
+                    <input type="hidden" name="rendimiento_cantidad" :value="calcularRendimientoEnUnidad(rendimientoUnidad)">
                 </div>
             </div>
 
@@ -139,6 +143,7 @@
     function preparacionForm(ingredientes, initialIngredientes) {
         return {
             ingredientes,
+            rendimientoUnidad: '{{ old('rendimiento_unidad', $preparacion->rendimiento_unidad) }}',
             selectedIngredientes: initialIngredientes && initialIngredientes.length
                 ? initialIngredientes
                 : [{ ingrediente_id: '', cantidad: '', unidad: '', unidades: [] }],
@@ -186,6 +191,24 @@
 
             calcularCostoTotal() {
                 return this.selectedIngredientes.reduce((sum, _, i) => sum + this.calcularSubtotal(i), 0);
+            },
+
+            calcularRendimientoEnUnidad(unidad) {
+                const aBase = {
+                    'g':1,'gr':1,'gramo':1,'gramos':1,
+                    'kg':1000,'kilo':1000,'kilos':1000,'kilogramo':1000,'kilogramos':1000,
+                    'mg':0.001,
+                    'ml':1,'cc':1,
+                    'l':1000,'lt':1000,'litro':1000,'litros':1000,
+                };
+                let totalBase = 0;
+                this.selectedIngredientes.forEach(item => {
+                    if (!item.ingrediente_id || !item.cantidad) return;
+                    const f = aBase[(item.unidad || '').toLowerCase()];
+                    if (f !== undefined) totalBase += parseFloat(item.cantidad) * f;
+                });
+                const fUnidad = aBase[(unidad || '').toLowerCase()] ?? 1;
+                return totalBase / fUnidad;
             },
 
             formatMoney(value) {

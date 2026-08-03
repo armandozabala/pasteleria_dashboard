@@ -37,7 +37,7 @@ class PreparacionController extends Controller
         $request->validate([
             'nombre'               => 'required|string|max:255',
             'descripcion'          => 'nullable|string',
-            'rendimiento_cantidad' => 'required|numeric|min:0.01',
+            'rendimiento_cantidad' => 'nullable|numeric|min:0',
             'rendimiento_unidad'   => 'required|string|max:50',
             'ingredientes_data'    => 'nullable|string',
         ]);
@@ -114,7 +114,7 @@ class PreparacionController extends Controller
         $request->validate([
             'nombre'               => 'required|string|max:255',
             'descripcion'          => 'nullable|string',
-            'rendimiento_cantidad' => 'required|numeric|min:0.01',
+            'rendimiento_cantidad' => 'nullable|numeric|min:0',
             'rendimiento_unidad'   => 'required|string|max:50',
             'ingredientes_data'    => 'nullable|string',
         ]);
