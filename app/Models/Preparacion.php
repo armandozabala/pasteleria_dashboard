@@ -9,6 +9,8 @@ class Preparacion extends Model
 {
     use HasFactory;
 
+    protected $table = 'preparaciones';
+
     protected $fillable = [
         'user_id',
         'nombre',
