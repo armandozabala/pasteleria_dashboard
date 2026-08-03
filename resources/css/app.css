@@ -1,0 +1,885 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-gradient-to-br from-cream-100 via-cream-50 to-accent-50 text-gray-700 font-sans antialiased min-h-screen;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-display text-pastry-dark;
+    }
+    
+    /* Ocultar elementos con x-cloak hasta que Alpine cargue */
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+    }
+    
+    .btn-primary {
+        @apply bg-gradient-to-r from-brand-500 to-accent-500 text-white hover:from-brand-600 hover:to-accent-600 focus:ring-brand-400 shadow-md hover:shadow-lg shadow-brand-500/20 transition-all duration-200;
+    }
+    
+    .btn-secondary {
+        @apply bg-white/80 text-pastry-dark border border-cream-300 hover:bg-cream-100 focus:ring-brand-400 hover:border-brand-300 backdrop-blur-sm;
+    }
+    
+    .btn-danger {
+        @apply bg-gradient-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600 focus:ring-red-400 shadow-md hover:shadow-lg shadow-red-500/20;
+    }
+    
+    .btn-success {
+        @apply bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:from-emerald-600 hover:to-teal-600 focus:ring-emerald-400 shadow-md hover:shadow-lg shadow-emerald-500/20;
+    }
+    
+    .btn-info {
+        @apply bg-gradient-to-r from-sky-500 to-cyan-500 text-white hover:from-sky-600 hover:to-cyan-600 focus:ring-sky-400 shadow-md hover:shadow-lg shadow-sky-500/20;
+    }
+    
+    .card {
+        @apply bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg shadow-brand-500/5 border border-cream-200/50 overflow-hidden;
+    }
+    
+    .card-body {
+        @apply p-6;
+    }
+    
+    .card-header {
+        @apply px-6 py-4 border-b border-cream-200/50 bg-gradient-to-r from-cream-50/80 to-accent-50/30;
+    }
+    
+    .form-label {
+        @apply block text-sm font-medium text-pastry-dark mb-1;
+    }
+    
+    .form-input {
+        @apply w-full rounded-xl border-cream-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 transition-colors;
+    }
+    
+    .form-select {
+        @apply w-full rounded-xl border-cream-300 shadow-sm focus:border-brand-500 focus:ring-brand-500;
+    }
+    
+    /* Input de Moneda / Money Input */
+    .money-input-wrapper {
+        @apply relative;
+    }
+    
+    .money-input-wrapper .currency-symbol {
+        @apply absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-medium pointer-events-none select-none;
+    }
+    
+    .money-input {
+        @apply w-full rounded-xl border-cream-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 transition-colors;
+        @apply pl-8 text-right font-medium tabular-nums;
+    }
+    
+    .money-input:focus {
+        @apply bg-green-50/50;
+    }
+    
+    .money-input::placeholder {
+        @apply text-gray-400 font-normal;
+    }
+    
+    /* Variante pequeña */
+    .money-input-sm {
+        @apply text-sm py-1.5;
+    }
+    
+    /* Variante grande */
+    .money-input-lg {
+        @apply text-lg py-3 font-bold;
+    }
+    
+    /* Input de moneda con icono */
+    .money-display {
+        @apply bg-gradient-to-r from-green-50 to-emerald-50 border-green-200 text-green-700 font-bold;
+    }
+    
+    .table-container {
+        @apply overflow-x-auto rounded-xl border border-cream-200;
+    }
+    
+    .table {
+        @apply min-w-full divide-y divide-cream-200;
+    }
+    
+    .table th {
+        @apply px-4 py-3 text-xs font-semibold text-pastry-dark uppercase tracking-wider bg-cream-50 text-left align-middle;
+    }
+    
+    .table td {
+        @apply px-4 py-3 text-sm text-gray-700 whitespace-nowrap align-middle;
+    }
+    
+    .table tbody tr {
+        @apply hover:bg-cream-50;
+    }
+    
+    /* Tabla mejorada para reportes */
+    .report-table {
+        @apply w-full border-collapse;
+    }
+    
+    .report-table thead {
+        @apply sticky top-0 z-10;
+    }
+    
+    .report-table th {
+        @apply px-4 py-3 text-xs font-semibold text-pastry-dark uppercase tracking-wider bg-cream-50 border-b border-cream-200 text-left;
+        vertical-align: middle;
+    }
+    
+    .report-table th[class*="text-center"] {
+        text-align: center;
+    }
+    
+    .report-table th[class*="text-right"] {
+        text-align: right;
+    }
+    
+    .report-table td {
+        @apply px-4 py-3 text-sm text-gray-700 border-b border-cream-100;
+        vertical-align: middle;
+    }
+    
+    .report-table td[class*="text-center"] {
+        text-align: center;
+    }
+    
+    .report-table td[class*="text-right"] {
+        text-align: right;
+    }
+    
+    .report-table tbody tr {
+        @apply hover:bg-cream-50/50;
+    }
+    
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    }
+    
+    .badge-success {
+        @apply bg-green-100 text-green-800;
+    }
+    
+    .badge-warning {
+        @apply bg-yellow-100 text-yellow-800;
+    }
+    
+    .badge-danger {
+        @apply bg-red-100 text-red-800;
+    }
+    
+    .badge-info {
+        @apply bg-blue-100 text-blue-800;
+    }
+    
+    .stat-card {
+        @apply bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg shadow-brand-500/5 p-6 border border-cream-200/50 hover:shadow-xl hover:shadow-brand-500/10;
+    }
+    
+    .sidebar-link {
+        @apply flex items-center gap-2 px-2 py-1.5 rounded-xl text-sm font-medium text-gray-600 hover:text-brand-700 transition-all duration-200;
+    }
+    
+    .sidebar-link.active {
+        @apply bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-md;
+    }
+    
+    .sidebar-link.active:hover {
+        @apply from-brand-600 to-brand-700;
+    }
+    
+    /* Sidebar Dark Theme */
+    .sidebar-link-dark {
+        @apply flex items-center gap-2 px-2 py-1.5 rounded-xl text-sm font-medium text-fuchsia-200 hover:text-white transition-all duration-200;
+    }
+    
+    .sidebar-link-dark.active {
+        @apply bg-gradient-to-r from-fuchsia-500 to-sky-500 text-white shadow-lg shadow-fuchsia-500/30;
+    }
+    
+    .sidebar-link-dark.active:hover {
+        @apply from-fuchsia-400 to-sky-400;
+    }
+    
+    .sidebar-link-dark:not(.active):hover {
+        @apply bg-white/10;
+    }
+    
+    .page-header {
+        @apply mb-8;
+    }
+    
+    .page-title {
+        @apply text-2xl md:text-3xl font-display font-bold text-pastry-dark;
+    }
+    
+    .page-subtitle {
+        @apply mt-1 text-sm text-gray-500;
+    }
+}
+
+/* Animaciones - deshabilitadas para mejor UX */
+.animate-fade-in {
+    /* Animación removida */
+}
+
+/* Tooltips personalizados */
+.tooltip {
+    @apply relative;
+}
+
+.tooltip::before,
+.tooltip::after {
+    @apply absolute opacity-0 pointer-events-none z-50;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tooltip::before {
+    content: attr(data-tooltip);
+    @apply px-3 py-1.5 text-xs font-medium text-white bg-gray-900 rounded-lg whitespace-nowrap;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tooltip::after {
+    content: '';
+    border: 6px solid transparent;
+    border-top-color: #111827;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tooltip:hover::before,
+.tooltip:hover::after {
+    @apply opacity-100;
+}
+
+.tooltip:hover::before {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Tooltip abajo */
+.tooltip-bottom::before {
+    bottom: auto;
+    top: calc(100% + 8px);
+    transform: translateX(-50%) translateY(-4px);
+}
+
+.tooltip-bottom::after {
+    bottom: auto;
+    top: calc(100% + 2px);
+    border-top-color: transparent;
+    border-bottom-color: #111827;
+}
+
+.tooltip-bottom:hover::before {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-cream-200/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-brand-400 to-accent-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply from-brand-500 to-accent-500;
+}
+
+/* Scrollbar delgado para modales */
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-fuchsia-300 rounded-full;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-fuchsia-400;
+}
+
+.scrollbar-thumb-fuchsia-300::-webkit-scrollbar-thumb {
+    @apply bg-fuchsia-300;
+}
+
+.scrollbar-track-gray-100::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+}
+
+/* ========================================
+   🧁 LOADING ANIMATION - Cupcake Loader
+   Diseño mejorado con efectos 3D y brillos
+   ======================================== */
+
+.loader-container {
+    @apply flex flex-col items-center justify-center py-16;
+    perspective: 1000px;
+}
+
+/* Contenedor principal del cupcake */
+.loader-cupcake {
+    position: relative;
+    width: 120px;
+    height: 140px;
+    animation: cupcake-float 2s ease-in-out infinite;
+    filter: drop-shadow(0 20px 30px rgba(236, 72, 153, 0.25));
+}
+
+/* Platito / Base decorativa */
+.cupcake-plate {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 15px;
+    background: linear-gradient(180deg, #fdf4ff 0%, #f5d0fe 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 5px 20px rgba(168, 85, 247, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Capacillo / Wrapper del cupcake */
+.cupcake-wrapper {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 50px;
+    background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%);
+    border-radius: 5px 5px 25px 25px;
+    overflow: hidden;
+    box-shadow: 
+        inset 0 -10px 20px rgba(236, 72, 153, 0.2),
+        0 4px 15px rgba(236, 72, 153, 0.2);
+}
+
+/* Líneas del capacillo */
+.cupcake-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 8px,
+        rgba(255, 255, 255, 0.4) 8px,
+        rgba(255, 255, 255, 0.4) 10px
+    );
+}
+
+/* Bizcocho / Cake visible */
+.cupcake-cake {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 20px;
+    background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+    border-radius: 10px 10px 0 0;
+    box-shadow: inset 0 5px 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Frosting / Crema principal */
+.cupcake-frosting {
+    position: absolute;
+    bottom: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 70px;
+}
+
+/* Capas de frosting con efecto espiral 3D */
+.frosting-layer {
+    position: absolute;
+    left: 50%;
+    border-radius: 50%;
+    box-shadow: 
+        inset 0 -5px 15px rgba(236, 72, 153, 0.15),
+        0 2px 8px rgba(251, 207, 232, 0.5);
+}
+
+/* Capa base del frosting */
+.frosting-layer:nth-child(1) {
+    width: 75px;
+    height: 35px;
+    bottom: 0;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%);
+    animation: frosting-wobble 2s ease-in-out infinite;
+}
+
+/* Segunda capa */
+.frosting-layer:nth-child(2) {
+    width: 60px;
+    height: 30px;
+    bottom: 22px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
+    animation: frosting-wobble 2s ease-in-out infinite 0.15s;
+}
+
+/* Tercera capa */
+.frosting-layer:nth-child(3) {
+    width: 45px;
+    height: 25px;
+    bottom: 40px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #fff5f7 0%, #fdf2f8 100%);
+    animation: frosting-wobble 2s ease-in-out infinite 0.3s;
+}
+
+/* Punta del frosting */
+.frosting-layer:nth-child(4) {
+    width: 25px;
+    height: 20px;
+    bottom: 55px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+    border-radius: 50% 50% 50% 50%;
+    animation: frosting-wobble 2s ease-in-out infinite 0.45s;
+}
+
+/* Brillos en el frosting */
+.frosting-shine {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: shine-twinkle 1.5s ease-in-out infinite;
+}
+
+.frosting-shine:nth-child(5) {
+    top: 25px;
+    left: 25px;
+    animation-delay: 0s;
+}
+
+.frosting-shine:nth-child(6) {
+    top: 35px;
+    right: 20px;
+    width: 6px;
+    height: 6px;
+    animation-delay: 0.5s;
+}
+
+.frosting-shine:nth-child(7) {
+    top: 50px;
+    left: 35px;
+    width: 5px;
+    height: 5px;
+    animation-delay: 1s;
+}
+
+/* Cherry / Cereza con brillo */
+.cupcake-cherry {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #f87171 0%, #ef4444 50%, #dc2626 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 4px 15px rgba(239, 68, 68, 0.4),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.1);
+    animation: cherry-dance 2s ease-in-out infinite;
+}
+
+/* Brillo de la cereza */
+.cupcake-cherry::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2));
+    border-radius: 50%;
+}
+
+/* Tallo de la cereza */
+.cupcake-cherry::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 14px;
+    background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+    border-radius: 3px;
+    transform-origin: bottom center;
+    animation: stem-sway 2s ease-in-out infinite;
+}
+
+/* Hoja pequeña */
+.cherry-leaf {
+    position: absolute;
+    top: -8px;
+    left: calc(50% + 3px);
+    width: 10px;
+    height: 6px;
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    border-radius: 0 100% 0 100%;
+    transform: rotate(-30deg);
+    animation: leaf-wave 2s ease-in-out infinite;
+}
+
+/* Sprinkles / Confites mejorados */
+.sprinkles-container {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    pointer-events: none;
+}
+
+.sprinkle {
+    position: absolute;
+    width: 5px;
+    height: 12px;
+    border-radius: 3px;
+    animation: sprinkle-dance 2s ease-in-out infinite;
+}
+
+.sprinkle:nth-child(1) {
+    background: linear-gradient(180deg, #fbbf24, #f59e0b);
+    left: 18%;
+    top: 10px;
+    transform: rotate(-20deg);
+    animation-delay: 0s;
+}
+
+.sprinkle:nth-child(2) {
+    background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    left: 35%;
+    top: 20px;
+    transform: rotate(15deg);
+    animation-delay: 0.3s;
+}
+
+.sprinkle:nth-child(3) {
+    background: linear-gradient(180deg, #4ade80, #22c55e);
+    left: 55%;
+    top: 8px;
+    transform: rotate(-10deg);
+    animation-delay: 0.6s;
+}
+
+.sprinkle:nth-child(4) {
+    background: linear-gradient(180deg, #c084fc, #a855f7);
+    left: 72%;
+    top: 18px;
+    transform: rotate(25deg);
+    animation-delay: 0.9s;
+}
+
+.sprinkle:nth-child(5) {
+    background: linear-gradient(180deg, #fb7185, #f43f5e);
+    left: 28%;
+    top: 30px;
+    transform: rotate(-5deg);
+    animation-delay: 0.15s;
+}
+
+.sprinkle:nth-child(6) {
+    background: linear-gradient(180deg, #38bdf8, #0ea5e9);
+    left: 65%;
+    top: 35px;
+    transform: rotate(30deg);
+    animation-delay: 0.45s;
+}
+
+/* Corazones flotantes */
+.floating-hearts {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 40px;
+}
+
+.heart {
+    position: absolute;
+    font-size: 14px;
+    animation: heart-float 3s ease-in-out infinite;
+    opacity: 0;
+}
+
+.heart:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+    left: 50%;
+    animation-delay: 1s;
+}
+
+.heart:nth-child(3) {
+    left: 80%;
+    animation-delay: 2s;
+}
+
+/* Texto de loading mejorado */
+.loader-text {
+    @apply mt-8 text-base font-display font-semibold;
+    background: linear-gradient(135deg, #ec4899, #a855f7, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: text-shimmer 2s ease-in-out infinite;
+}
+
+.loader-dots {
+    display: inline-flex;
+    gap: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.loader-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    animation: dot-jump 1.4s ease-in-out infinite;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.3);
+}
+
+.loader-dots span:nth-child(1) { animation-delay: 0s; }
+.loader-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+/* ========== ANIMACIONES ========== */
+
+@keyframes cupcake-float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-8px) rotate(-2deg);
+    }
+    75% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+@keyframes frosting-wobble {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.03);
+    }
+}
+
+@keyframes cherry-dance {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-50%) translateY(-4px) rotate(-8deg);
+    }
+    75% {
+        transform: translateX(-50%) translateY(-4px) rotate(8deg);
+    }
+}
+
+@keyframes stem-sway {
+    0%, 100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    33% {
+        transform: translateX(-50%) rotate(-10deg);
+    }
+    66% {
+        transform: translateX(-50%) rotate(10deg);
+    }
+}
+
+@keyframes leaf-wave {
+    0%, 100% {
+        transform: rotate(-30deg) scale(1);
+    }
+    50% {
+        transform: rotate(-25deg) scale(1.1);
+    }
+}
+
+@keyframes shine-twinkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes sprinkle-dance {
+    0%, 100% {
+        transform: translateY(0) rotate(var(--rotate, 0deg));
+    }
+    50% {
+        transform: translateY(-3px) rotate(calc(var(--rotate, 0deg) + 10deg));
+    }
+}
+
+@keyframes heart-float {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.5);
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(1);
+    }
+}
+
+@keyframes dot-jump {
+    0%, 80%, 100% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: translateY(-10px) scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes text-shimmer {
+    0%, 100% {
+        opacity: 0.8;
+        filter: brightness(1);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.2);
+    }
+}
+
+/* Loading overlay para toda la página */
+.page-loader {
+    @apply fixed inset-0 z-50 flex items-center justify-center;
+    background: linear-gradient(135deg, 
+        rgba(253, 242, 248, 0.97) 0%, 
+        rgba(252, 231, 243, 0.97) 50%,
+        rgba(245, 208, 254, 0.97) 100%);
+    backdrop-filter: blur(10px);
+}
+
+/* Mini loader para secciones */
+.section-loader {
+    @apply flex flex-col items-center justify-center py-12;
+}
+
+.section-loader .loader-cupcake {
+    transform: scale(0.75);
+}
+
+.section-loader .loader-text {
+    @apply mt-4 text-sm;
+}
+
+/* ─── MOBILE RESPONSIVE ────────────────────────────────────────────────────── */
+
+/* Page header apilado en mobile */
+@media (max-width: 640px) {
+    .page-header {
+        @apply mb-5;
+    }
+
+    .page-title {
+        @apply text-xl;
+    }
+
+    /* Botones en page-header ocupan ancho completo en mobile */
+    .page-header .btn {
+        @apply w-full justify-center;
+    }
+
+    /* Cards con menos padding en mobile */
+    .card .p-6 {
+        padding: 1rem;
+    }
+
+    /* Filtros en columna en mobile */
+    .flex.flex-wrap.items-center.gap-3 > * {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    /* Grids de stats al 100% en mobile */
+    .grid-cols-2,
+    .grid-cols-3,
+    .grid-cols-4 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}
+
+/* Tablas: texto más pequeño en mobile para que quepan más columnas */
+@media (max-width: 768px) {
+    .table th,
+    .table td {
+        @apply px-3 py-2 text-xs;
+    }
+
+    /* Ocultar columnas menos importantes en mobile */
+    .table .hide-mobile {
+        display: none;
+    }
+}
+
+/* Sidebar cerrado en mobile no ocupa espacio */
+@media (max-width: 1023px) {
+    [x-cloak] { display: none !important; }
+}
