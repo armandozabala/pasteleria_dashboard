@@ -5,12 +5,14 @@ namespace App\Providers;
 use App\Models\GastoFijo;
 use App\Models\Ingrediente;
 use App\Models\Material;
+use App\Models\Preparacion;
 use App\Models\Presupuesto;
 use App\Models\Receta;
 use App\Models\Venta;
 use App\Policies\GastoFijoPolicy;
 use App\Policies\IngredientePolicy;
 use App\Policies\MaterialPolicy;
+use App\Policies\PreparacionPolicy;
 use App\Policies\PresupuestoPolicy;
 use App\Policies\RecetaPolicy;
 use App\Policies\VentaPolicy;
@@ -26,6 +28,7 @@ class AuthServiceProvider extends ServiceProvider
         Presupuesto::class => PresupuestoPolicy::class,
         Venta::class => VentaPolicy::class,
         Material::class => MaterialPolicy::class,
+        Preparacion::class => PreparacionPolicy::class,
     ];
 
     public function boot()
