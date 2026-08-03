@@ -3,7 +3,7 @@
 
     <div x-data="preparacionForm({{ Js::from($ingredientes) }}, {{ Js::from($preparacion->ingredientes->map(fn($ing) => [
         'ingrediente_id' => $ing->id,
-        'cantidad' => $ing->pivot->cantidad,
+        'cantidad' => (float) $ing->pivot->cantidad,
         'unidad' => $ing->pivot->unidad,
         'unidades' => [$ing->unidad_base],
     ])) }})" class="max-w-2xl mx-auto">

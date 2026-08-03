@@ -298,7 +298,7 @@
                                                     class="form-select">
                                                 <option value="">-- Seleccioná una preparación --</option>
                                                 <template x-for="prep in preparaciones" :key="prep.id">
-                                                    <option :value="prep.id" x-text="prep.nombre"></option>
+                                                    <option :value="prep.id.toString()" x-text="prep.nombre"></option>
                                                 </template>
                                             </select>
                                         </div>
@@ -1086,7 +1086,7 @@
                 },
 
                 getPreparacion(id) {
-                    return this.preparaciones.find(p => p.id == id) ?? null;
+                    return this.preparaciones.find(p => p.id.toString() === id.toString()) ?? null;
                 },
 
                 onPreparacionChange(index) {

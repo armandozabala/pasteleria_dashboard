@@ -249,7 +249,7 @@
                     <input type="hidden" name="ingredientes_data" :value="JSON.stringify(selectedIngredientes)">
 
                     {{-- Preparaciones Base --}}
-                    <div class="mt-6 pt-5 border-t border-violet-200" x-show="preparaciones.length > 0">
+                    <div class="mt-6 pt-5 border-t border-violet-200" x-show="preparaciones.length > 0 || selectedPreparaciones.length > 0">
                         <div class="flex items-center justify-between mb-1">
                             <h4 class="font-semibold text-pastry-dark text-base flex items-center gap-2">
                                 <span class="px-2 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded-full">PREP</span>
@@ -284,7 +284,7 @@
                                                     class="form-select">
                                                 <option value="">-- Seleccioná una preparación --</option>
                                                 <template x-for="prep in preparaciones" :key="prep.id">
-                                                    <option :value="prep.id" x-text="prep.nombre"></option>
+                                                    <option :value="prep.id.toString()" x-text="prep.nombre"></option>
                                                 </template>
                                             </select>
                                         </div>
@@ -702,7 +702,7 @@
                 serviciosManual: costoServicios > 0,
                 preparaciones: preparaciones,
                 selectedPreparaciones: {{ Js::from($receta->preparaciones->map(fn($p) => [
-                    'preparacion_id' => $p->id,
+                    'preparacion_id' => (string) $p->id,
                     'cantidad' => (float) $p->pivot->cantidad,
                     'unidad' => $p->pivot->unidad,
                 ])) }},
@@ -840,7 +840,7 @@
                 },
 
                 getPreparacion(id) {
-                    return this.preparaciones.find(p => p.id == id) ?? null;
+                    return this.preparaciones.find(p => p.id.toString() === id.toString()) ?? null;
                 },
 
                 onPreparacionChange(index) {
