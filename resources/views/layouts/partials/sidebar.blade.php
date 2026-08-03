@@ -97,7 +97,7 @@
         @endif
         
         @if(auth()->user()->permiso_recetas || auth()->user()->isAdmin())
-        <a href="{{ route('recetas.index') }}" 
+        <a href="{{ route('recetas.index') }}"
            class="sidebar-link-dark group {{ request()->routeIs('recetas.*') ? 'active' : '' }}"
            :class="sidebarOpen ? '' : 'justify-center'"
            title="Recetas">
@@ -110,7 +110,22 @@
             <span x-show="sidebarOpen" x-transition.opacity class="truncate">Recetas</span>
         </a>
         @endif
-        
+
+        @if(auth()->user()->permiso_recetas || auth()->user()->isAdmin())
+        <a href="{{ route('preparaciones.index') }}"
+           class="sidebar-link-dark group {{ request()->routeIs('preparaciones.*') ? 'active' : '' }}"
+           :class="sidebarOpen ? '' : 'justify-center'"
+           title="Preparaciones">
+            <div class="flex items-center justify-center w-9 h-9 rounded-xl transition-colors"
+                 :class="'{{ request()->routeIs('preparaciones.*') ? 'active' : '' }}' === 'active' ? 'bg-white/20' : 'group-hover:bg-white/10'">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                </svg>
+            </div>
+            <span x-show="sidebarOpen" x-transition.opacity class="truncate">Preparaciones</span>
+        </a>
+        @endif
+
         {{-- Sección Ventas --}}
         <p class="px-3 pt-4 pb-1 text-xs font-semibold text-sky-400 uppercase tracking-wider" x-show="sidebarOpen" x-transition.opacity>
             Ventas

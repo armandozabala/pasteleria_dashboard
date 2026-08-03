@@ -14,6 +14,7 @@ use App\Http\Controllers\Web\ClienteController;
 use App\Http\Controllers\Web\GastoFijoController;
 use App\Http\Controllers\Web\LandingController;
 use App\Http\Controllers\Web\MaterialController;
+use App\Http\Controllers\Web\PreparacionController;
 use App\Http\Controllers\Web\RecursoController;
 
 /*
@@ -82,6 +83,9 @@ Route::middleware('auth')->group(function () {
     // Recetas
     Route::resource('recetas', RecetaController::class);
     Route::get('/recetas/{receta}/pdf', [RecetaController::class, 'pdf'])->name('recetas.pdf');
+
+    // Preparaciones
+    Route::resource('preparaciones', PreparacionController::class);
     
     // Presupuestos
     Route::resource('presupuestos', PresupuestoController::class);
