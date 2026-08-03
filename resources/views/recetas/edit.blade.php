@@ -76,7 +76,7 @@
     @endphp
     
     <form action="{{ route('recetas.update', $receta) }}" method="POST" enctype="multipart/form-data"
-          x-data="recetaEditForm({{ Js::from($ingredientes) }}, {{ Js::from($materiales) }}, {{ Js::from($recetaIngredientes) }}, {{ Js::from($recetaMateriales) }}, {{ Js::from($recetaPasos) }}, '{{ $receta->imagen_url }}', {{ $overhead }}, {{ $costoManoObraActual }}, {{ $costoServiciosActual }}, {{ $costoOtrosActual }}, {{ $precioVentaActual }}, {{ $margenObjetivoActual }}, {{ $costoHoraCocina }}, {{ $receta->tiempo_total ?? 0 }})"
+          x-data="recetaEditForm({{ Js::from($ingredientes) }}, {{ Js::from($materiales) }}, {{ Js::from($recetaIngredientes) }}, {{ Js::from($recetaMateriales) }}, {{ Js::from($recetaPasos) }}, '{{ $receta->imagen_url }}', {{ $overhead }}, {{ $costoManoObraActual }}, {{ $costoServiciosActual }}, {{ $costoOtrosActual }}, {{ $precioVentaActual }}, {{ $margenObjetivoActual }}, {{ $costoHoraCocina }}, {{ $receta->tiempo_total ?? 0 }}, {{ Js::from($preparaciones) }})"
           x-init="$nextTick(() => { selectedIngredientes = selectedIngredientes.map(i => ({...i, ingrediente_id: String(i.ingrediente_id)})); selectedMateriales = selectedMateriales.map(m => ({...m, material_id: String(m.material_id)})); })">
         @csrf
         @method('PUT')
@@ -247,8 +247,68 @@
                     </button>
                     
                     <input type="hidden" name="ingredientes_data" :value="JSON.stringify(selectedIngredientes)">
+
+                    {{-- Separador Preparaciones --}}
+                    <div class="mt-6 pt-5 border-t border-cream-200" x-show="preparaciones.length > 0">
+                        <h4 class="font-semibold text-pastry-dark text-base mb-3 flex items-center gap-2">
+                            <span class="px-2 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded-full">PREP</span>
+                            Preparaciones Base
+                        </h4>
+                        <p class="text-xs text-gray-400 mb-4">Cremas, rellenos u otras preparaciones que usás en esta receta</p>
+
+                        <div class="space-y-3">
+                            <template x-for="(item, index) in selectedPreparaciones" :key="index">
+                                <div class="p-4 bg-violet-50 rounded-xl border border-violet-200">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <span class="text-xs font-medium text-violet-600">
+                                            <span class="px-1.5 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded">PREP</span>
+                                            Preparación #<span x-text="index + 1"></span>
+                                        </span>
+                                        <button type="button" @click="removePreparacion(index)" class="p-1 text-red-500 hover:bg-red-100 rounded transition-colors">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div>
+                                            <label class="form-label text-xs">Preparación</label>
+                                            <select x-model="item.preparacion_id" class="form-select">
+                                                <option value="">-- Seleccioná una preparación --</option>
+                                                <template x-for="prep in preparaciones" :key="prep.id">
+                                                    <option :value="prep.id"
+                                                            x-text="prep.nombre + ' (' + parseFloat(prep.rendimiento_cantidad).toFixed(2) + ' ' + prep.rendimiento_unidad + ' — $' + parseFloat(prep.costo_total).toLocaleString('es-CO') + ')'">
+                                                    </option>
+                                                </template>
+                                            </select>
+                                        </div>
+                                        <div x-show="item.preparacion_id">
+                                            <label class="form-label text-xs">Cantidad a usar</label>
+                                            <div class="flex items-center gap-2">
+                                                <input type="number" x-model="item.cantidad" step="0.001" min="0" class="form-input flex-1">
+                                                <span class="text-sm text-gray-500 flex-shrink-0"
+                                                      x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad ?? ''"></span>
+                                            </div>
+                                            <p class="text-xs text-violet-700 font-mono mt-1 text-right"
+                                               x-show="item.cantidad > 0"
+                                               x-text="'Costo asignado: $' + formatNumber(calcularCostoPreparacion(index))"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <button type="button" @click="addPreparacion()" class="btn btn-secondary mt-3 border-violet-300 text-violet-700 hover:bg-violet-50">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Agregar Preparación
+                        </button>
+
+                        <input type="hidden" name="preparaciones_data" :value="JSON.stringify(selectedPreparaciones)">
+                    </div>
                 </div>
-                
+
                 <div class="card card-body">
                     <h3 class="font-semibold text-pastry-dark mb-4">Pasos de Preparación</h3>
                     
@@ -589,7 +649,7 @@
     
     @push('scripts')
     <script>
-        function recetaEditForm(ingredientes, materiales, initialIngredientes, initialMateriales, initialPasos, existingImage, overhead, costoManoObra, costoServicios, costoOtros, precioVentaInicial, margenObjetivoInicial, costoHoraCocina, tiempoTotalInicial) {
+        function recetaEditForm(ingredientes, materiales, initialIngredientes, initialMateriales, initialPasos, existingImage, overhead, costoManoObra, costoServicios, costoOtros, precioVentaInicial, margenObjetivoInicial, costoHoraCocina, tiempoTotalInicial, preparaciones) {
             return {
                 ingredientes: ingredientes,
                 materiales: materiales,
@@ -601,6 +661,11 @@
                 costoHoraCocina: costoHoraCocina || 0,
                 tiempoTotal: tiempoTotalInicial || 0,
                 serviciosManual: costoServicios > 0,
+                preparaciones: preparaciones,
+                selectedPreparaciones: {{ Js::from($receta->preparaciones->map(fn($p) => [
+                    'preparacion_id' => $p->id,
+                    'cantidad' => $p->pivot->cantidad,
+                ])) }},
                 costos: {
                     manoObra: costoManoObra || 0,
                     servicios: costoServicios || 0,
@@ -718,11 +783,36 @@
                     return total;
                 },
                 
+                addPreparacion() {
+                    this.selectedPreparaciones.push({ preparacion_id: '', cantidad: '' });
+                },
+
+                removePreparacion(index) {
+                    this.selectedPreparaciones.splice(index, 1);
+                },
+
+                getPreparacion(id) {
+                    return this.preparaciones.find(p => p.id == id) ?? null;
+                },
+
+                calcularCostoPreparacion(index) {
+                    const item = this.selectedPreparaciones[index];
+                    if (!item.preparacion_id || !item.cantidad) return 0;
+                    const prep = this.getPreparacion(item.preparacion_id);
+                    if (!prep || parseFloat(prep.rendimiento_cantidad) <= 0) return 0;
+                    return (parseFloat(item.cantidad) / parseFloat(prep.rendimiento_cantidad)) * parseFloat(prep.costo_total);
+                },
+
+                calcularCostoTotalPreparaciones() {
+                    return this.selectedPreparaciones.reduce((sum, _, i) => sum + this.calcularCostoPreparacion(i), 0);
+                },
+
                 calcularCostoProduccion() {
-                    return this.calcularCostoIngredientes() + 
+                    return this.calcularCostoIngredientes() +
                            this.calcularCostoMateriales() +
-                           (parseInt(this.costos.manoObra) || 0) + 
-                           (parseInt(this.costos.servicios) || 0) + 
+                           this.calcularCostoTotalPreparaciones() +
+                           (parseInt(this.costos.manoObra) || 0) +
+                           (parseInt(this.costos.servicios) || 0) +
                            (parseInt(this.costos.otros) || 0);
                 },
                 

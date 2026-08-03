@@ -136,6 +136,20 @@
                                     <td class="text-right font-mono">${{ number_format($ing->pivot->costo, 2) }}</td>
                                 </tr>
                             @endforeach
+                            {{-- Filas de preparaciones con badge PREP --}}
+                            @foreach($receta->preparaciones as $prep)
+                                <tr class="bg-violet-50/50">
+                                    <td class="font-medium">
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-1.5 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded">PREP</span>
+                                            <a href="{{ route('preparaciones.show', $prep) }}" class="hover:text-brand-600">{{ $prep->nombre }}</a>
+                                        </div>
+                                    </td>
+                                    <td>{{ $prep->pivot->cantidad }}</td>
+                                    <td>{{ $prep->pivot->unidad }}</td>
+                                    <td class="text-right font-mono text-violet-700">${{ number_format($prep->pivot->costo, 2) }}</td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -208,14 +222,16 @@
         <div class="space-y-6" x-data="costCalculator()">
             @php
                 $costoIngredientes = $receta->ingredientes->sum('pivot.costo');
+                $costoPreparaciones = $receta->preparaciones->sum('pivot.costo');
                 $costoMateriales = $receta->costo_materiales;
                 $costoTotal = $receta->costo_total_con_overhead;
                 $rendimiento = $receta->rendimiento_cantidad ?: 1;
                 $costoPorUnidad = $costoTotal / $rendimiento;
                 $precioPorUnidad = $receta->precio_venta / $rendimiento;
-                
-                $totalParaGrafico = $costoIngredientes + $costoMateriales + $receta->costo_mano_obra + $receta->costo_servicios + $receta->costo_otros + $receta->overhead;
+
+                $totalParaGrafico = $costoIngredientes + $costoPreparaciones + $costoMateriales + $receta->costo_mano_obra + $receta->costo_servicios + $receta->costo_otros + $receta->overhead;
                 $pctIngredientes = $totalParaGrafico > 0 ? ($costoIngredientes / $totalParaGrafico) * 100 : 0;
+                $pctPreparaciones = $totalParaGrafico > 0 ? ($costoPreparaciones / $totalParaGrafico) * 100 : 0;
                 $pctMateriales = $totalParaGrafico > 0 ? ($costoMateriales / $totalParaGrafico) * 100 : 0;
                 $pctManoObra = $totalParaGrafico > 0 ? ($receta->costo_mano_obra / $totalParaGrafico) * 100 : 0;
                 $pctServicios = $totalParaGrafico > 0 ? ($receta->costo_servicios / $totalParaGrafico) * 100 : 0;
@@ -243,6 +259,9 @@
                         @if($pctIngredientes > 0)
                             <div class="bg-pink-500 h-full" style="width: {{ $pctIngredientes }}%" title="Ingredientes"></div>
                         @endif
+                        @if($pctPreparaciones > 0)
+                            <div class="bg-violet-500 h-full" style="width: {{ $pctPreparaciones }}%" title="Preparaciones"></div>
+                        @endif
                         @if($pctMateriales > 0)
                             <div class="bg-cyan-500 h-full" style="width: {{ $pctMateriales }}%" title="Materiales"></div>
                         @endif
@@ -261,6 +280,9 @@
                     </div>
                     <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs">
                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pink-500"></span> Ingredientes {{ number_format($pctIngredientes, 0) }}%</span>
+                        @if($costoPreparaciones > 0)
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-500"></span> Preparaciones {{ number_format($pctPreparaciones, 0) }}%</span>
+                        @endif
                         @if($costoMateriales > 0)
                             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-500"></span> Materiales {{ number_format($pctMateriales, 0) }}%</span>
                         @endif
@@ -279,6 +301,15 @@
                         <span class="text-gray-500">Ingredientes</span>
                         <span class="font-medium">${{ number_format($costoIngredientes, 2) }}</span>
                     </div>
+                    @if($costoPreparaciones > 0)
+                    <div class="flex justify-between text-sm">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-violet-400 inline-block"></span>
+                            Preparaciones
+                        </span>
+                        <span class="font-mono">${{ number_format($costoPreparaciones, 2) }}</span>
+                    </div>
+                    @endif
                     @if($costoMateriales > 0)
                     <div class="flex justify-between">
                         <span class="text-gray-500">Materiales</span>
