@@ -55,15 +55,44 @@
                         </tbody>
                         <tfoot>
                             @php
-                                $sumaPorUnidad = $preparacion->ingredientes->groupBy('pivot.unidad')->map(fn($items) => $items->sum('pivot.cantidad'));
+                                // Factores de conversión a gramos
+                                $aGramos = [
+                                    'g' => 1, 'gr' => 1, 'gramo' => 1, 'gramos' => 1,
+                                    'kg' => 1000, 'kilo' => 1000, 'kilos' => 1000, 'kilogramo' => 1000, 'kilogramos' => 1000,
+                                    'mg' => 0.001,
+                                    'ml' => 1, 'cc' => 1,
+                                    'l' => 1000, 'lt' => 1000, 'litro' => 1000, 'litros' => 1000,
+                                ];
+                                $totalGramos = 0;
+                                $sinConversion = [];
+                                foreach ($preparacion->ingredientes as $ing) {
+                                    $u = strtolower(trim($ing->pivot->unidad));
+                                    if (isset($aGramos[$u])) {
+                                        $totalGramos += (float) $ing->pivot->cantidad * $aGramos[$u];
+                                    } else {
+                                        $sinConversion[$ing->pivot->unidad] = ($sinConversion[$ing->pivot->unidad] ?? 0) + (float) $ing->pivot->cantidad;
+                                    }
+                                }
                             @endphp
-                            @foreach($sumaPorUnidad as $unidad => $totalCantidad)
+
+                            {{-- Total en gramos (unidades convertibles) --}}
+                            @if($totalGramos > 0)
+                                <tr class="bg-fuchsia-50 text-sm">
+                                    <td colspan="2" class="text-right font-semibold text-fuchsia-700">Total del lote (en gramos):</td>
+                                    <td class="font-bold text-fuchsia-700">{{ number_format($totalGramos, 0, ',', '.') }} g</td>
+                                    <td></td>
+                                </tr>
+                            @endif
+
+                            {{-- Unidades no convertibles (por separado) --}}
+                            @foreach($sinConversion as $unidad => $total)
                                 <tr class="bg-cream-50 text-xs text-gray-500">
                                     <td colspan="2" class="text-right italic">Total {{ $unidad }}:</td>
-                                    <td class="font-medium">{{ (float) $totalCantidad }} {{ $unidad }}</td>
+                                    <td class="font-medium">{{ (float) $total }} {{ $unidad }}</td>
                                     <td></td>
                                 </tr>
                             @endforeach
+
                             <tr class="bg-amber-50">
                                 <td colspan="3" class="font-semibold text-right">Costo total del lote:</td>
                                 <td class="text-right font-mono font-bold text-amber-700">${{ number_format($preparacion->costo_total, 2) }}</td>
