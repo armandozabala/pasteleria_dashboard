@@ -260,7 +260,7 @@
                             <div class="bg-pink-500 h-full" style="width: {{ $pctIngredientes }}%" title="Ingredientes"></div>
                         @endif
                         @if($pctPreparaciones > 0)
-                            <div class="bg-violet-500 h-full" style="width: {{ $pctPreparaciones }}%" title="Preparaciones"></div>
+                            <div class="bg-fuchsia-500 h-full" style="width: {{ $pctPreparaciones }}%" title="Preparaciones"></div>
                         @endif
                         @if($pctMateriales > 0)
                             <div class="bg-cyan-500 h-full" style="width: {{ $pctMateriales }}%" title="Materiales"></div>
@@ -281,7 +281,7 @@
                     <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs">
                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pink-500"></span> Ingredientes {{ number_format($pctIngredientes, 0) }}%</span>
                         @if($costoPreparaciones > 0)
-                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-500"></span> Preparaciones {{ number_format($pctPreparaciones, 0) }}%</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-fuchsia-500"></span> Preparaciones {{ number_format($pctPreparaciones, 0) }}%</span>
                         @endif
                         @if($costoMateriales > 0)
                             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-500"></span> Materiales {{ number_format($pctMateriales, 0) }}%</span>
@@ -304,7 +304,7 @@
                     @if($costoPreparaciones > 0)
                     <div class="flex justify-between text-sm">
                         <span class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-violet-400 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-fuchsia-400 inline-block"></span>
                             Preparaciones
                         </span>
                         <span class="font-mono">${{ number_format($costoPreparaciones, 2) }}</span>
