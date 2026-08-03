@@ -248,61 +248,98 @@
                     
                     <input type="hidden" name="ingredientes_data" :value="JSON.stringify(selectedIngredientes)">
 
-                    {{-- Separador Preparaciones --}}
-                    <div class="mt-6 pt-5 border-t border-cream-200" x-show="preparaciones.length > 0">
-                        <h4 class="font-semibold text-pastry-dark text-base mb-3 flex items-center gap-2">
-                            <span class="px-2 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded-full">PREP</span>
-                            Preparaciones Base
-                        </h4>
-                        <p class="text-xs text-gray-400 mb-4">Cremas, rellenos u otras preparaciones que usás en esta receta</p>
+                    {{-- Preparaciones Base --}}
+                    <div class="mt-6 pt-5 border-t border-violet-200" x-show="preparaciones.length > 0">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-semibold text-pastry-dark text-base flex items-center gap-2">
+                                <span class="px-2 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded-full">PREP</span>
+                                Preparaciones Base
+                            </h4>
+                            <span x-show="selectedPreparaciones.length > 0"
+                                  class="text-xs font-mono text-violet-700 font-semibold"
+                                  x-text="'Total PREP: $' + formatNumber(calcularCostoTotalPreparaciones())"></span>
+                        </div>
+                        <p class="text-xs text-gray-400 mb-4">Cremas, rellenos u otras bases que preparás por lote</p>
 
                         <div class="space-y-3">
                             <template x-for="(item, index) in selectedPreparaciones" :key="index">
-                                <div class="p-4 bg-violet-50 rounded-xl border border-violet-200">
-                                    <div class="flex justify-between items-start mb-3">
-                                        <span class="text-xs font-medium text-violet-600">
-                                            <span class="px-1.5 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded">PREP</span>
+                                <div class="rounded-xl border border-violet-200 overflow-hidden">
+                                    <div class="flex justify-between items-center px-4 py-2 bg-violet-100">
+                                        <span class="text-xs font-semibold text-violet-700">
                                             Preparación #<span x-text="index + 1"></span>
                                         </span>
-                                        <button type="button" @click="removePreparacion(index)" class="p-1 text-red-500 hover:bg-red-100 rounded transition-colors">
+                                        <button type="button" @click="removePreparacion(index)"
+                                                class="p-1 text-red-400 hover:bg-red-100 rounded transition-colors">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                             </svg>
                                         </button>
                                     </div>
-                                    <div class="space-y-3">
+
+                                    <div class="p-4 bg-violet-50 space-y-3">
                                         <div>
                                             <label class="form-label text-xs">Preparación</label>
                                             <select x-model="item.preparacion_id" class="form-select">
                                                 <option value="">-- Seleccioná una preparación --</option>
                                                 <template x-for="prep in preparaciones" :key="prep.id">
-                                                    <option :value="prep.id"
-                                                            x-text="prep.nombre + ' (' + parseFloat(prep.rendimiento_cantidad).toFixed(2) + ' ' + prep.rendimiento_unidad + ' — $' + parseFloat(prep.costo_total).toLocaleString('es-CO') + ')'">
-                                                    </option>
+                                                    <option :value="prep.id" x-text="prep.nombre"></option>
                                                 </template>
                                             </select>
                                         </div>
-                                        <div x-show="item.preparacion_id">
-                                            <label class="form-label text-xs">Cantidad a usar</label>
-                                            <div class="flex items-center gap-2">
-                                                <input type="number" x-model="item.cantidad" step="0.001" min="0" class="form-input flex-1">
-                                                <span class="text-sm text-gray-500 flex-shrink-0"
-                                                      x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad ?? ''"></span>
+
+                                        <template x-if="item.preparacion_id">
+                                            <div class="grid grid-cols-3 gap-2 p-3 bg-white rounded-lg border border-violet-100 text-center">
+                                                <div>
+                                                    <p class="text-xs text-gray-400">Rinde</p>
+                                                    <p class="text-sm font-semibold text-pastry-dark"
+                                                       x-text="parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) + ' ' + getPreparacion(item.preparacion_id)?.rendimiento_unidad"></p>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs text-gray-400">Costo lote</p>
+                                                    <p class="text-sm font-semibold text-amber-700"
+                                                       x-text="'$' + formatNumber(getPreparacion(item.preparacion_id)?.costo_total)"></p>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs text-gray-400">Por <span x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span></p>
+                                                    <p class="text-sm font-semibold text-violet-700"
+                                                       x-text="'$' + formatNumber(getPreparacion(item.preparacion_id)?.costo_por_unidad)"></p>
+                                                </div>
                                             </div>
-                                            <p class="text-xs text-violet-700 font-mono mt-1 text-right"
-                                               x-show="item.cantidad > 0"
-                                               x-text="'Costo asignado: $' + formatNumber(calcularCostoPreparacion(index))"></p>
-                                        </div>
+                                        </template>
+
+                                        <template x-if="item.preparacion_id">
+                                            <div>
+                                                <label class="form-label text-xs">¿Cuánto usás de esta preparación?</label>
+                                                <div class="flex items-center gap-2">
+                                                    <input type="number" x-model="item.cantidad" step="0.001" min="0"
+                                                           class="form-input flex-1" placeholder="0">
+                                                    <span class="text-sm font-medium text-gray-600 flex-shrink-0"
+                                                          x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span>
+                                                    <span class="text-xs text-gray-400 flex-shrink-0"
+                                                          x-show="item.cantidad > 0"
+                                                          x-text="'de ' + parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) + ' total'"></span>
+                                                </div>
+                                                <div class="mt-1.5 flex items-center justify-between">
+                                                    <span class="text-xs text-gray-400"
+                                                          x-show="item.cantidad > 0 && parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) > 0"
+                                                          x-text="((parseFloat(item.cantidad) / parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad)) * 100).toFixed(1) + '% del lote'"></span>
+                                                    <p class="text-xs text-violet-700 font-mono font-semibold ml-auto"
+                                                       x-show="item.cantidad > 0"
+                                                       x-text="'Costo: $' + formatNumber(calcularCostoPreparacion(index))"></p>
+                                                </div>
+                                            </div>
+                                        </template>
                                     </div>
                                 </div>
                             </template>
                         </div>
 
-                        <button type="button" @click="addPreparacion()" class="btn btn-secondary mt-3 border-violet-300 text-violet-700 hover:bg-violet-50">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <button type="button" @click="addPreparacion()"
+                                class="mt-3 flex items-center gap-2 text-sm text-violet-700 hover:text-violet-900 font-medium py-2 px-3 rounded-lg hover:bg-violet-50 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                             </svg>
-                            Agregar Preparación
+                            Agregar preparación
                         </button>
 
                         <input type="hidden" name="preparaciones_data" :value="JSON.stringify(selectedPreparaciones)">

@@ -131,7 +131,7 @@
                             @foreach($receta->ingredientes as $ing)
                                 <tr>
                                     <td class="font-medium">{{ $ing->nombre }}</td>
-                                    <td>{{ $ing->pivot->cantidad }}</td>
+                                    <td>{{ (float) $ing->pivot->cantidad }}</td>
                                     <td>{{ $ing->pivot->unidad }}</td>
                                     <td class="text-right font-mono">${{ number_format($ing->pivot->costo, 2) }}</td>
                                 </tr>
@@ -145,12 +145,20 @@
                                             <a href="{{ route('preparaciones.show', $prep) }}" class="hover:text-brand-600">{{ $prep->nombre }}</a>
                                         </div>
                                     </td>
-                                    <td>{{ $prep->pivot->cantidad }}</td>
+                                    <td>{{ (float) $prep->pivot->cantidad }}</td>
                                     <td>{{ $prep->pivot->unidad }}</td>
                                     <td class="text-right font-mono text-violet-700">${{ number_format($prep->pivot->costo, 2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
+                        @if($receta->preparaciones->count() > 0)
+                        <tfoot>
+                            <tr class="bg-violet-50">
+                                <td colspan="3" class="font-semibold text-right text-violet-700">Total preparaciones:</td>
+                                <td class="text-right font-mono font-bold text-violet-700">${{ number_format($receta->preparaciones->sum('pivot.costo'), 2) }}</td>
+                            </tr>
+                        </tfoot>
+                        @endif
                     </table>
                 </div>
             </div>
