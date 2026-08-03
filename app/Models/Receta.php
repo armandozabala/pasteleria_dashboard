@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\GastoFijo;
 use App\Models\Material;
+use App\Models\Preparacion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -45,7 +46,7 @@ class Receta extends Model
         'fecha_eliminacion' => 'datetime',
     ];
 
-    protected $appends = ['rendimiento', 'costosAdicionales', 'costoTotal', 'precioVenta', 'margenGanancia', 'tiempoPreparacion', 'tiempoTotal', 'imagen_url', 'costo_materiales', 'costo_total_con_overhead', 'overhead', 'ganancia_real', 'margen_real'];
+    protected $appends = ['rendimiento', 'costosAdicionales', 'costoTotal', 'precioVenta', 'margenGanancia', 'tiempoPreparacion', 'tiempoTotal', 'imagen_url', 'costo_materiales', 'costo_total_con_overhead', 'overhead', 'ganancia_real', 'margen_real', 'costo_preparaciones'];
 
     public function getRendimientoAttribute()
     {
@@ -138,11 +139,28 @@ class Receta extends Model
             ->withTimestamps();
     }
 
+    public function preparaciones()
+    {
+        return $this->belongsToMany(Preparacion::class, 'receta_preparacion')
+            ->withPivot(['cantidad', 'unidad', 'costo'])
+            ->withTimestamps();
+    }
+
     public function getCostoMaterialesAttribute()
     {
         return $this->materiales->sum(function ($material) {
             return $material->pivot->cantidad * $material->pivot->costo_unitario;
         });
+    }
+
+    public function getCostoPreparacionesAttribute(): float
+    {
+        return $this->preparaciones->sum('pivot.costo');
+    }
+
+    public function calcularCostoPreparaciones(): float
+    {
+        return $this->preparaciones->sum('pivot.costo');
     }
 
     public function pasos()
@@ -178,7 +196,8 @@ class Receta extends Model
     public function calcularCostoTotal()
     {
         $costoIngredientes = $this->calcularCostoIngredientes();
-        return $costoIngredientes + $this->costo_mano_obra + $this->costo_servicios + $this->costo_otros;
+        $costoPreparaciones = $this->calcularCostoPreparaciones();
+        return $costoIngredientes + $costoPreparaciones + $this->costo_mano_obra + $this->costo_servicios + $this->costo_otros;
     }
 
     public function getOverheadAttribute()
