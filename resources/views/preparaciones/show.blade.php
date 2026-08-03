@@ -10,7 +10,7 @@
             </a>
             <div class="flex-1">
                 <h1 class="page-title">{{ $preparacion->nombre }}</h1>
-                <p class="page-subtitle">Rendimiento: {{ number_format($preparacion->rendimiento_cantidad, 2) }} {{ $preparacion->rendimiento_unidad }}</p>
+                <p class="page-subtitle">Rendimiento: {{ (float) $preparacion->rendimiento_cantidad }} {{ $preparacion->rendimiento_unidad }}</p>
             </div>
             <div class="flex gap-2">
                 <a href="{{ route('preparaciones.edit', $preparacion) }}" class="btn btn-secondary">Editar</a>
@@ -47,13 +47,23 @@
                             @foreach($preparacion->ingredientes as $ing)
                                 <tr>
                                     <td class="font-medium">{{ $ing->nombre }}</td>
-                                    <td>{{ $ing->pivot->cantidad }}</td>
+                                    <td>{{ (float) $ing->pivot->cantidad }}</td>
                                     <td>{{ $ing->pivot->unidad }}</td>
                                     <td class="text-right font-mono">${{ number_format($ing->pivot->costo, 2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
                         <tfoot>
+                            @php
+                                $sumaPorUnidad = $preparacion->ingredientes->groupBy('pivot.unidad')->map(fn($items) => $items->sum('pivot.cantidad'));
+                            @endphp
+                            @foreach($sumaPorUnidad as $unidad => $totalCantidad)
+                                <tr class="bg-cream-50 text-xs text-gray-500">
+                                    <td colspan="2" class="text-right italic">Total {{ $unidad }}:</td>
+                                    <td class="font-medium">{{ (float) $totalCantidad }} {{ $unidad }}</td>
+                                    <td></td>
+                                </tr>
+                            @endforeach
                             <tr class="bg-amber-50">
                                 <td colspan="3" class="font-semibold text-right">Costo total del lote:</td>
                                 <td class="text-right font-mono font-bold text-amber-700">${{ number_format($preparacion->costo_total, 2) }}</td>
@@ -86,7 +96,7 @@
                                                 {{ $receta->nombre }}
                                             </a>
                                         </td>
-                                        <td>{{ $receta->pivot->cantidad }} {{ $receta->pivot->unidad }}</td>
+                                        <td>{{ (float) $receta->pivot->cantidad }} {{ $receta->pivot->unidad }}</td>
                                         <td class="text-right font-mono">${{ number_format($receta->pivot->costo, 2) }}</td>
                                     </tr>
                                 @endforeach
@@ -103,7 +113,7 @@
                 <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-5 text-white">
                     <p class="text-white/80 text-sm font-medium">Costo Total del Lote</p>
                     <p class="text-3xl font-bold font-mono mt-1">${{ number_format($preparacion->costo_total, 2) }}</p>
-                    <p class="text-white/70 text-xs mt-1">{{ number_format($preparacion->rendimiento_cantidad, 2) }} {{ $preparacion->rendimiento_unidad }}</p>
+                    <p class="text-white/70 text-xs mt-1">{{ (float) $preparacion->rendimiento_cantidad }} {{ $preparacion->rendimiento_unidad }}</p>
                 </div>
                 <div class="card-body space-y-3">
                     <div class="flex justify-between items-center py-2 border-b border-cream-100">

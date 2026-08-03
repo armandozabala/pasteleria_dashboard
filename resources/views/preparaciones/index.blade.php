@@ -53,7 +53,7 @@
                                         <p class="text-xs text-gray-400 mt-0.5 truncate max-w-xs">{{ $prep->descripcion }}</p>
                                     @endif
                                 </td>
-                                <td>{{ number_format($prep->rendimiento_cantidad, 2) }} {{ $prep->rendimiento_unidad }}</td>
+                                <td>{{ (float) $prep->rendimiento_cantidad }} {{ $prep->rendimiento_unidad }}</td>
                                 <td class="text-right font-mono font-semibold text-amber-700">${{ number_format($prep->costo_total, 2) }}</td>
                                 <td class="text-right font-mono text-sm text-gray-600">${{ number_format($prep->costo_por_unidad, 2) }}/{{ $prep->rendimiento_unidad }}</td>
                                 <td>
