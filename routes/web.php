@@ -84,8 +84,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('recetas', RecetaController::class);
     Route::get('/recetas/{receta}/pdf', [RecetaController::class, 'pdf'])->name('recetas.pdf');
 
-    // Preparaciones
-    Route::resource('preparaciones', PreparacionController::class);
+    // Preparaciones — parámetro explícito para evitar que Laravel pluralice mal en español
+    Route::resource('preparaciones', PreparacionController::class)
+        ->parameters(['preparaciones' => 'preparacion']);
     
     // Presupuestos
     Route::resource('presupuestos', PresupuestoController::class);

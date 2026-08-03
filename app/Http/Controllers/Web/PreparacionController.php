@@ -39,11 +39,11 @@ class PreparacionController extends Controller
             'descripcion'          => 'nullable|string',
             'rendimiento_cantidad' => 'required|numeric|min:0.01',
             'rendimiento_unidad'   => 'required|string|max:50',
-            'ingredientes_data'    => 'required|string',
+            'ingredientes_data'    => 'nullable|string',
         ]);
 
         return DB::transaction(function () use ($request) {
-            $ingredientesData = json_decode($request->ingredientes_data, true) ?? [];
+            $ingredientesData = json_decode($request->ingredientes_data ?? '[]', true) ?? [];
             $ingredientesData = array_filter($ingredientesData, fn($item) =>
                 !empty($item['ingrediente_id']) && !empty($item['cantidad'])
             );
@@ -116,11 +116,11 @@ class PreparacionController extends Controller
             'descripcion'          => 'nullable|string',
             'rendimiento_cantidad' => 'required|numeric|min:0.01',
             'rendimiento_unidad'   => 'required|string|max:50',
-            'ingredientes_data'    => 'required|string',
+            'ingredientes_data'    => 'nullable|string',
         ]);
 
         return DB::transaction(function () use ($request, $preparacion) {
-            $ingredientesData = json_decode($request->ingredientes_data, true) ?? [];
+            $ingredientesData = json_decode($request->ingredientes_data ?? '[]', true) ?? [];
             $ingredientesData = array_filter($ingredientesData, fn($item) =>
                 !empty($item['ingrediente_id']) && !empty($item['cantidad'])
             );
