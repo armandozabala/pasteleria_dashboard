@@ -212,12 +212,12 @@
         <p class="px-3 pt-4 pb-1 text-xs font-semibold text-violet-400 uppercase tracking-wider" x-show="sidebarOpen" x-transition.opacity>
             Admin
         </p>
-        <a href="{{ route('admin.usuarios') }}" 
-           class="sidebar-link-dark group {{ request()->routeIs('admin.*') ? 'active' : '' }}"
+        <a href="{{ route('admin.usuarios') }}"
+           class="sidebar-link-dark group {{ request()->routeIs('admin.usuarios*') ? 'active' : '' }}"
            :class="sidebarOpen ? '' : 'justify-center'"
            title="Usuarios">
             <div class="flex items-center justify-center w-9 h-9 rounded-xl transition-colors"
-                 :class="'{{ request()->routeIs('admin.*') ? 'active' : '' }}' === 'active' ? 'bg-white/20' : 'group-hover:bg-white/10'">
+                 :class="'{{ request()->routeIs('admin.usuarios*') ? 'active' : '' }}' === 'active' ? 'bg-white/20' : 'group-hover:bg-white/10'">
                 <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                 </svg>

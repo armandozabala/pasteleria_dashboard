@@ -15,7 +15,7 @@ class AdminController extends Controller
                 abort(403, 'No autorizado');
             }
             return $next($request);
-        });
+        })->except('desimpersonar');
     }
 
     public function usuarios()
@@ -123,7 +123,11 @@ class AdminController extends Controller
         }
 
         session()->forget('impersonating_user_id');
-        \Illuminate\Support\Facades\Auth::loginUsingId($rootId);
+
+        if (!\Illuminate\Support\Facades\Auth::loginUsingId($rootId)) {
+            return redirect()->route('login')
+                ->with('error', 'No se pudo restaurar la sesión. Iniciá sesión nuevamente.');
+        }
 
         return redirect()->route('admin.negocios')
             ->with('success', 'Volviste a tu cuenta root');
