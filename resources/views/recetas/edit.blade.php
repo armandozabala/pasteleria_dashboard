@@ -84,91 +84,6 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {{-- Sidebar de costos inteligente --}}
             <div class="space-y-4 lg-side-col">
-                {{-- Materiales de Empaque --}}
-                <div class="card card-body">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="font-semibold text-pastry-dark text-sm flex items-center gap-2">
-                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                            </svg>
-                            Materiales
-                        </h3>
-                        <span x-show="calcularCostoMateriales() > 0" class="text-xs font-semibold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">
-                            $<span x-text="formatNumber(calcularCostoMateriales())"></span>
-                        </span>
-                    </div>
-                    
-                    <template x-if="materiales.length === 0">
-                        <div class="text-center py-4 bg-cream-50 rounded-lg border-2 border-dashed border-cream-300">
-                            <p class="text-gray-500 text-sm mb-1">Sin materiales</p>
-                            <a href="{{ route('materiales.create') }}" class="text-brand-600 hover:underline text-xs font-medium">
-                                Crear →
-                            </a>
-                        </div>
-                    </template>
-                    
-                    <template x-if="materiales.length > 0">
-                        <div class="space-y-3">
-                            {{-- Chips de selección rápida --}}
-                            <div class="flex flex-wrap gap-1.5">
-                                <template x-for="mat in materiales" :key="mat.id">
-                                    <button type="button" 
-                                            @click="quickAddMaterial(String(mat.id))"
-                                            :class="isMaterialSelected(String(mat.id)) ? 'bg-blue-500 text-white border-blue-500' : 'bg-white text-gray-600 border-gray-200 hover:border-blue-400'"
-                                            class="px-2 py-1 text-xs rounded-full border transition-all flex items-center gap-1">
-                                        <span x-text="mat.nombre"></span>
-                                        <template x-if="isMaterialSelected(String(mat.id))">
-                                            <span class="bg-white/30 px-1 rounded-full text-[10px]" x-text="getMaterialCantidad(String(mat.id))"></span>
-                                        </template>
-                                    </button>
-                                </template>
-                            </div>
-                            
-                            {{-- Lista compacta de seleccionados --}}
-                            <template x-if="selectedMateriales.filter(m => m.material_id).length > 0">
-                                <div class="space-y-1.5 pt-2 border-t border-cream-200">
-                                    <template x-for="(item, index) in selectedMateriales" :key="index">
-                                        <div x-show="item.material_id" class="flex items-center gap-2 p-2 bg-blue-50 rounded-lg border border-blue-100">
-                                            <div class="flex-1 min-w-0">
-                                                <p class="font-medium text-gray-700 text-xs truncate" x-text="getMaterialNombre(item.material_id)"></p>
-                                            </div>
-                                            
-                                            {{-- Control cantidad compacto --}}
-                                            <div class="flex items-center bg-white rounded border border-blue-200">
-                                                <button type="button" 
-                                                        @click="item.cantidad = Math.max(1, (parseInt(item.cantidad) || 1) - 1)"
-                                                        class="w-6 h-6 flex items-center justify-center text-blue-600 hover:bg-blue-50">
-                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
-                                                    </svg>
-                                                </button>
-                                                <input type="number" x-model="item.cantidad" min="1" class="w-8 text-center text-xs font-semibold border-0 focus:ring-0 p-0 bg-transparent">
-                                                <button type="button" 
-                                                        @click="item.cantidad = (parseInt(item.cantidad) || 1) + 1"
-                                                        class="w-6 h-6 flex items-center justify-center text-blue-600 hover:bg-blue-50">
-                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                            
-                                            <span class="text-xs font-bold text-blue-700 w-16 text-right">$<span x-text="formatNumber(calcularSubtotalMaterial(index))"></span></span>
-                                            
-                                            <button type="button" @click="removeMaterial(index)" class="p-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded">
-                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </template>
-                                </div>
-                            </template>
-                        </div>
-                    </template>
-                    
-                    <input type="hidden" name="materiales_data" :value="JSON.stringify(selectedMateriales.filter(m => m.material_id))">
-                </div>
-                
                 {{-- Costo Total Real (Header destacado) --}}
                 <div class="card overflow-hidden border-0 shadow-lg">
                     <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-5 text-white">
@@ -177,7 +92,7 @@
                            :class="calcularCostoTotalConOverhead() >= 1000000000 ? 'text-xl' : (calcularCostoTotalConOverhead() >= 100000000 ? 'text-2xl' : (calcularCostoTotalConOverhead() >= 1000000 ? 'text-3xl' : 'text-4xl'))">$<span x-text="formatNumber(calcularCostoTotalConOverhead())"></span></p>
                         <p class="text-white/70 text-xs mt-2">✓ Incluye overhead de gastos fijos</p>
                     </div>
-                    
+
                     {{-- Barra de desglose --}}
                     <div class="p-4">
                         <p class="text-xs font-medium text-gray-500 mb-2">DESGLOSE</p>
@@ -194,6 +109,91 @@
                             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Overhead</span>
                         </div>
                     </div>
+                </div>
+
+                {{-- Materiales de Empaque --}}
+                <div class="card card-body">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-semibold text-pastry-dark text-sm flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                            Materiales
+                        </h3>
+                        <span x-show="calcularCostoMateriales() > 0" class="text-xs font-semibold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">
+                            $<span x-text="formatNumber(calcularCostoMateriales())"></span>
+                        </span>
+                    </div>
+
+                    <template x-if="materiales.length === 0">
+                        <div class="text-center py-4 bg-cream-50 rounded-lg border-2 border-dashed border-cream-300">
+                            <p class="text-gray-500 text-sm mb-1">Sin materiales</p>
+                            <a href="{{ route('materiales.create') }}" class="text-brand-600 hover:underline text-xs font-medium">
+                                Crear →
+                            </a>
+                        </div>
+                    </template>
+
+                    <template x-if="materiales.length > 0">
+                        <div class="space-y-3">
+                            {{-- Chips de selección rápida --}}
+                            <div class="flex flex-wrap gap-1.5">
+                                <template x-for="mat in materiales" :key="mat.id">
+                                    <button type="button"
+                                            @click="quickAddMaterial(String(mat.id))"
+                                            :class="isMaterialSelected(String(mat.id)) ? 'bg-blue-500 text-white border-blue-500' : 'bg-white text-gray-600 border-gray-200 hover:border-blue-400'"
+                                            class="px-2 py-1 text-xs rounded-full border transition-all flex items-center gap-1">
+                                        <span x-text="mat.nombre"></span>
+                                        <template x-if="isMaterialSelected(String(mat.id))">
+                                            <span class="bg-white/30 px-1 rounded-full text-[10px]" x-text="getMaterialCantidad(String(mat.id))"></span>
+                                        </template>
+                                    </button>
+                                </template>
+                            </div>
+
+                            {{-- Lista compacta de seleccionados --}}
+                            <template x-if="selectedMateriales.filter(m => m.material_id).length > 0">
+                                <div class="space-y-1.5 pt-2 border-t border-cream-200">
+                                    <template x-for="(item, index) in selectedMateriales" :key="index">
+                                        <div x-show="item.material_id" class="flex items-center gap-2 p-2 bg-blue-50 rounded-lg border border-blue-100">
+                                            <div class="flex-1 min-w-0">
+                                                <p class="font-medium text-gray-700 text-xs truncate" x-text="getMaterialNombre(item.material_id)"></p>
+                                            </div>
+
+                                            {{-- Control cantidad compacto --}}
+                                            <div class="flex items-center bg-white rounded border border-blue-200">
+                                                <button type="button"
+                                                        @click="item.cantidad = Math.max(1, (parseInt(item.cantidad) || 1) - 1)"
+                                                        class="w-6 h-6 flex items-center justify-center text-blue-600 hover:bg-blue-50">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                                    </svg>
+                                                </button>
+                                                <input type="number" x-model="item.cantidad" min="1" class="w-8 text-center text-xs font-semibold border-0 focus:ring-0 p-0 bg-transparent">
+                                                <button type="button"
+                                                        @click="item.cantidad = (parseInt(item.cantidad) || 1) + 1"
+                                                        class="w-6 h-6 flex items-center justify-center text-blue-600 hover:bg-blue-50">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <span class="text-xs font-bold text-blue-700 w-16 text-right">$<span x-text="formatNumber(calcularSubtotalMaterial(index))"></span></span>
+
+                                            <button type="button" @click="removeMaterial(index)" class="p-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <input type="hidden" name="materiales_data" :value="JSON.stringify(selectedMateriales.filter(m => m.material_id))">
                 </div>
                 
                 {{-- Costos de producción --}}
