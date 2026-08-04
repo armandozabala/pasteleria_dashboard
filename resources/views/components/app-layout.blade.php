@@ -27,6 +27,25 @@
         {{-- Sidebar --}}
         @include('layouts.partials.sidebar')
 
+        {{-- Banner de impersonación --}}
+        @if(session('impersonating_user_id'))
+        <div class="fixed top-0 left-0 right-0 z-50 bg-amber-500 text-white px-4 py-2 flex items-center justify-between text-sm font-medium shadow-lg">
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+                <span>Estás viendo como: <strong>{{ auth()->user()->empresa_nombre ?? auth()->user()->nombre }}</strong></span>
+            </div>
+            <form method="POST" action="{{ route('admin.negocios.desimpersonar') }}" class="flex-shrink-0">
+                @csrf
+                <button type="submit" class="ml-4 px-3 py-1 bg-white/20 hover:bg-white/30 rounded-lg transition-colors text-xs font-semibold">
+                    ← Volver a root
+                </button>
+            </form>
+        </div>
+        @endif
+
         {{-- Main Content --}}
         <div class="main-content flex-1 flex flex-col min-w-0 transition-all duration-300"
              :class="{ 'lg:ml-64': sidebarOpen, 'lg:ml-20': !sidebarOpen }">
@@ -34,7 +53,7 @@
             @include('layouts.partials.navbar')
 
             {{-- Content --}}
-            <main class="flex-1 p-4 lg:p-8 mt-16 pb-20 lg:pb-8">
+            <main class="flex-1 p-4 lg:p-8 pb-20 lg:pb-8 {{ session('impersonating_user_id') ? 'mt-24' : 'mt-16' }}">
                 {{-- Flash Messages --}}
                 @if(session('success'))
                     <div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-800 rounded-xl animate-fade-in"
