@@ -83,7 +83,7 @@
         
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {{-- Sidebar de costos inteligente --}}
-            <div class="space-y-4 lg-side-col">
+            <div class="space-y-4 lg-side-col lg:order-2">
                 {{-- Costo Total Real (Header destacado) --}}
                 <div class="card overflow-hidden border-0 shadow-lg">
                     <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-5 text-white">
@@ -386,7 +386,7 @@
                 </div>
             </div>
             
-            <div class="space-y-6 lg-main-col">
+            <div class="space-y-6 lg-main-col lg:col-span-2 lg:order-1">
                 <div class="card card-body space-y-4">
                     <h3 class="font-semibold text-pastry-dark">Información Básica</h3>
                     
