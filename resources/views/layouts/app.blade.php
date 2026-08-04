@@ -12,7 +12,8 @@
 </head>
 <body class="min-h-screen" x-data="{
     sidebarOpen: window.innerWidth >= 1024,
-    isMobile: window.innerWidth < 1024
+    isMobile: window.innerWidth < 1024,
+    moreOpen: false
 }" @resize.window="isMobile = window.innerWidth < 1024; if (!isMobile && !sidebarOpen) sidebarOpen = true">
     <div class="flex min-h-screen">
         {{-- Overlay móvil --}}
@@ -31,7 +32,7 @@
             @include('layouts.partials.navbar')
 
             {{-- Content --}}
-            <main class="flex-1 p-4 lg:p-8 mt-16">
+            <main class="flex-1 p-4 lg:p-8 mt-16 pb-20 lg:pb-8">
                 {{-- Flash Messages --}}
                 @if(session('success'))
                     <div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-800 rounded-xl animate-fade-in" 
@@ -64,6 +65,9 @@
                 </div>
             </main>
             
+            {{-- Bottom Nav (mobile + tablet) --}}
+            @include('layouts.partials.bottom-nav')
+
             {{-- Footer --}}
             <footer class="py-4 px-6 text-center text-sm text-gray-500 border-t border-cream-200">
                 <p>&copy; {{ date('Y') }} Pastelería App. Todos los derechos reservados.</p>
