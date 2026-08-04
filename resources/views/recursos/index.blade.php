@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="title">Recursos</x-slot>
 
-    <div x-data="recursosPage()" x-init="setTimeout(() => loading = false, 500)">
+    <div x-data="recursosPage()" x-init="setTimeout(() => { loading = false; filterRecursos(); }, 500)">
         <div class="page-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="page-title">Recursos</h1>
@@ -706,7 +706,7 @@
                 deleteModal: false,
                 loading: true,
                 searchQuery: '',
-                tipoFiltro: '',
+                tipoFiltro: localStorage.getItem('recursos_tipo_filtro') || '',
                 sortCol: 'nombre',
                 sortDir: 'asc',
                 recursoDelete: { tipo: '', id: null, nombre: '' },
@@ -727,6 +727,7 @@
                 filterRecursos() {
                     const query = this.searchQuery.toLowerCase().trim();
                     const tipo = this.tipoFiltro;
+                    localStorage.setItem('recursos_tipo_filtro', tipo);
                     document.querySelectorAll('.recurso-row').forEach(row => {
                         const data = row.dataset.search || '';
                         const rowTipo = row.dataset.tipo || '';
