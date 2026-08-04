@@ -12,23 +12,34 @@
     <link href="{{ mix('css/app.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
-<body class="min-h-screen" x-data="{ sidebarOpen: true }">
+<body class="min-h-screen" x-data="{
+    sidebarOpen: window.innerWidth >= 1024,
+    isMobile: window.innerWidth < 1024,
+    moreOpen: false
+}" @resize.window="isMobile = window.innerWidth < 1024; if (isMobile) { sidebarOpen = false } else if (!sidebarOpen) { sidebarOpen = true }">
     <div class="flex min-h-screen">
+        {{-- Overlay móvil --}}
+        <div x-show="sidebarOpen && isMobile"
+             x-cloak
+             @click="sidebarOpen = false"
+             class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"></div>
+
         {{-- Sidebar --}}
         @include('layouts.partials.sidebar')
-        
+
         {{-- Main Content --}}
-        <div class="flex-1 flex flex-col" :class="sidebarOpen ? 'ml-64' : 'ml-20'">
+        <div class="main-content flex-1 flex flex-col min-w-0 transition-all duration-300"
+             :class="{ 'lg:ml-64': sidebarOpen, 'lg:ml-20': !sidebarOpen }">
             {{-- Navbar --}}
             @include('layouts.partials.navbar')
-            
+
             {{-- Content --}}
-            <main class="flex-1 p-6 lg:p-8 mt-16">
+            <main class="flex-1 p-4 lg:p-8 mt-16 pb-20 lg:pb-8">
                 {{-- Flash Messages --}}
                 @if(session('success'))
-                    <div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-800 rounded-xl animate-fade-in" 
-                         x-data="{ show: true }" 
-                         x-show="show" 
+                    <div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-800 rounded-xl animate-fade-in"
+                         x-data="{ show: true }"
+                         x-show="show"
                          x-init="setTimeout(() => show = false, 5000)">
                         <div class="flex items-center gap-2">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -38,7 +49,7 @@
                         </div>
                     </div>
                 @endif
-                
+
                 @if(session('error'))
                     <div class="mb-6 p-4 bg-red-100 border border-red-300 text-red-800 rounded-xl animate-fade-in">
                         <div class="flex items-center gap-2">
@@ -49,20 +60,23 @@
                         </div>
                     </div>
                 @endif
-                
+
                 {{-- Page Content --}}
-                <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-lg p-6 lg:p-8 min-h-full border border-white/90">
+                <div class="bg-white/70 backdrop-blur-xl rounded-2xl lg:rounded-3xl shadow-lg p-4 lg:p-8 min-h-full border border-white/90 overflow-x-hidden">
                     {{ $slot }}
                 </div>
             </main>
-            
+
+            {{-- Bottom Nav (mobile + tablet) --}}
+            @include('layouts.partials.bottom-nav')
+
             {{-- Footer --}}
-            <footer class="py-4 px-6 text-center text-sm text-gray-500 border-t border-cream-200">
+            <footer class="hidden lg:block py-4 px-6 text-center text-sm text-gray-500 border-t border-cream-200">
                 <p>&copy; {{ date('Y') }} Pastelería App. Todos los derechos reservados.</p>
             </footer>
         </div>
     </div>
-    
+
     <script src="{{ mix('js/app.js') }}" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     @stack('scripts')
