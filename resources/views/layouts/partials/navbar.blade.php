@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between h-full px-4 lg:px-6">
         {{-- Hamburger (solo mobile) --}}
         <button @click="sidebarOpen = !sidebarOpen"
-                class="lg:hidden p-2 rounded-xl text-gray-600 hover:bg-cream-200 hover:text-brand-600 transition-colors">
+                class="hidden p-2 rounded-xl text-gray-600 hover:bg-cream-200 hover:text-brand-600 transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
