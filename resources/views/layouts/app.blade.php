@@ -14,7 +14,7 @@
     sidebarOpen: window.innerWidth >= 1024,
     isMobile: window.innerWidth < 1024,
     moreOpen: false
-}" @resize.window="isMobile = window.innerWidth < 1024; if (!isMobile && !sidebarOpen) sidebarOpen = true">
+}" @resize.window="isMobile = window.innerWidth < 1024; if (isMobile) { sidebarOpen = false } else if (!sidebarOpen) { sidebarOpen = true }">
     <div class="flex min-h-screen">
         {{-- Overlay móvil --}}
         <div x-show="sidebarOpen && isMobile"
@@ -26,7 +26,7 @@
         @include('layouts.partials.sidebar')
 
         {{-- Main Content --}}
-        <div class="flex-1 flex flex-col min-w-0 transition-all duration-300"
+        <div class="main-content flex-1 flex flex-col min-w-0 transition-all duration-300"
              :class="{ 'lg:ml-64': sidebarOpen, 'lg:ml-20': !sidebarOpen }">
             {{-- Navbar --}}
             @include('layouts.partials.navbar')

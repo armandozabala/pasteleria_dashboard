@@ -884,6 +884,8 @@
     [x-cloak] { display: none !important; }
     /* Sidebar siempre oculto en mobile/tablet — bottom nav lo reemplaza */
     .sidebar-aside { display: none !important; }
+    /* Main content siempre sin margen izquierdo en mobile/tablet */
+    .main-content { margin-left: 0 !important; }
 }
 
 /* Bottom nav — arbitrary-value classes no detectadas por JIT */

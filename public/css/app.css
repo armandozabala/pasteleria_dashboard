@@ -5861,6 +5861,12 @@ h1, h2, h3, h4, h5, h6{
   .sidebar-aside {
     display: none !important;
   }
+
+  /* Main content siempre sin margen izquierdo en mobile/tablet */
+
+  .main-content {
+    margin-left: 0 !important;
+  }
 }
 
 /* Bottom nav — arbitrary-value classes no detectadas por JIT */
@@ -6769,10 +6775,6 @@ h1, h2, h3, h4, h5, h6{
     display: block;
   }
 
-  .lg\:flex{
-    display: flex;
-  }
-
   .lg\:hidden{
     display: none;
   }
@@ -6866,7 +6868,7 @@ h1, h2, h3, h4, h5, h6{
   }
 }
 
-/* Bottom nav — arbitrary classes (appended manually, build toolchain incompatible with Node 26) */
+/* Bottom nav — arbitrary classes */
 .min-h-\[44px\]{min-height:44px}
 .max-h-\[70vh\]{max-height:70vh}
 .text-\[10px\]{font-size:10px;line-height:1}
