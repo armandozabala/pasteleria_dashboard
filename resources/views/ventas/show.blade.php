@@ -1,6 +1,12 @@
 <x-app-layout>
     <x-slot name="title">Venta #{{ $venta->id }}</x-slot>
     
+    <div x-data="{
+        showDeleteModal: false,
+        openDeleteModal() { this.showDeleteModal = true; },
+        closeDeleteModal() { this.showDeleteModal = false; }
+    }">
+
     <div class="page-header flex-col sm:flex-row gap-4">
         <div class="flex items-center gap-4">
             <a href="{{ route('ventas.index') }}" class="p-2 hover:bg-cream-200 rounded-xl transition-colors">
@@ -340,18 +346,77 @@
                     Generar Factura PDF
                 </a>
                 
-                <form action="{{ route('ventas.destroy', $venta) }}" method="POST" 
-                      onsubmit="return confirm('¿Estás seguro de eliminar esta venta?')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-danger w-full">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                        </svg>
-                        Eliminar Venta
-                    </button>
-                </form>
+                <button type="button" @click="openDeleteModal()" class="btn btn-danger w-full">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                    Eliminar Venta
+                </button>
             </div>
         </div>
     </div>
+
+    {{-- Modal de confirmación de eliminación --}}
+    <template x-teleport="body">
+        <div x-show="showDeleteModal"
+             x-cloak
+             class="fixed inset-0 z-[9999] overflow-y-auto"
+             @keydown.escape.window="closeDeleteModal()">
+
+            <div x-show="showDeleteModal"
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 class="fixed inset-0 bg-black/60 backdrop-blur-sm"
+                 @click="closeDeleteModal()"></div>
+
+            <div class="fixed inset-0 z-10 overflow-y-auto">
+                <div class="flex min-h-full items-center justify-center p-4">
+                    <div x-show="showDeleteModal"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 scale-95"
+                         x-transition:enter-end="opacity-100 scale-100"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 scale-100"
+                         x-transition:leave-end="opacity-0 scale-95"
+                         class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden"
+                         @click.stop>
+
+                        <div class="p-6 text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">¿Eliminar esta venta?</h3>
+                            <p class="text-gray-600 mb-1">Venta <span class="font-semibold text-pastry-dark">#{{ $venta->id }}</span></p>
+                            <p class="text-gray-500 text-sm">{{ $venta->cliente_nombre }}</p>
+                            <p class="text-sm text-gray-500 mt-3">Esta acción no se puede deshacer.</p>
+                        </div>
+
+                        <div class="px-6 py-4 bg-gray-50 flex gap-3">
+                            <button type="button" @click="closeDeleteModal()" class="btn btn-secondary flex-1">
+                                Cancelar
+                            </button>
+                            <form action="{{ route('ventas.destroy', $venta) }}" method="POST" class="flex-1">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger w-full">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                    Sí, eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    </div>{{-- end x-data --}}
 </x-app-layout>

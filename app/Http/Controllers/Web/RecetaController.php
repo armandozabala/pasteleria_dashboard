@@ -390,7 +390,7 @@ class RecetaController extends Controller
     public function pdf(Receta $receta)
     {
         $this->authorize('view', $receta);
-        $receta->load(['ingredientes', 'pasos']);
+        $receta->load(['ingredientes', 'pasos', 'preparaciones']);
         $user = request()->user();
         
         return view('recetas.pdf', compact('receta', 'user'));

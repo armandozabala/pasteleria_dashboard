@@ -173,6 +173,47 @@
         .ingredients-table .total-row td {
             border-top: 2px solid #8B4513;
         }
+
+        .ingredients-table .subtotal-ing td {
+            background: #FFF0E0;
+            border-top: 1px solid #E8D5C4;
+            border-bottom: 1px dashed #E8D5C4;
+            color: #8B4513;
+            font-style: italic;
+        }
+
+        .ingredients-table .prep-row {
+            background: #F5F3FF;
+        }
+
+        .ingredients-table .prep-row td:last-child {
+            color: #7C3AED;
+        }
+
+        .prep-badge {
+            display: inline-block;
+            background: #EDE9FE;
+            color: #7C3AED;
+            font-size: 9px;
+            padding: 1px 5px;
+            border-radius: 3px;
+            margin-left: 6px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            vertical-align: middle;
+            text-transform: uppercase;
+        }
+
+        .ingredients-table .subtotal-prep td {
+            background: #EDE9FE;
+            border-top: 1px solid #C4B5FD;
+            color: #7C3AED;
+            font-style: italic;
+        }
+
+        .cost-row.preparaciones span:last-child {
+            color: #7C3AED;
+        }
         
         /* Steps */
         .steps-list {
@@ -385,35 +426,74 @@
             </div>
         </div>
 
-        <!-- Ingredients -->
+        <!-- Ingredients & Preparations -->
+        @php
+            $totalIngredientes = 0;
+            $totalPreparaciones = $receta->preparaciones->sum('pivot.costo');
+            $tienePreparaciones = $receta->preparaciones->count() > 0;
+            $tieneIngredientes  = $receta->ingredientes->count() > 0;
+        @endphp
         <div class="section">
             <h3 class="section-title">
                 <span class="icon">📦</span>
-                Ingredientes
+                Ingredientes{{ $tienePreparaciones ? ' y Preparaciones' : '' }}
             </h3>
             <table class="ingredients-table">
                 <thead>
                     <tr>
-                        <th>Ingrediente</th>
+                        <th>Nombre</th>
                         <th>Cantidad</th>
                         <th>Unidad</th>
                         <th>Costo</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @php $totalIngredientes = 0; @endphp
+                    {{-- Ingredientes --}}
                     @foreach($receta->ingredientes as $ing)
                         @php $totalIngredientes += $ing->pivot->costo; @endphp
                         <tr>
                             <td>{{ $ing->nombre }}</td>
-                            <td>{{ $ing->pivot->cantidad }}</td>
+                            <td>{{ (float) $ing->pivot->cantidad }}</td>
                             <td>{{ $ing->pivot->unidad }}</td>
                             <td>${{ number_format($ing->pivot->costo, 2) }}</td>
                         </tr>
                     @endforeach
+
+                    {{-- Subtotal ingredientes (solo si hay los dos tipos) --}}
+                    @if($tieneIngredientes && $tienePreparaciones)
+                    <tr class="subtotal-ing">
+                        <td colspan="3"><em>Subtotal ingredientes</em></td>
+                        <td><em>${{ number_format($totalIngredientes, 2) }}</em></td>
+                    </tr>
+                    @endif
+
+                    {{-- Preparaciones --}}
+                    @foreach($receta->preparaciones as $prep)
+                    <tr class="prep-row">
+                        <td>
+                            {{ $prep->nombre }}
+                            <span class="prep-badge">Prep</span>
+                        </td>
+                        <td>{{ (float) $prep->pivot->cantidad }}</td>
+                        <td>{{ $prep->pivot->unidad }}</td>
+                        <td>${{ number_format($prep->pivot->costo, 2) }}</td>
+                    </tr>
+                    @endforeach
+
+                    {{-- Subtotal preparaciones (solo si hay los dos tipos) --}}
+                    @if($tieneIngredientes && $tienePreparaciones)
+                    <tr class="subtotal-prep">
+                        <td colspan="3"><em>Subtotal preparaciones</em></td>
+                        <td><em>${{ number_format($totalPreparaciones, 2) }}</em></td>
+                    </tr>
+                    @endif
+
+                    {{-- Total general --}}
                     <tr class="total-row">
-                        <td colspan="3"><strong>Total Ingredientes</strong></td>
-                        <td><strong>${{ number_format($totalIngredientes, 2) }}</strong></td>
+                        <td colspan="3">
+                            <strong>Total {{ $tienePreparaciones ? 'materias primas' : 'ingredientes' }}</strong>
+                        </td>
+                        <td><strong>${{ number_format($totalIngredientes + $totalPreparaciones, 2) }}</strong></td>
                     </tr>
                 </tbody>
             </table>
@@ -449,12 +529,28 @@
                 Análisis de Costos y Ganancias
             </h3>
             <div class="costs-grid">
+                @php
+                    $costoIngPDF  = $receta->ingredientes->sum('pivot.costo');
+                    $costoPrepPDF = $receta->preparaciones->sum('pivot.costo');
+                    $costoTotalPDF = $costoIngPDF + $costoPrepPDF
+                                   + $receta->costo_mano_obra
+                                   + $receta->costo_servicios
+                                   + $receta->costo_otros;
+                    $ganancia = $receta->precio_venta - $costoTotalPDF;
+                    $margen   = $receta->precio_venta > 0 ? ($ganancia / $receta->precio_venta) * 100 : 0;
+                @endphp
                 <div class="costs-breakdown">
                     <h4 style="margin-bottom: 15px; color: #8B4513;">Desglose de Costos</h4>
                     <div class="cost-row">
                         <span>Ingredientes</span>
-                        <span>${{ number_format($receta->ingredientes->sum('pivot.costo'), 2) }}</span>
+                        <span>${{ number_format($costoIngPDF, 2) }}</span>
                     </div>
+                    @if($costoPrepPDF > 0)
+                    <div class="cost-row preparaciones">
+                        <span>Preparaciones</span>
+                        <span>${{ number_format($costoPrepPDF, 2) }}</span>
+                    </div>
+                    @endif
                     <div class="cost-row">
                         <span>Mano de obra</span>
                         <span>${{ number_format($receta->costo_mano_obra, 2) }}</span>
@@ -469,18 +565,13 @@
                     </div>
                     <div class="cost-row total">
                         <span>COSTO TOTAL</span>
-                        <span style="color: #C62828;">${{ number_format($receta->costo_total, 2) }}</span>
+                        <span style="color: #C62828;">${{ number_format($costoTotalPDF, 2) }}</span>
                     </div>
                     <div class="cost-row" style="border: none; padding-top: 15px;">
                         <span><strong>Precio de Venta</strong></span>
                         <span style="color: #2E7D32; font-weight: bold;">${{ number_format($receta->precio_venta, 2) }}</span>
                     </div>
                 </div>
-                
-                @php
-                    $ganancia = $receta->precio_venta - $receta->costo_total;
-                    $margen = $receta->precio_venta > 0 ? ($ganancia / $receta->precio_venta) * 100 : 0;
-                @endphp
                 <div class="profit-box {{ $ganancia < 0 ? 'negative' : '' }}">
                     <div class="label">Ganancia por Unidad</div>
                     <div class="amount">{{ $ganancia >= 0 ? '+' : '' }}${{ number_format($ganancia, 2) }}</div>

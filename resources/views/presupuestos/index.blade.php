@@ -1,7 +1,8 @@
 <x-app-layout>
     <x-slot name="title">Presupuestos</x-slot>
-    
+
     {{-- Flatpickr CSS --}}
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/airbnb.css">
     <style>
@@ -25,6 +26,19 @@
         }
     </style>
     
+    <div x-data="{
+        showDeleteModal: false,
+        presupuestoToDelete: null,
+        openDeleteModal(url, nombre, numero) {
+            this.presupuestoToDelete = { url, nombre, numero };
+            this.showDeleteModal = true;
+        },
+        closeDeleteModal() {
+            this.showDeleteModal = false;
+            this.presupuestoToDelete = null;
+        }
+    }">
+
     <div class="page-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="page-title">Presupuestos</h1>
@@ -289,18 +303,14 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                             </svg>
                                         </a>
-                                        <form action="{{ route('presupuestos.destroy', $presupuesto) }}" method="POST" class="inline-flex"
-                                              onsubmit="return confirm('¿Estás seguro de eliminar este presupuesto?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                    class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 rounded-xl transition-all duration-200 hover:shadow-md"
-                                                    data-tooltip="Eliminar">
-                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                                </svg>
-                                            </button>
-                                        </form>
+                                        <button type="button"
+                                                @click="openDeleteModal('{{ route('presupuestos.destroy', $presupuesto) }}', '{{ addslashes($presupuesto->cliente_nombre) }}', '{{ $presupuesto->numero_formateado }}')"
+                                                class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                                data-tooltip="Eliminar">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -317,6 +327,75 @@
         @endif
     </div>
     
+    {{-- Modal de confirmación de eliminación --}}
+    <template x-teleport="body">
+        <div x-show="showDeleteModal"
+             x-cloak
+             class="fixed inset-0 z-[9999] overflow-y-auto"
+             @keydown.escape.window="closeDeleteModal()">
+
+            {{-- Overlay --}}
+            <div x-show="showDeleteModal"
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 class="fixed inset-0 bg-black/60 backdrop-blur-sm"
+                 @click="closeDeleteModal()"></div>
+
+            {{-- Modal --}}
+            <div class="fixed inset-0 z-10 overflow-y-auto">
+                <div class="flex min-h-full items-center justify-center p-4">
+                    <div x-show="showDeleteModal"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 scale-95"
+                         x-transition:enter-end="opacity-100 scale-100"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 scale-100"
+                         x-transition:leave-end="opacity-0 scale-95"
+                         class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden"
+                         @click.stop>
+
+                        {{-- Header --}}
+                        <div class="p-6 text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">¿Eliminar presupuesto?</h3>
+                            <p class="text-gray-600 mb-1">Estás a punto de eliminar el presupuesto de:</p>
+                            <p class="font-semibold text-pastry-dark text-lg" x-text="presupuestoToDelete?.nombre"></p>
+                            <span class="inline-flex items-center px-2.5 py-1 mt-1 rounded-lg bg-fuchsia-100 text-fuchsia-700 font-mono font-semibold text-sm" x-text="presupuestoToDelete?.numero"></span>
+                            <p class="text-sm text-gray-500 mt-3">Esta acción no se puede deshacer.</p>
+                        </div>
+
+                        {{-- Acciones --}}
+                        <div class="px-6 py-4 bg-gray-50 flex gap-3">
+                            <button type="button" @click="closeDeleteModal()" class="btn btn-secondary flex-1">
+                                Cancelar
+                            </button>
+                            <form :action="presupuestoToDelete?.url" method="POST" class="flex-1">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger w-full">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                    Sí, eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    </div>{{-- /x-data --}}
+
     {{-- Flatpickr JS --}}
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
