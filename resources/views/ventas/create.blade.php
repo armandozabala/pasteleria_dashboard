@@ -188,11 +188,11 @@
                     {{-- Nombre - Con botón de búsqueda al lado --}}
                     <div>
                         <label class="form-label">Nombre del Cliente *</label>
-                        <div class="flex gap-2">
-                            <input type="text" name="cliente_nombre" x-model="cliente_nombre" class="form-input flex-1 py-2 text-sm" placeholder="Nombre completo" required>
-                            <button type="button" 
+                        <div class="flex items-stretch gap-2">
+                            <input type="text" name="cliente_nombre" x-model="cliente_nombre" class="form-input flex-1" placeholder="Nombre completo" required>
+                            <button type="button"
                                     @click="showClienteModal = true"
-                                    class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 rounded-lg transition-all shadow-sm hover:shadow-md">
+                                    class="inline-flex items-center gap-2 px-4 text-sm font-medium text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 rounded-xl transition-all shadow-sm hover:shadow-md whitespace-nowrap">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                                 </svg>
