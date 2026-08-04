@@ -20,7 +20,7 @@
         <div x-show="sidebarOpen && isMobile"
              x-cloak
              @click="sidebarOpen = false"
-             class="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden"></div>
+             class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"></div>
 
         {{-- Sidebar --}}
         @include('layouts.partials.sidebar')
@@ -69,7 +69,7 @@
             @include('layouts.partials.bottom-nav')
 
             {{-- Footer --}}
-            <footer class="py-4 px-6 text-center text-sm text-gray-500 border-t border-cream-200">
+            <footer class="hidden lg:block py-4 px-6 text-center text-sm text-gray-500 border-t border-cream-200">
                 <p>&copy; {{ date('Y') }} Pastelería App. Todos los derechos reservados.</p>
             </footer>
         </div>
