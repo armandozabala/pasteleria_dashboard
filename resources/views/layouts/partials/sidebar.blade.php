@@ -1,4 +1,4 @@
-<aside class="fixed top-0 left-0 h-full z-40 bg-gradient-to-b from-violet-900 via-fuchsia-900 to-purple-900 shadow-2xl flex flex-col transition-all duration-300"
+<aside class="sidebar-aside fixed top-0 left-0 h-full z-40 bg-gradient-to-b from-violet-900 via-fuchsia-900 to-purple-900 shadow-2xl flex flex-col transition-all duration-300"
        :class="{
            'w-64': sidebarOpen,
            'w-20': !sidebarOpen && !isMobile,

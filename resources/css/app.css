@@ -879,9 +879,11 @@
     }
 }
 
-/* Sidebar cerrado en mobile no ocupa espacio */
+/* Sidebar y ajustes mobile */
 @media (max-width: 1023px) {
     [x-cloak] { display: none !important; }
+    /* Sidebar siempre oculto en mobile/tablet — bottom nav lo reemplaza */
+    .sidebar-aside { display: none !important; }
 }
 
 /* Bottom nav — arbitrary-value classes no detectadas por JIT */

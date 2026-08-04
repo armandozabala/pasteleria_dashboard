@@ -5849,10 +5849,16 @@ h1, h2, h3, h4, h5, h6{
   }
 }
 
-/* Sidebar cerrado en mobile no ocupa espacio */
+/* Sidebar y ajustes mobile */
 
 @media (max-width: 1023px) {
   [x-cloak] {
+    display: none !important;
+  }
+
+  /* Sidebar siempre oculto en mobile/tablet — bottom nav lo reemplaza */
+
+  .sidebar-aside {
     display: none !important;
   }
 }
@@ -6761,6 +6767,10 @@ h1, h2, h3, h4, h5, h6{
 
   .lg\:block{
     display: block;
+  }
+
+  .lg\:flex{
+    display: flex;
   }
 
   .lg\:hidden{
