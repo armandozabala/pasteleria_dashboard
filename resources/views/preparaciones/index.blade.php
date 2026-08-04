@@ -4,9 +4,9 @@
     <div class="page-header">
         <div>
             <h1 class="page-title">Preparaciones</h1>
-            <p class="page-subtitle">Recetas base con costo por lote (cremas, rellenos, bases)</p>
+            <p class="page-subtitle mt-2">Recetas base con costo por lote (cremas, rellenos, bases)</p>
         </div>
-        <a href="{{ route('preparaciones.create') }}" class="btn btn-primary">
+        <a href="{{ route('preparaciones.create') }}" class="btn btn-primary mt-4 md:mt-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>

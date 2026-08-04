@@ -261,101 +261,99 @@
                     <input type="hidden" name="ingredientes_data" :value="JSON.stringify(selectedIngredientes)">
 
                     {{-- Preparaciones Base --}}
-                    <div class="mt-6 pt-5 border-t border-violet-200" x-show="preparaciones.length > 0">
-                        <div class="flex items-center justify-between mb-1">
-                            <h4 class="font-semibold text-pastry-dark text-base flex items-center gap-2">
-                                <span class="px-2 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded-full">PREP</span>
-                                Preparaciones Base
-                            </h4>
-                            <span x-show="selectedPreparaciones.length > 0"
-                                  class="text-xs font-mono text-violet-700 font-semibold"
-                                  x-text="'Total PREP: $' + formatMoney(calcularCostoTotalPreparaciones())"></span>
+                    <div class="mt-5" x-show="preparaciones.length > 0">
+                        {{-- Divider --}}
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="flex-1 h-px bg-violet-200"></div>
+                            <span class="flex items-center gap-1.5 px-3 py-1 bg-violet-600 text-white text-xs font-bold rounded-full tracking-wide shadow-sm">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                PREP
+                            </span>
+                            <div class="flex-1 h-px bg-violet-200"></div>
                         </div>
-                        <p class="text-xs text-gray-400 mb-4">Cremas, rellenos u otras bases que preparás por lote</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-sm font-semibold text-gray-700 leading-tight">Preparaciones Base</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Cremas, rellenos u otras bases por lote</p>
+                            </div>
+                            <span x-show="selectedPreparaciones.length > 0"
+                                  class="text-xs font-semibold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-1 rounded-full"
+                                  x-text="'Total: $' + formatMoney(calcularCostoTotalPreparaciones())"></span>
+                        </div>
 
-                        <div class="space-y-3">
+                        <div class="space-y-2">
                             <template x-for="(item, index) in selectedPreparaciones" :key="index">
-                                <div class="rounded-xl border border-violet-200 overflow-hidden">
-                                    {{-- Cabecera de la fila --}}
-                                    <div class="flex justify-between items-center px-4 py-2 bg-violet-100">
-                                        <span class="text-xs font-semibold text-violet-700">
-                                            Preparación #<span x-text="index + 1"></span>
-                                        </span>
+                                <div class="rounded-xl border border-violet-200 bg-white overflow-hidden shadow-sm">
+
+                                    {{-- Fila principal: selector + botón eliminar --}}
+                                    <div class="flex items-center gap-3 px-3 py-2.5 bg-gradient-to-r from-violet-50 to-white border-b border-violet-100">
+                                        <span class="text-xs font-bold text-violet-400 w-5 text-center flex-shrink-0"
+                                              x-text="index + 1"></span>
+                                        <select x-model="item.preparacion_id"
+                                                @change="onPreparacionChange(index)"
+                                                class="flex-1 text-sm border-0 bg-transparent text-pastry-dark font-medium focus:ring-0 focus:outline-none cursor-pointer py-0">
+                                            <option value="">— Seleccioná una preparación —</option>
+                                            <template x-for="prep in preparaciones" :key="prep.id">
+                                                <option :value="prep.id" x-text="prep.nombre"></option>
+                                            </template>
+                                        </select>
                                         <button type="button" @click="removePreparacion(index)"
-                                                class="p-1 text-red-400 hover:bg-red-100 rounded transition-colors">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                class="flex-shrink-0 w-6 h-6 flex items-center justify-center text-gray-300 hover:text-red-400 hover:bg-red-50 rounded-full transition-colors">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
                                             </svg>
                                         </button>
                                     </div>
 
-                                    <div class="p-4 bg-violet-50 space-y-3">
-                                        {{-- Selector --}}
-                                        <div>
-                                            <label class="form-label text-xs">Preparación</label>
-                                            <select x-model="item.preparacion_id"
-                                                    @change="onPreparacionChange(index)"
-                                                    class="form-select">
-                                                <option value="">-- Seleccioná una preparación --</option>
-                                                <template x-for="prep in preparaciones" :key="prep.id">
-                                                    <option :value="prep.id.toString()" x-text="prep.nombre"></option>
-                                                </template>
-                                            </select>
+                                    {{-- Detalle: stats + cantidad (solo cuando hay preparación seleccionada) --}}
+                                    <template x-if="item.preparacion_id">
+                                        <div class="px-3 py-2.5 flex items-center gap-3 flex-wrap">
+                                            {{-- Badges de info --}}
+                                            <div class="flex items-center gap-1.5 flex-wrap flex-1">
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-md">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+                                                    <span x-text="parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) + getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span>
+                                                </span>
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-50 text-amber-700 text-xs rounded-md font-medium">
+                                                    <span x-text="'$' + formatMoney(getPreparacion(item.preparacion_id)?.costo_total)"></span>
+                                                </span>
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-violet-50 text-violet-700 text-xs rounded-md font-medium">
+                                                    <span x-text="'$' + formatMoney(getPreparacion(item.preparacion_id)?.costo_por_unidad)"></span>
+                                                    /<span x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span>
+                                                </span>
+                                            </div>
+
+                                            {{-- Input cantidad + unidad --}}
+                                            <div class="flex items-center gap-2 flex-shrink-0">
+                                                <input type="number" x-model="item.cantidad" step="0.001" min="0"
+                                                       class="form-input w-24 text-sm text-center"
+                                                       placeholder="0">
+                                                <select x-model="item.unidad" class="form-select w-24 text-sm">
+                                                    <template x-for="u in getUnidadesCompatibles(getPreparacion(item.preparacion_id)?.rendimiento_unidad)" :key="u">
+                                                        <option :value="u" x-text="u"></option>
+                                                    </template>
+                                                </select>
+                                            </div>
                                         </div>
+                                    </template>
 
-                                        {{-- Info de la prep seleccionada --}}
-                                        <template x-if="item.preparacion_id">
-                                            <div class="grid grid-cols-3 gap-2 p-3 bg-white rounded-lg border border-violet-100 text-center">
-                                                <div>
-                                                    <p class="text-xs text-gray-400">Rinde</p>
-                                                    <p class="text-sm font-semibold text-pastry-dark"
-                                                       x-text="parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) + ' ' + getPreparacion(item.preparacion_id)?.rendimiento_unidad"></p>
-                                                </div>
-                                                <div>
-                                                    <p class="text-xs text-gray-400">Costo lote</p>
-                                                    <p class="text-sm font-semibold text-amber-700"
-                                                       x-text="'$' + formatMoney(getPreparacion(item.preparacion_id)?.costo_total)"></p>
-                                                </div>
-                                                <div>
-                                                    <p class="text-xs text-gray-400">Por <span x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span></p>
-                                                    <p class="text-sm font-semibold text-violet-700"
-                                                       x-text="'$' + formatMoney(getPreparacion(item.preparacion_id)?.costo_por_unidad)"></p>
-                                                </div>
-                                            </div>
-                                        </template>
-
-                                        {{-- Cantidad + unidad --}}
-                                        <template x-if="item.preparacion_id">
-                                            <div>
-                                                <label class="form-label text-xs">¿Cuánto usás?</label>
-                                                <div class="flex items-center gap-2">
-                                                    <input type="number" x-model="item.cantidad" step="0.001" min="0"
-                                                           class="form-input flex-1" placeholder="0">
-                                                    <select x-model="item.unidad" class="form-select w-20 flex-shrink-0">
-                                                        <template x-for="u in getUnidadesCompatibles(getPreparacion(item.preparacion_id)?.rendimiento_unidad)" :key="u">
-                                                            <option :value="u" x-text="u"></option>
-                                                        </template>
-                                                    </select>
-                                                </div>
-                                                <div class="mt-1.5 flex items-center justify-between">
-                                                    <span class="text-xs text-gray-400"
-                                                          x-show="item.cantidad > 0"
-                                                          x-text="getPorcentajeLote(index) + '% del lote'"></span>
-                                                    <p class="text-xs text-violet-700 font-mono font-semibold ml-auto"
-                                                       x-show="item.cantidad > 0"
-                                                       x-text="'Costo: $' + formatMoney(calcularCostoPreparacion(index))"></p>
-                                                </div>
-                                            </div>
-                                        </template>
-                                    </div>
+                                    {{-- Barra de costo (solo cuando hay cantidad) --}}
+                                    <template x-if="item.preparacion_id && item.cantidad > 0">
+                                        <div class="px-3 py-1.5 bg-violet-50 border-t border-violet-100 flex items-center justify-between">
+                                            <span class="text-xs text-gray-400"
+                                                  x-text="getPorcentajeLote(index) + '% del lote'"></span>
+                                            <span class="text-xs font-semibold text-violet-700"
+                                                  x-text="'$' + formatMoney(calcularCostoPreparacion(index))"></span>
+                                        </div>
+                                    </template>
                                 </div>
                             </template>
                         </div>
 
                         <button type="button" @click="addPreparacion()"
-                                class="mt-3 flex items-center gap-2 text-sm text-violet-700 hover:text-violet-900 font-medium py-2 px-3 rounded-lg hover:bg-violet-50 transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                class="mt-3 flex items-center gap-1.5 text-sm text-violet-600 hover:text-violet-800 font-medium py-1.5 px-3 rounded-lg hover:bg-violet-50 transition-colors border border-dashed border-violet-300 hover:border-violet-400 w-full justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
                             </svg>
                             Agregar preparación
                         </button>
@@ -742,58 +740,53 @@
                             </div>
                         </div>
                         
-                        {{-- Análisis de Ganancia --}}
-                        <div class="card overflow-hidden" :class="calcularGanancia() >= 0 ? 'border-green-200' : 'border-red-200'">
-                            <div class="px-5 py-4" :class="calcularGanancia() >= 0 ? 'bg-gradient-to-r from-green-500 to-green-600' : 'bg-gradient-to-r from-red-500 to-red-600'">
-                                <h3 class="font-semibold text-white text-lg flex items-center gap-2">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                                    </svg>
-                                    Análisis de Ganancia
-                                </h3>
-                            </div>
-                            <div class="p-5">
-                                <div class="grid grid-cols-2 gap-4">
-                                    {{-- Ganancia por unidad --}}
-                                    <div class="text-center p-4 rounded-xl" :class="calcularGanancia() >= 0 ? 'bg-green-50' : 'bg-red-50'">
-                                        <p class="text-sm text-gray-600 mb-1">Ganancia por unidad</p>
-                                        <p class="text-3xl font-bold tabular-nums" :class="calcularGanancia() >= 0 ? 'text-green-600' : 'text-red-600'">
-                                            <span x-text="calcularGanancia() >= 0 ? '+$' : '-$'"></span><span x-text="formatMoney(Math.abs(calcularGanancia()))"></span>
-                                        </p>
-                                    </div>
+                        {{-- Análisis de Ganancia — fila única --}}
+                        <div class="rounded-xl overflow-hidden border"
+                             :class="calcularGanancia() >= 0 ? 'border-green-200' : 'border-red-200'">
+                            <div class="flex items-center gap-0 divide-x"
+                                 :class="calcularGanancia() >= 0 ? 'bg-green-50 divide-green-200' : 'bg-red-50 divide-red-200'">
 
-                                    {{-- % Ganancia sobre costo --}}
-                                    <div class="text-center p-4 rounded-xl" :class="calcularMargen() >= 0 ? 'bg-green-50' : 'bg-red-50'">
-                                        <p class="text-sm text-gray-600 mb-1">% Ganancia sobre costo</p>
-                                        <p class="text-3xl font-bold tabular-nums" :class="calcularMargen() >= 0 ? 'text-green-600' : 'text-red-600'">
-                                            <span x-text="(calcularMargen() >= 0 ? '+' : '') + calcularMargen().toFixed(1)"></span>%
-                                        </p>
-                                    </div>
-                </div>
-                
-                                {{-- Indicador visual --}}
-                                <div class="mt-4 p-3 rounded-lg" :class="calcularMargen() >= 30 ? 'bg-green-100' : (calcularMargen() >= 15 ? 'bg-yellow-100' : 'bg-red-100')">
-                                    <div class="flex items-center gap-2">
-                                        <template x-if="calcularMargen() >= 30">
-                                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                            </svg>
-                                        </template>
-                                        <template x-if="calcularMargen() >= 15 && calcularMargen() < 30">
-                                            <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                                            </svg>
-                                        </template>
-                                        <template x-if="calcularMargen() < 15">
-                                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                            </svg>
-                                        </template>
-                                        <span class="text-sm font-medium" :class="calcularMargen() >= 30 ? 'text-green-700' : (calcularMargen() >= 15 ? 'text-yellow-700' : 'text-red-700')"
-                                              x-text="calcularMargen() >= 30 ? '¡Excelente margen de ganancia!' : (calcularMargen() >= 15 ? 'Margen aceptable, considera ajustar el precio' : 'Margen bajo, revisa tus costos o aumenta el precio')">
-                                        </span>
+                                {{-- Ganancia --}}
+                                <div class="flex items-center gap-2 px-3 py-3 flex-1 min-w-0">
+                                    <svg class="w-3.5 h-3.5 flex-shrink-0 opacity-50" :class="calcularGanancia() >= 0 ? 'text-green-600' : 'text-red-600'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                    </svg>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-[10px] font-medium opacity-50 leading-none mb-0.5"
+                                           :class="calcularGanancia() >= 0 ? 'text-green-700' : 'text-red-700'">Ganancia</p>
+                                        <p class="font-bold tabular-nums leading-none truncate"
+                                           :class="[calcularGanancia() >= 0 ? 'text-green-600' : 'text-red-600',
+                                                    Math.abs(calcularGanancia()) >= 1000000 ? 'text-xs' : (Math.abs(calcularGanancia()) >= 100000 ? 'text-sm' : 'text-base')]"
+                                           x-text="(calcularGanancia() >= 0 ? '+$' : '-$') + formatMoney(Math.abs(calcularGanancia()))"></p>
                                     </div>
                                 </div>
+
+                                {{-- Margen --}}
+                                <div class="flex items-center gap-2 px-3 py-3 w-28 flex-shrink-0">
+                                    <div>
+                                        <p class="text-[10px] font-medium opacity-50 leading-none mb-0.5"
+                                           :class="calcularMargen() >= 0 ? 'text-green-700' : 'text-red-700'">Margen</p>
+                                        <p class="font-bold tabular-nums leading-none"
+                                           :class="[calcularMargen() >= 0 ? 'text-green-600' : 'text-red-600',
+                                                    Math.abs(calcularMargen()) >= 1000 ? 'text-xs' : 'text-base']"
+                                           x-text="(calcularMargen() >= 0 ? '+' : '-') + Math.abs(calcularMargen()).toFixed(1) + '%'"></p>
+                                    </div>
+                                </div>
+
+                                {{-- Indicador --}}
+                                <div class="px-3 py-3 flex-shrink-0"
+                                     :class="calcularMargen() >= 30 ? 'bg-green-100' : (calcularMargen() >= 15 ? 'bg-yellow-50' : 'bg-red-100')">
+                                    <template x-if="calcularMargen() >= 30">
+                                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    </template>
+                                    <template x-if="calcularMargen() >= 15 && calcularMargen() < 30">
+                                        <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                    </template>
+                                    <template x-if="calcularMargen() < 15">
+                                        <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    </template>
+                                </div>
+                            </div>
                                 
                                 {{-- Desglose rápido --}}
                                 <div class="mt-4 pt-4 border-t border-cream-200">

@@ -98,7 +98,7 @@
     
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Main Info --}}
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-6 order-2 lg:order-1">
             @if($receta->imagen_url)
                 <div class="card">
                     <img src="{{ $receta->imagen_url }}" alt="{{ $receta->nombre }}" class="w-full h-64 object-cover rounded-t-2xl">
@@ -227,7 +227,7 @@
         </div>
         
         {{-- Sidebar --}}
-        <div class="space-y-6" x-data="costCalculator()">
+        <div class="space-y-6 order-1 lg:order-2" x-data="costCalculator()">
             @php
                 $costoIngredientes = $receta->ingredientes->sum('pivot.costo');
                 $costoPreparaciones = $receta->preparaciones->sum('pivot.costo');
@@ -247,12 +247,34 @@
                 $pctOverhead = $totalParaGrafico > 0 ? ($receta->overhead / $totalParaGrafico) * 100 : 0;
             @endphp
             
+            {{-- Precio de Venta --}}
+            <div class="card overflow-hidden">
+                <div class="p-5 bg-gradient-to-r from-fuchsia-500 to-pink-600 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <p class="text-sm font-semibold text-white/80 uppercase tracking-wider">Precio de Venta</p>
+                            </div>
+                            @if($rendimiento > 1)
+                                <p class="text-xs text-white/60">${{ number_format($precioPorUnidad, 0) }} / {{ Str::singular($receta->rendimiento_unidad) }}</p>
+                            @endif
+                        </div>
+                        @php $pvLen = strlen('$'.number_format($receta->precio_venta,0)); @endphp
+                        <p class="{{ $pvLen > 12 ? 'text-xl' : ($pvLen > 9 ? 'text-2xl' : 'text-3xl') }} font-bold tabular-nums">${{ number_format($receta->precio_venta, 0) }}</p>
+                    </div>
+                </div>
+            </div>
+
             {{-- Tarjeta principal de costos --}}
             <div class="card overflow-hidden border-0 shadow-lg">
                 {{-- Header con costo total --}}
                 <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-5 text-white">
                     <p class="text-white/80 text-sm font-medium">Costo Total Real</p>
-                    <p class="text-4xl font-bold mt-1 drop-shadow-sm">${{ number_format($costoTotal, 2) }}</p>
+                    @php $ctLen = strlen('$'.number_format($costoTotal,0)); @endphp
+                    <p class="{{ $ctLen > 12 ? 'text-xl' : ($ctLen > 9 ? 'text-2xl' : 'text-3xl') }} font-bold mt-1 drop-shadow-sm tabular-nums">${{ number_format($costoTotal, 2) }}</p>
                     @if($rendimiento > 1)
                         <p class="text-white/70 text-sm mt-2">
                             <span class="bg-white/20 px-2 py-0.5 rounded-full">${{ number_format($costoPorUnidad, 2) }} por {{ Str::singular($receta->rendimiento_unidad) }}</span>
@@ -356,42 +378,25 @@
                 </div>
             </div>
             
-            {{-- Precio de Venta --}}
-            <div class="card overflow-hidden">
-                <div class="p-5 bg-gradient-to-r from-fuchsia-500 to-pink-600 text-white">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <div class="flex items-center gap-2 mb-1">
-                                <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                                <p class="text-sm font-semibold text-white/80 uppercase tracking-wider">Precio de Venta</p>
-                            </div>
-                            @if($rendimiento > 1)
-                                <p class="text-xs text-white/60">${{ number_format($precioPorUnidad, 0) }} / {{ Str::singular($receta->rendimiento_unidad) }}</p>
-                            @endif
-                        </div>
-                        <p class="text-4xl font-bold">${{ number_format($receta->precio_venta, 0) }}</p>
-                    </div>
-                </div>
-            </div>
-            
             {{-- Ganancia --}}
             <div class="card overflow-hidden">
-                <div class="p-5 {{ $receta->ganancia_real >= 0 ? 'bg-gradient-to-r from-emerald-500 to-green-600' : 'bg-gradient-to-r from-red-500 to-rose-600' }} text-white">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <div class="flex items-center gap-2 mb-1">
-                                <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-                                </svg>
-                                <p class="text-sm font-semibold text-white/80 uppercase tracking-wider">Ganancia</p>
-                            </div>
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-white/20 text-white">
-                                {{ number_format($receta->margen_real, 1) }}% margen
-                            </span>
-                        </div>
-                        <p class="text-4xl font-bold">{{ $receta->ganancia_real >= 0 ? '+' : '' }}${{ number_format($receta->ganancia_real, 0) }}</p>
+                @php
+                    $gananciaTxt = ($receta->ganancia_real >= 0 ? '+$' : '-$') . number_format(abs($receta->ganancia_real), 0);
+                    $gananciaLen = strlen($gananciaTxt);
+                    $gananciaSizeClass = $gananciaLen > 12 ? 'text-xl' : ($gananciaLen > 9 ? 'text-2xl' : 'text-3xl');
+                @endphp
+                <div class="p-4 {{ $receta->ganancia_real >= 0 ? 'bg-gradient-to-r from-emerald-500 to-green-600' : 'bg-gradient-to-r from-red-500 to-rose-600' }} text-white">
+                    <div class="flex items-center gap-2 mb-2">
+                        <svg class="w-4 h-4 text-white/70 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                        <p class="text-xs font-semibold text-white/80 uppercase tracking-wider">Ganancia</p>
+                    </div>
+                    <div class="flex items-end justify-between gap-3">
+                        <p class="{{ $gananciaSizeClass }} font-bold tabular-nums leading-none min-w-0 break-all">{{ $gananciaTxt }}</p>
+                        <span class="flex-shrink-0 px-2 py-0.5 rounded-full text-xs font-bold bg-white/20 whitespace-nowrap">
+                            {{ number_format($receta->margen_real, 1) }}% margen
+                        </span>
                     </div>
                 </div>
                 

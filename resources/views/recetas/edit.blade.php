@@ -82,307 +82,8 @@
         @method('PUT')
         
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 space-y-6">
-                <div class="card card-body space-y-4">
-                    <h3 class="font-semibold text-pastry-dark">Información Básica</h3>
-                    
-                    <div>
-                        <label class="form-label">Nombre *</label>
-                        <input type="text" name="nombre" value="{{ old('nombre', $receta->nombre) }}" class="form-input" required>
-                    </div>
-                    
-                    <div>
-                        <label class="form-label">Descripción</label>
-                        <textarea name="descripcion" rows="3" class="form-input">{{ old('descripcion', $receta->descripcion) }}</textarea>
-                    </div>
-                    
-                    <div>
-                        <label class="form-label">Imagen</label>
-                        <div class="space-y-3">
-                            <div x-show="imagePreview" class="relative">
-                                <img :src="imagePreview" class="w-full h-48 object-cover rounded-xl border-2 border-cream-200">
-                            </div>
-                            <div class="relative">
-                                <input type="file" 
-                                       name="imagen" 
-                                       accept="image/*" 
-                                       class="form-input file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100"
-                                       @change="previewImage($event)">
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="form-label">Tiempo preparación (min)</label>
-                            <input type="number" name="tiempo_preparacion" value="{{ old('tiempo_preparacion', $receta->getOriginal('tiempo_preparacion')) }}" min="0" class="form-input">
-                        </div>
-                        <div>
-                            <label class="form-label">Tiempo total (min)</label>
-                            <input type="number" name="tiempo_total" value="{{ old('tiempo_total', $receta->getOriginal('tiempo_total')) }}" min="0" class="form-input">
-                        </div>
-                    </div>
-                    
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="form-label">Rendimiento *</label>
-                            <input type="number" name="rendimiento_cantidad" value="{{ old('rendimiento_cantidad', $receta->getOriginal('rendimiento_cantidad') ?? 1) }}" min="1" step="0.1" class="form-input" required>
-                        </div>
-                        <div>
-                            <label class="form-label">Unidad *</label>
-                            @php $unidad = $receta->getOriginal('rendimiento_unidad'); @endphp
-                            <select name="rendimiento_unidad" class="form-select" required>
-                                <option value="unidad" {{ $unidad == 'unidad' ? 'selected' : '' }}>Unidad(es)</option>
-                                <option value="porcion" {{ $unidad == 'porcion' ? 'selected' : '' }}>Porción(es)</option>
-                                <option value="kg" {{ $unidad == 'kg' ? 'selected' : '' }}>Kilogramo(s)</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="card card-body">
-                    <h3 class="font-semibold text-pastry-dark mb-4">Ingredientes</h3>
-                    
-                    <div class="space-y-3">
-                        <template x-for="(item, index) in selectedIngredientes" :key="index">
-                            <div class="flex gap-3 items-end p-3 bg-cream-50 rounded-xl">
-                                <div class="flex-1">
-                                    <label class="form-label text-xs">Ingrediente</label>
-                                    <div class="relative"
-                                         x-data="{ open: false, search: '' }"
-                                         x-init="search = item.ingrediente_id ? (ingredientes.find(i => String(i.id) === String(item.ingrediente_id))?.nombre ?? '') : ''"
-                                         @click.outside="open = false">
-                                        <div class="relative">
-                                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                                            </svg>
-                                            <input type="text"
-                                                   x-model="search"
-                                                   @focus="open = true"
-                                                   @input="open = true"
-                                                   placeholder="Buscar ingrediente..."
-                                                   class="form-input pl-9 pr-8"
-                                                   autocomplete="off">
-                                            <button type="button" @click="open = !open" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                        <div x-show="open" x-cloak
-                                             class="absolute z-50 w-full mt-1 bg-white border border-cream-200 rounded-xl shadow-xl max-h-64 overflow-y-auto">
-                                            <template x-for="ing in ingredientes.filter(i => !search || i.nombre.toLowerCase().includes(search.toLowerCase()))" :key="ing.id">
-                                                <button type="button"
-                                                        @click="item.ingrediente_id = String(ing.id); updateUnidades(index); search = ing.nombre; open = false"
-                                                        :class="String(item.ingrediente_id) == String(ing.id) ? 'bg-fuchsia-50 border-l-4 border-fuchsia-400' : 'hover:bg-gray-50 border-l-4 border-transparent'"
-                                                        class="w-full text-left px-3 py-2.5 border-b border-gray-100 last:border-0 transition-colors">
-                                                    <div class="flex items-start justify-between gap-3">
-                                                        <div class="flex items-start gap-2.5 min-w-0">
-                                                            <div class="w-8 h-8 rounded-lg bg-fuchsia-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                                                <span class="text-xs font-bold text-fuchsia-700"
-                                                                      x-text="ing.nombre.substring(0,2).toUpperCase()"></span>
-                                                            </div>
-                                                            <div class="min-w-0">
-                                                                <p class="font-semibold text-sm text-gray-800 leading-tight" x-text="ing.nombre"></p>
-                                                                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                                                                    <template x-if="ing.marca">
-                                                                        <span class="inline-flex items-center gap-1 text-xs text-fuchsia-600">
-                                                                            <span>🏷</span>
-                                                                            <span x-text="ing.marca"></span>
-                                                                        </span>
-                                                                    </template>
-                                                                    <template x-if="ing.lugar_compra">
-                                                                        <span class="inline-flex items-center gap-1 text-xs text-gray-500">
-                                                                            <span>📍</span>
-                                                                            <span x-text="ing.lugar_compra"></span>
-                                                                        </span>
-                                                                    </template>
-                                                                    <span class="inline-flex items-center gap-1 text-xs text-gray-400">
-                                                                        <span>⚖️</span>
-                                                                        <span x-text="ing.unidad_base"></span>
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="flex-shrink-0 text-right">
-                                                            <span class="text-sm font-bold text-green-600" x-text="'$' + parseFloat(ing.costo_base).toLocaleString('es-CO', {minimumFractionDigits:2, maximumFractionDigits:2})"></span>
-                                                            <p class="text-xs text-gray-400" x-text="'/' + ing.unidad_base"></p>
-                                                        </div>
-                                                    </div>
-                                                </button>
-                                            </template>
-                                            <div x-show="ingredientes.filter(i => !search || i.nombre.toLowerCase().includes(search.toLowerCase())).length === 0"
-                                                 class="px-4 py-4 text-sm text-gray-400 text-center">
-                                                Sin resultados para "<span x-text="search"></span>"
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="w-24">
-                                    <label class="form-label text-xs">Cantidad</label>
-                                    <input type="number" x-model="item.cantidad" step="0.01" min="0" class="form-input">
-                                </div>
-                                <div class="w-28">
-                                    <label class="form-label text-xs">Unidad</label>
-                                    <select x-model="item.unidad" class="form-select">
-                                        <template x-for="u in item.unidades" :key="u">
-                                            <option :value="u" :selected="u === item.unidad" x-text="u"></option>
-                                        </template>
-                                    </select>
-                                </div>
-                                <button type="button" @click="removeIngrediente(index)" class="p-2 text-red-500 hover:bg-red-100 rounded-lg">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </template>
-                    </div>
-                    
-                    <button type="button" @click="addIngrediente()" class="btn btn-secondary mt-4">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        Agregar Ingrediente
-                    </button>
-                    
-                    <input type="hidden" name="ingredientes_data" :value="JSON.stringify(selectedIngredientes)">
-
-                    {{-- Preparaciones Base --}}
-                    <div class="mt-6 pt-5 border-t border-violet-200" x-show="preparaciones.length > 0 || selectedPreparaciones.length > 0">
-                        <div class="flex items-center justify-between mb-1">
-                            <h4 class="font-semibold text-pastry-dark text-base flex items-center gap-2">
-                                <span class="px-2 py-0.5 bg-violet-100 text-violet-700 text-xs font-bold rounded-full">PREP</span>
-                                Preparaciones Base
-                            </h4>
-                            <span x-show="selectedPreparaciones.length > 0"
-                                  class="text-xs font-mono text-violet-700 font-semibold"
-                                  x-text="'Total PREP: $' + formatNumber(calcularCostoTotalPreparaciones())"></span>
-                        </div>
-                        <p class="text-xs text-gray-400 mb-4">Cremas, rellenos u otras bases que preparás por lote</p>
-
-                        <div class="space-y-3">
-                            <template x-for="(item, index) in selectedPreparaciones" :key="index">
-                                <div class="rounded-xl border border-violet-200 overflow-hidden">
-                                    <div class="flex justify-between items-center px-4 py-2 bg-violet-100">
-                                        <span class="text-xs font-semibold text-violet-700">
-                                            Preparación #<span x-text="index + 1"></span>
-                                        </span>
-                                        <button type="button" @click="removePreparacion(index)"
-                                                class="p-1 text-red-400 hover:bg-red-100 rounded transition-colors">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-
-                                    <div class="p-4 bg-violet-50 space-y-3">
-                                        <div>
-                                            <label class="form-label text-xs">Preparación</label>
-                                            <select x-model="item.preparacion_id"
-                                                    @change="onPreparacionChange(index)"
-                                                    class="form-select">
-                                                <option value="">-- Seleccioná una preparación --</option>
-                                                <template x-for="prep in preparaciones" :key="prep.id">
-                                                    <option :value="prep.id.toString()" x-text="prep.nombre"></option>
-                                                </template>
-                                            </select>
-                                        </div>
-
-                                        <template x-if="item.preparacion_id">
-                                            <div class="grid grid-cols-3 gap-2 p-3 bg-white rounded-lg border border-violet-100 text-center">
-                                                <div>
-                                                    <p class="text-xs text-gray-400">Rinde</p>
-                                                    <p class="text-sm font-semibold text-pastry-dark"
-                                                       x-text="parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) + ' ' + getPreparacion(item.preparacion_id)?.rendimiento_unidad"></p>
-                                                </div>
-                                                <div>
-                                                    <p class="text-xs text-gray-400">Costo lote</p>
-                                                    <p class="text-sm font-semibold text-amber-700"
-                                                       x-text="'$' + formatNumber(getPreparacion(item.preparacion_id)?.costo_total)"></p>
-                                                </div>
-                                                <div>
-                                                    <p class="text-xs text-gray-400">Por <span x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span></p>
-                                                    <p class="text-sm font-semibold text-violet-700"
-                                                       x-text="'$' + formatNumber(getPreparacion(item.preparacion_id)?.costo_por_unidad)"></p>
-                                                </div>
-                                            </div>
-                                        </template>
-
-                                        <template x-if="item.preparacion_id">
-                                            <div>
-                                                <label class="form-label text-xs">¿Cuánto usás?</label>
-                                                <div class="flex items-center gap-2">
-                                                    <input type="number" x-model="item.cantidad" step="0.001" min="0"
-                                                           class="form-input flex-1" placeholder="0">
-                                                    <select x-model="item.unidad" class="form-select w-20 flex-shrink-0">
-                                                        <template x-for="u in getUnidadesCompatibles(getPreparacion(item.preparacion_id)?.rendimiento_unidad)" :key="u">
-                                                            <option :value="u" x-text="u"></option>
-                                                        </template>
-                                                    </select>
-                                                </div>
-                                                <div class="mt-1.5 flex items-center justify-between">
-                                                    <span class="text-xs text-gray-400"
-                                                          x-show="item.cantidad > 0"
-                                                          x-text="getPorcentajeLote(index) + '% del lote'"></span>
-                                                    <p class="text-xs text-violet-700 font-mono font-semibold ml-auto"
-                                                       x-show="item.cantidad > 0"
-                                                       x-text="'Costo: $' + formatNumber(calcularCostoPreparacion(index))"></p>
-                                                </div>
-                                            </div>
-                                        </template>
-                                    </div>
-                                </div>
-                            </template>
-                        </div>
-
-                        <button type="button" @click="addPreparacion()"
-                                class="mt-3 flex items-center gap-2 text-sm text-violet-700 hover:text-violet-900 font-medium py-2 px-3 rounded-lg hover:bg-violet-50 transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                            </svg>
-                            Agregar preparación
-                        </button>
-
-                        <input type="hidden" name="preparaciones_data" :value="JSON.stringify(selectedPreparaciones)">
-                    </div>
-                </div>
-
-                <div class="card card-body">
-                    <h3 class="font-semibold text-pastry-dark mb-4">Pasos de Preparación</h3>
-                    
-                    <div class="space-y-3">
-                        <template x-for="(paso, index) in pasos" :key="index">
-                            <div class="flex gap-3 items-start">
-                                <div class="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold mt-2" x-text="index + 1"></div>
-                                <div class="flex-1">
-                                    <textarea x-model="paso.descripcion" rows="2" class="form-input" placeholder="Describe el paso..."></textarea>
-                                </div>
-                                <div class="w-20">
-                                    <input type="number" x-model="paso.tiempo_estimado" class="form-input" placeholder="Min">
-                                </div>
-                                <button type="button" @click="pasos.splice(index, 1)" class="p-2 text-red-500 hover:bg-red-100 rounded-lg mt-2">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </template>
-                    </div>
-                    
-                    <button type="button" @click="pasos.push({ descripcion: '', tiempo_estimado: null })" class="btn btn-secondary mt-4">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        Agregar Paso
-                    </button>
-                    
-                    <input type="hidden" name="pasos_data" :value="JSON.stringify(pasos)">
-                </div>
-            </div>
-            
             {{-- Sidebar de costos inteligente --}}
-            <div class="space-y-4">
+            <div class="space-y-4 lg-side-col">
                 {{-- Materiales de Empaque --}}
                 <div class="card card-body">
                     <div class="flex items-center justify-between mb-3">
@@ -472,7 +173,8 @@
                 <div class="card overflow-hidden border-0 shadow-lg">
                     <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-5 text-white">
                         <p class="text-white/80 text-sm font-medium">Costo Total Real</p>
-                        <p class="text-4xl font-bold mt-1 drop-shadow-sm">$<span x-text="formatNumber(calcularCostoTotalConOverhead())"></span></p>
+                        <p class="font-bold mt-1 drop-shadow-sm tabular-nums break-all leading-tight"
+                           :class="calcularCostoTotalConOverhead() >= 1000000000 ? 'text-xl' : (calcularCostoTotalConOverhead() >= 100000000 ? 'text-2xl' : (calcularCostoTotalConOverhead() >= 1000000 ? 'text-3xl' : 'text-4xl'))">$<span x-text="formatNumber(calcularCostoTotalConOverhead())"></span></p>
                         <p class="text-white/70 text-xs mt-2">✓ Incluye overhead de gastos fijos</p>
                     </div>
                     
@@ -681,6 +383,305 @@
                         Guardar Cambios
                     </button>
                     <a href="{{ route('recetas.show', $receta) }}" class="btn btn-secondary w-full">Cancelar</a>
+                </div>
+            </div>
+            
+            <div class="space-y-6 lg-main-col">
+                <div class="card card-body space-y-4">
+                    <h3 class="font-semibold text-pastry-dark">Información Básica</h3>
+                    
+                    <div>
+                        <label class="form-label">Nombre *</label>
+                        <input type="text" name="nombre" value="{{ old('nombre', $receta->nombre) }}" class="form-input" required>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Descripción</label>
+                        <textarea name="descripcion" rows="3" class="form-input">{{ old('descripcion', $receta->descripcion) }}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Imagen</label>
+                        <div class="space-y-3">
+                            <div x-show="imagePreview" class="relative">
+                                <img :src="imagePreview" class="w-full h-48 object-cover rounded-xl border-2 border-cream-200">
+                            </div>
+                            <div class="relative">
+                                <input type="file" 
+                                       name="imagen" 
+                                       accept="image/*" 
+                                       class="form-input file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100"
+                                       @change="previewImage($event)">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">Tiempo preparación (min)</label>
+                            <input type="number" name="tiempo_preparacion" value="{{ old('tiempo_preparacion', $receta->getOriginal('tiempo_preparacion')) }}" min="0" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">Tiempo total (min)</label>
+                            <input type="number" name="tiempo_total" value="{{ old('tiempo_total', $receta->getOriginal('tiempo_total')) }}" min="0" class="form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">Rendimiento *</label>
+                            <input type="number" name="rendimiento_cantidad" value="{{ old('rendimiento_cantidad', $receta->getOriginal('rendimiento_cantidad') ?? 1) }}" min="1" step="0.1" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Unidad *</label>
+                            @php $unidad = $receta->getOriginal('rendimiento_unidad'); @endphp
+                            <select name="rendimiento_unidad" class="form-select" required>
+                                <option value="unidad" {{ $unidad == 'unidad' ? 'selected' : '' }}>Unidad(es)</option>
+                                <option value="porcion" {{ $unidad == 'porcion' ? 'selected' : '' }}>Porción(es)</option>
+                                <option value="kg" {{ $unidad == 'kg' ? 'selected' : '' }}>Kilogramo(s)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card card-body">
+                    <h3 class="font-semibold text-pastry-dark mb-4">Ingredientes</h3>
+                    
+                    <div class="space-y-3">
+                        <template x-for="(item, index) in selectedIngredientes" :key="index">
+                            <div class="flex gap-3 items-end p-3 bg-cream-50 rounded-xl">
+                                <div class="flex-1">
+                                    <label class="form-label text-xs">Ingrediente</label>
+                                    <div class="relative"
+                                         x-data="{ open: false, search: '' }"
+                                         x-init="search = item.ingrediente_id ? (ingredientes.find(i => String(i.id) === String(item.ingrediente_id))?.nombre ?? '') : ''"
+                                         @click.outside="open = false">
+                                        <div class="relative">
+                                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                            </svg>
+                                            <input type="text"
+                                                   x-model="search"
+                                                   @focus="open = true"
+                                                   @input="open = true"
+                                                   placeholder="Buscar ingrediente..."
+                                                   class="form-input pl-9 pr-8"
+                                                   autocomplete="off">
+                                            <button type="button" @click="open = !open" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div x-show="open" x-cloak
+                                             class="absolute z-50 w-full mt-1 bg-white border border-cream-200 rounded-xl shadow-xl max-h-64 overflow-y-auto">
+                                            <template x-for="ing in ingredientes.filter(i => !search || i.nombre.toLowerCase().includes(search.toLowerCase()))" :key="ing.id">
+                                                <button type="button"
+                                                        @click="item.ingrediente_id = String(ing.id); updateUnidades(index); search = ing.nombre; open = false"
+                                                        :class="String(item.ingrediente_id) == String(ing.id) ? 'bg-fuchsia-50 border-l-4 border-fuchsia-400' : 'hover:bg-gray-50 border-l-4 border-transparent'"
+                                                        class="w-full text-left px-3 py-2.5 border-b border-gray-100 last:border-0 transition-colors">
+                                                    <div class="flex items-start justify-between gap-3">
+                                                        <div class="flex items-start gap-2.5 min-w-0">
+                                                            <div class="w-8 h-8 rounded-lg bg-fuchsia-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                                <span class="text-xs font-bold text-fuchsia-700"
+                                                                      x-text="ing.nombre.substring(0,2).toUpperCase()"></span>
+                                                            </div>
+                                                            <div class="min-w-0">
+                                                                <p class="font-semibold text-sm text-gray-800 leading-tight" x-text="ing.nombre"></p>
+                                                                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                                                                    <template x-if="ing.marca">
+                                                                        <span class="inline-flex items-center gap-1 text-xs text-fuchsia-600">
+                                                                            <span>🏷</span>
+                                                                            <span x-text="ing.marca"></span>
+                                                                        </span>
+                                                                    </template>
+                                                                    <template x-if="ing.lugar_compra">
+                                                                        <span class="inline-flex items-center gap-1 text-xs text-gray-500">
+                                                                            <span>📍</span>
+                                                                            <span x-text="ing.lugar_compra"></span>
+                                                                        </span>
+                                                                    </template>
+                                                                    <span class="inline-flex items-center gap-1 text-xs text-gray-400">
+                                                                        <span>⚖️</span>
+                                                                        <span x-text="ing.unidad_base"></span>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex-shrink-0 text-right">
+                                                            <span class="text-sm font-bold text-green-600" x-text="'$' + parseFloat(ing.costo_base).toLocaleString('es-CO', {minimumFractionDigits:2, maximumFractionDigits:2})"></span>
+                                                            <p class="text-xs text-gray-400" x-text="'/' + ing.unidad_base"></p>
+                                                        </div>
+                                                    </div>
+                                                </button>
+                                            </template>
+                                            <div x-show="ingredientes.filter(i => !search || i.nombre.toLowerCase().includes(search.toLowerCase())).length === 0"
+                                                 class="px-4 py-4 text-sm text-gray-400 text-center">
+                                                Sin resultados para "<span x-text="search"></span>"
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-24">
+                                    <label class="form-label text-xs">Cantidad</label>
+                                    <input type="number" x-model="item.cantidad" step="0.01" min="0" class="form-input">
+                                </div>
+                                <div class="w-28">
+                                    <label class="form-label text-xs">Unidad</label>
+                                    <select x-model="item.unidad" class="form-select">
+                                        <template x-for="u in item.unidades" :key="u">
+                                            <option :value="u" :selected="u === item.unidad" x-text="u"></option>
+                                        </template>
+                                    </select>
+                                </div>
+                                <button type="button" @click="removeIngrediente(index)" class="p-2 text-red-500 hover:bg-red-100 rounded-lg">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <button type="button" @click="addIngrediente()" class="btn btn-secondary mt-4">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Agregar Ingrediente
+                    </button>
+                    
+                    <input type="hidden" name="ingredientes_data" :value="JSON.stringify(selectedIngredientes)">
+
+                    {{-- Preparaciones Base --}}
+                    <div class="mt-5" x-show="preparaciones.length > 0 || selectedPreparaciones.length > 0">
+                        {{-- Divider --}}
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="flex-1 h-px bg-violet-200"></div>
+                            <span class="flex items-center gap-1.5 px-3 py-1 bg-violet-600 text-white text-xs font-bold rounded-full tracking-wide shadow-sm">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                PREP
+                            </span>
+                            <div class="flex-1 h-px bg-violet-200"></div>
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-sm font-semibold text-gray-700 leading-tight">Preparaciones Base</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Cremas, rellenos u otras bases por lote</p>
+                            </div>
+                            <span x-show="selectedPreparaciones.length > 0"
+                                  class="text-xs font-semibold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-1 rounded-full"
+                                  x-text="'Total: $' + formatNumber(calcularCostoTotalPreparaciones())"></span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <template x-for="(item, index) in selectedPreparaciones" :key="index">
+                                <div class="rounded-xl border border-violet-200 bg-white overflow-hidden shadow-sm">
+
+                                    {{-- Fila principal: selector + botón eliminar --}}
+                                    <div class="flex items-center gap-3 px-3 py-2.5 bg-gradient-to-r from-violet-50 to-white border-b border-violet-100">
+                                        <span class="text-xs font-bold text-violet-400 w-5 text-center flex-shrink-0"
+                                              x-text="index + 1"></span>
+                                        <select x-model="item.preparacion_id"
+                                                x-init="$nextTick(() => { if(item.preparacion_id) $el.value = String(item.preparacion_id) })"
+                                                @change="onPreparacionChange(index)"
+                                                class="flex-1 text-sm border-0 bg-transparent text-pastry-dark font-medium focus:ring-0 focus:outline-none cursor-pointer py-0">
+                                            <option value="">— Seleccioná una preparación —</option>
+                                            <template x-for="prep in preparaciones" :key="prep.id">
+                                                <option :value="prep.id.toString()" x-text="prep.nombre"></option>
+                                            </template>
+                                        </select>
+                                        <button type="button" @click="removePreparacion(index)"
+                                                class="flex-shrink-0 w-6 h-6 flex items-center justify-center text-gray-300 hover:text-red-400 hover:bg-red-50 rounded-full transition-colors">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    {{-- Detalle: stats + cantidad --}}
+                                    <template x-if="item.preparacion_id">
+                                        <div class="px-3 py-2.5 flex items-center gap-3 flex-wrap">
+                                            <div class="flex items-center gap-1.5 flex-wrap flex-1">
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-md">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+                                                    <span x-text="parseFloat(getPreparacion(item.preparacion_id)?.rendimiento_cantidad) + getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span>
+                                                </span>
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-50 text-amber-700 text-xs rounded-md font-medium">
+                                                    <span x-text="'$' + formatNumber(getPreparacion(item.preparacion_id)?.costo_total)"></span>
+                                                </span>
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-violet-50 text-violet-700 text-xs rounded-md font-medium">
+                                                    <span x-text="'$' + formatNumber(getPreparacion(item.preparacion_id)?.costo_por_unidad)"></span>
+                                                    /<span x-text="getPreparacion(item.preparacion_id)?.rendimiento_unidad"></span>
+                                                </span>
+                                            </div>
+                                            <div class="flex items-center gap-2 flex-shrink-0">
+                                                <input type="number" x-model="item.cantidad" step="0.001" min="0"
+                                                       class="form-input w-24 text-sm text-center"
+                                                       placeholder="0">
+                                                <select x-model="item.unidad" class="form-select w-24 text-sm">
+                                                    <template x-for="u in getUnidadesCompatibles(getPreparacion(item.preparacion_id)?.rendimiento_unidad)" :key="u">
+                                                        <option :value="u" x-text="u"></option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    {{-- Barra de costo --}}
+                                    <template x-if="item.preparacion_id && item.cantidad > 0">
+                                        <div class="px-3 py-1.5 bg-violet-50 border-t border-violet-100 flex items-center justify-between">
+                                            <span class="text-xs text-gray-400"
+                                                  x-text="getPorcentajeLote(index) + '% del lote'"></span>
+                                            <span class="text-xs font-semibold text-violet-700"
+                                                  x-text="'$' + formatNumber(calcularCostoPreparacion(index))"></span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <button type="button" @click="addPreparacion()"
+                                class="mt-3 flex items-center gap-1.5 text-sm text-violet-600 hover:text-violet-800 font-medium py-1.5 px-3 rounded-lg hover:bg-violet-50 transition-colors border border-dashed border-violet-300 hover:border-violet-400 w-full justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Agregar preparación
+                        </button>
+
+                        <input type="hidden" name="preparaciones_data" :value="JSON.stringify(selectedPreparaciones)">
+                    </div>
+                </div>
+
+                <div class="card card-body">
+                    <h3 class="font-semibold text-pastry-dark mb-4">Pasos de Preparación</h3>
+                    
+                    <div class="space-y-3">
+                        <template x-for="(paso, index) in pasos" :key="index">
+                            <div class="flex gap-3 items-start">
+                                <div class="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold mt-2" x-text="index + 1"></div>
+                                <div class="flex-1">
+                                    <textarea x-model="paso.descripcion" rows="2" class="form-input" placeholder="Describe el paso..."></textarea>
+                                </div>
+                                <div class="w-20">
+                                    <input type="number" x-model="paso.tiempo_estimado" class="form-input" placeholder="Min">
+                                </div>
+                                <button type="button" @click="pasos.splice(index, 1)" class="p-2 text-red-500 hover:bg-red-100 rounded-lg mt-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <button type="button" @click="pasos.push({ descripcion: '', tiempo_estimado: null })" class="btn btn-secondary mt-4">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Agregar Paso
+                    </button>
+                    
+                    <input type="hidden" name="pasos_data" :value="JSON.stringify(pasos)">
                 </div>
             </div>
         </div>

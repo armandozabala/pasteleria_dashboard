@@ -6509,3 +6509,17 @@ h1, h2, h3, h4, h5, h6{
   }
 }
 
+
+/* Order utilities for mobile/desktop reordering */
+.order-1{order:1}
+.order-2{order:2}
+@media (min-width: 1024px){
+  .lg\:order-1{order:1}
+  .lg\:order-2{order:2}
+}
+
+/* Explicit grid placement for sidebar-first mobile layout */
+@media (min-width: 1024px) {
+  .lg-main-col { grid-column: 1 / span 2; grid-row: 1; }
+  .lg-side-col { grid-column: 3; grid-row: 1; }
+}
