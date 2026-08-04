@@ -94,6 +94,11 @@ class User extends Authenticatable
         return $this->hasMany(Venta::class);
     }
 
+    public function clientes()
+    {
+        return $this->hasMany(\App\Models\Cliente::class);
+    }
+
     public function cloudinaryImages()
     {
         return $this->hasMany(CloudinaryImage::class);

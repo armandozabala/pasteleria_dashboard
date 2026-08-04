@@ -122,6 +122,9 @@ Route::middleware('auth')->group(function () {
         Route::put('/usuarios/{usuario}', [AdminController::class, 'actualizarUsuario'])->name('usuarios.update');
         Route::patch('/usuarios/{usuario}/toggle', [AdminController::class, 'toggleEstado'])->name('usuarios.toggle');
         Route::delete('/usuarios/{usuario}', [AdminController::class, 'eliminarUsuario'])->name('usuarios.destroy');
+        Route::get('/negocios', [AdminController::class, 'negocios'])->name('negocios');
+        Route::post('/negocios/{usuario}/impersonar', [AdminController::class, 'impersonar'])->name('negocios.impersonar');
+        Route::post('/negocios/desimpersonar', [AdminController::class, 'desimpersonar'])->name('negocios.desimpersonar');
     });
 
     // Ruta para ejecutar migraciones (solo admin)

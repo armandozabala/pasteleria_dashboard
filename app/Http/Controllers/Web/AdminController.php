@@ -89,4 +89,43 @@ class AdminController extends Controller
         return redirect()->route('admin.usuarios')
             ->with('success', "Usuario '{$nombre}' eliminado correctamente");
     }
+
+    public function negocios()
+    {
+        $negocios = User::where('rol', 'admin')
+            ->withCount(['recetas', 'ventas', 'clientes'])
+            ->orderByDesc('ultimo_acceso')
+            ->get();
+
+        return view('admin.negocios.index', compact('negocios'));
+    }
+
+    public function impersonar(User $usuario)
+    {
+        if ($usuario->rol === 'root') {
+            return back()->with('error', 'No se puede impersonar a un usuario root');
+        }
+
+        session(['impersonating_user_id' => auth()->id()]);
+        \Illuminate\Support\Facades\Auth::login($usuario);
+
+        $nombreNegocio = $usuario->empresa_nombre ?? $usuario->nombre;
+        return redirect()->route('dashboard')
+            ->with('success', "Ahora estás viendo como {$nombreNegocio}");
+    }
+
+    public function desimpersonar()
+    {
+        $rootId = session('impersonating_user_id');
+
+        if (!$rootId) {
+            return redirect()->route('dashboard');
+        }
+
+        session()->forget('impersonating_user_id');
+        \Illuminate\Support\Facades\Auth::loginUsingId($rootId);
+
+        return redirect()->route('admin.negocios')
+            ->with('success', 'Volviste a tu cuenta root');
+    }
 }
