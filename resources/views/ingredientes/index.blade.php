@@ -256,13 +256,13 @@
                                             <input type="hidden" name="costo_base" :value="costoBase">
                                             <div class="money-input-wrapper">
                                                 <span class="currency-symbol">$</span>
-                                                <input type="number" 
-                                                       id="costo_base_display" 
-                                                       x-model="costoBase"
-                                                       step="0.01"
-                                                       min="0"
-                                                       class="money-input" 
-                                                       placeholder="0.00" 
+                                                <input type="text"
+                                                       id="costo_base_display"
+                                                       :value="costoBase ? formatMiles(costoBase) : ''"
+                                                       @input="costoBase = parseMiles($event.target.value)"
+                                                       inputmode="numeric"
+                                                       class="money-input"
+                                                       placeholder="0"
                                                        required>
                                             </div>
                                         </div>
@@ -433,12 +433,12 @@
                                             <input type="hidden" name="costo_base" :value="ingredienteEdit.costo_base">
                                             <div class="money-input-wrapper">
                                                 <span class="currency-symbol">$</span>
-                                                <input type="number" 
-                                                       x-model="ingredienteEdit.costo_base"
-                                                       step="0.01"
-                                                       min="0"
-                                                       class="money-input" 
-                                                       placeholder="0.00" 
+                                                <input type="text"
+                                                       :value="ingredienteEdit.costo_base ? formatMiles(ingredienteEdit.costo_base) : ''"
+                                                       @input="ingredienteEdit.costo_base = parseMiles($event.target.value)"
+                                                       inputmode="numeric"
+                                                       class="money-input"
+                                                       placeholder="0"
                                                        required>
                                             </div>
                                         </div>

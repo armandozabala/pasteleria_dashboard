@@ -226,10 +226,10 @@
                         </span>
                         <div class="relative w-28">
                             <span class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-xs">$</span>
-                            <input type="text" 
-                                   name="costo_mano_obra"
-                                   x-model="costos.manoObra"
-                                   @input="costos.manoObra = $event.target.value.replace(/[^0-9]/g, '')"
+                            <input type="hidden" name="costo_mano_obra" :value="costos.manoObra">
+                            <input type="text"
+                                   :value="costos.manoObra ? formatMiles(costos.manoObra) : ''"
+                                   @input="costos.manoObra = parseMiles($event.target.value)"
                                    class="w-full pl-5 pr-2 py-1.5 text-right font-mono font-semibold text-sm rounded-lg border border-cream-300 focus:border-fuchsia-500 focus:ring-1 focus:ring-fuchsia-500"
                                    placeholder="0"
                                    inputmode="numeric">
@@ -245,10 +245,10 @@
                             </span>
                             <div class="relative w-28">
                                 <span class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-xs">$</span>
-                                <input type="text" 
-                                       name="costo_servicios"
-                                       x-model="costos.servicios"
-                                       @input="costos.servicios = $event.target.value.replace(/[^0-9]/g, ''); serviciosManual = true"
+                                <input type="hidden" name="costo_servicios" :value="costos.servicios">
+                                <input type="text"
+                                       :value="costos.servicios ? formatMiles(costos.servicios) : ''"
+                                       @input="costos.servicios = parseMiles($event.target.value); serviciosManual = true"
                                        class="w-full pl-5 pr-2 py-1.5 text-right font-mono font-semibold text-sm rounded-lg border border-cream-300 focus:border-fuchsia-500 focus:ring-1 focus:ring-fuchsia-500"
                                        :class="!serviciosManual && costoHoraCocina > 0 ? 'bg-yellow-50 border-yellow-300' : ''"
                                        placeholder="0"
@@ -278,10 +278,10 @@
                         </span>
                         <div class="relative w-28">
                             <span class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-xs">$</span>
-                            <input type="text" 
-                                   name="costo_otros"
-                                   x-model="costos.otros"
-                                   @input="costos.otros = $event.target.value.replace(/[^0-9]/g, '')"
+                            <input type="hidden" name="costo_otros" :value="costos.otros">
+                            <input type="text"
+                                   :value="costos.otros ? formatMiles(costos.otros) : ''"
+                                   @input="costos.otros = parseMiles($event.target.value)"
                                    class="w-full pl-5 pr-2 py-1.5 text-right font-mono font-semibold text-sm rounded-lg border border-cream-300 focus:border-fuchsia-500 focus:ring-1 focus:ring-fuchsia-500"
                                    placeholder="0"
                                    inputmode="numeric">
@@ -314,10 +314,10 @@
                         <label class="text-xs font-medium text-gray-500 mb-3 block text-center uppercase tracking-wider">Precio de Venta</label>
                         <div class="relative max-w-xs mx-auto">
                             <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl font-medium">$</span>
-                            <input type="text" 
-                                   name="precio_venta"
-                                   x-model="precioVenta"
-                                   @input="precioVenta = $event.target.value.replace(/[^0-9]/g, '')"
+                            <input type="hidden" name="precio_venta" :value="precioVenta">
+                            <input type="text"
+                                   :value="precioVenta ? formatMiles(precioVenta) : ''"
+                                   @input="precioVenta = parseMiles($event.target.value)"
                                    class="w-full pl-10 pr-4 py-3 text-center text-2xl font-mono font-bold text-gray-800 rounded-xl border-2 border-cream-300 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 bg-white"
                                    placeholder="0"
                                    inputmode="numeric"

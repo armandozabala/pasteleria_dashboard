@@ -35,9 +35,9 @@
                         <label for="costo_base" class="form-label">Costo base *</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">$</span>
-                            <input type="number" id="costo_base" name="costo_base" 
-                                   value="{{ old('costo_base', $ingrediente->costo_base) }}" 
-                                   step="0.01" min="0" class="form-input pl-8" required>
+                            <input type="text" id="costo_base" name="costo_base"
+                                   value="{{ old('costo_base', intval($ingrediente->costo_base)) }}"
+                                   inputmode="numeric" data-money class="form-input pl-8" placeholder="0" required>
                         </div>
                     </div>
                     

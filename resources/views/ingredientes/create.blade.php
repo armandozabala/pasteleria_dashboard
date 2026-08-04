@@ -35,8 +35,8 @@
                         <label for="costo_base" class="form-label">Costo base *</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">$</span>
-                            <input type="number" id="costo_base" name="costo_base" value="{{ old('costo_base') }}" 
-                                   step="0.01" min="0" class="form-input pl-8 @error('costo_base') border-red-500 @enderror" required>
+                            <input type="text" id="costo_base" name="costo_base" value="{{ old('costo_base') }}"
+                                   inputmode="numeric" data-money class="form-input pl-8 @error('costo_base') border-red-500 @enderror" placeholder="0" required>
                         </div>
                         @error('costo_base')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>

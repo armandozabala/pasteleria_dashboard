@@ -244,7 +244,7 @@
                                             <label class="form-label">Costo *</label>
                                             <div class="money-input-wrapper">
                                                 <span class="currency-symbol">$</span>
-                                                <input type="number" name="costo" class="money-input" step="1" min="0" placeholder="0" required>
+                                                <input type="text" name="costo" inputmode="numeric" data-money class="money-input" placeholder="0" required>
                                             </div>
                                         </div>
                                         
@@ -352,7 +352,11 @@
                                             <label class="form-label">Costo *</label>
                                             <div class="money-input-wrapper">
                                                 <span class="currency-symbol">$</span>
-                                                <input type="number" name="costo" x-model="editForm.costo" class="money-input" step="1" min="0" placeholder="0" required>
+                                                <input type="hidden" name="costo" :value="editForm.costo">
+                                                <input type="text"
+                                                       :value="editForm.costo ? formatMiles(editForm.costo) : ''"
+                                                       @input="editForm.costo = parseMiles($event.target.value)"
+                                                       inputmode="numeric" class="money-input" placeholder="0" required>
                                             </div>
                                         </div>
                                         

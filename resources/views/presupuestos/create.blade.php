@@ -478,10 +478,12 @@
                                                 <span class="text-sm text-gray-500">×</span>
                                                 <div class="relative">
                                                     <span class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
-                                                    <input type="text" 
+                                                    <input type="text"
                                                            :value="formatMoney(item.precio_unitario)"
                                                            @focus="$event.target.value = item.precio_unitario || ''"
+                                                           @input="item.precio_unitario = parseMoney($event.target.value); calcularSubtotal(index); $event.target.value = formatMoney(parseMoney($event.target.value))"
                                                            @blur="item.precio_unitario = parseMoney($event.target.value); calcularSubtotal(index); $event.target.value = formatMoney(item.precio_unitario)"
+                                                           inputmode="numeric"
                                                            class="w-28 pl-6 pr-2 text-right font-medium border-cream-300 rounded-lg focus:border-brand-500 focus:ring-brand-500">
                                                 </div>
                                             </div>
@@ -546,16 +548,17 @@
                 items: [],
                 total: 0,
                 
-                // Funciones de formato de moneda
+                // Funciones de formato de moneda (puntos como miles, estilo colombiano)
                 formatMoney(value) {
-                    const num = parseFloat(value) || 0;
-                    return num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    const num = parseInt(value) || 0;
+                    if (!num) return '0';
+                    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
                 },
-                
+
                 parseMoney(value) {
                     if (typeof value === 'number') return value;
                     if (!value) return 0;
-                    return parseFloat(value.toString().replace(/[^0-9.\-]/g, '')) || 0;
+                    return parseInt(value.toString().replace(/\./g, '').replace(/\D/g, '')) || 0;
                 },
                 
                 // Cliente

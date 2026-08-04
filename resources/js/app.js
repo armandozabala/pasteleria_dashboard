@@ -8,6 +8,21 @@ window.Chart = Chart;
 // 💰 MÁSCARAS DE MONEDA / CURRENCY MASKS
 // ========================================
 
+// Formatea un entero con puntos como separadores de miles (estilo colombiano: 1.000.000)
+window.formatMiles = (value) => {
+    if (value === '' || value === null || value === undefined) return '';
+    const num = parseInt(value);
+    if (isNaN(num)) return '';
+    if (num === 0) return '0';
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+};
+
+// Convierte un valor formateado con puntos a número entero
+window.parseMiles = (value) => {
+    if (!value && value !== 0) return 0;
+    return parseInt(value.toString().replace(/\./g, '').replace(/\D/g, '')) || 0;
+};
+
 /**
  * Formatea un número como moneda (solo para mostrar)
  */
@@ -179,6 +194,33 @@ Alpine.data('moneyInput', (initialValue = 0) => ({
 
 // Iniciar Alpine
 Alpine.start();
+
+// ========================================
+// 🔢 MÁSCARA GLOBAL PARA INPUTS DE MONTO
+// ========================================
+// Aplica separadores de miles (puntos) automáticamente a los inputs con data-money
+document.addEventListener('DOMContentLoaded', () => {
+    const applyMask = (input) => {
+        const raw = input.value.replace(/\./g, '').replace(/\D/g, '');
+        input.value = raw ? raw.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+    };
+
+    document.querySelectorAll('[data-money]').forEach(input => {
+        // Formatear el valor inicial
+        if (input.value) applyMask(input);
+
+        input.addEventListener('input', () => applyMask(input));
+    });
+
+    // Limpiar los puntos antes de enviar el formulario
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', () => {
+            form.querySelectorAll('[data-money]').forEach(input => {
+                input.value = input.value.replace(/\./g, '').replace(/\D/g, '');
+            });
+        });
+    });
+});
 
 // ========================================
 // 🛠️ HELPERS GLOBALES

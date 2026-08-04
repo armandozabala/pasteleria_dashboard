@@ -45,7 +45,7 @@
                     <label class="form-label">Costo *</label>
                     <div class="relative">
                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">$</span>
-                        <input type="number" name="costo" value="{{ old('costo') }}" class="form-input pl-8" placeholder="0" step="1" min="0" required>
+                        <input type="text" name="costo" value="{{ old('costo') }}" inputmode="numeric" data-money class="form-input pl-8" placeholder="0" required>
                     </div>
                     @error('costo')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>

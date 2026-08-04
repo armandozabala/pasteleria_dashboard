@@ -290,13 +290,14 @@
                                         <label class="form-label text-xs">Precio Unit.</label>
                                         <div class="money-input-wrapper">
                                             <span class="currency-symbol text-xs">$</span>
-                                            <input type="text" 
+                                            <input type="text"
                                                    :value="formatMoney(item.precio_unitario)"
                                                    @focus="$event.target.value = item.precio_unitario || ''"
+                                                   @input="item.precio_unitario = parseMoney($event.target.value); calcularSubtotal(index); $event.target.value = formatMoney(parseMoney($event.target.value))"
                                                    @blur="item.precio_unitario = parseMoney($event.target.value); calcularSubtotal(index); $event.target.value = formatMoney(item.precio_unitario)"
-                                                   @input="item.precio_unitario = parseMoney($event.target.value); calcularSubtotal(index)"
+                                                   inputmode="numeric"
                                                    class="money-input money-input-sm"
-                                                   placeholder="0.00">
+                                                   placeholder="0">
                                         </div>
                                     </div>
                                     <div class="md:col-span-2">
@@ -416,16 +417,17 @@
                 items: [],
                 total: 0,
                 
-                // Funciones de formato de moneda
+                // Funciones de formato de moneda (puntos como miles, estilo colombiano)
                 formatMoney(value) {
-                    const num = parseFloat(value) || 0;
-                    return num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    const num = parseInt(value) || 0;
+                    if (!num) return '0';
+                    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
                 },
-                
+
                 parseMoney(value) {
                     if (typeof value === 'number') return value;
                     if (!value) return 0;
-                    return parseFloat(value.toString().replace(/[^0-9.\-]/g, '')) || 0;
+                    return parseInt(value.toString().replace(/\./g, '').replace(/\D/g, '')) || 0;
                 },
                 
                 // Cliente

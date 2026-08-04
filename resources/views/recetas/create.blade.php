@@ -577,10 +577,10 @@
                                     </span>
                                     <div class="relative w-40">
                                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium">$</span>
-                                        <input type="text" 
-                                               name="costo_mano_obra"
-                                               x-model="formData.costo_mano_obra"
-                                               @input="formData.costo_mano_obra = $event.target.value.replace(/[^0-9]/g, '')"
+                                        <input type="hidden" name="costo_mano_obra" :value="formData.costo_mano_obra">
+                                        <input type="text"
+                                               :value="formData.costo_mano_obra ? formatMiles(formData.costo_mano_obra) : ''"
+                                               @input="formData.costo_mano_obra = parseMiles($event.target.value)"
                                                class="w-full pl-7 pr-3 py-2 text-right font-mono font-semibold text-gray-800 rounded-lg border border-cream-300 focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 text-sm"
                                                placeholder="0"
                                                inputmode="numeric">
@@ -598,10 +598,10 @@
                                         </span>
                                         <div class="relative w-40">
                                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium">$</span>
-                                            <input type="text" 
-                                                   name="costo_servicios"
-                                                   x-model="formData.costo_servicios"
-                                                   @input="formData.costo_servicios = $event.target.value.replace(/[^0-9]/g, ''); serviciosManual = true"
+                                            <input type="hidden" name="costo_servicios" :value="formData.costo_servicios">
+                                            <input type="text"
+                                                   :value="formData.costo_servicios ? formatMiles(formData.costo_servicios) : ''"
+                                                   @input="formData.costo_servicios = parseMiles($event.target.value); serviciosManual = true"
                                                    class="w-full pl-7 pr-3 py-2 text-right font-mono font-semibold text-gray-800 rounded-lg border border-cream-300 focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 text-sm"
                                                    :class="!serviciosManual && costoHoraCocina > 0 ? 'bg-yellow-50 border-yellow-300' : ''"
                                                    placeholder="0"
@@ -643,10 +643,10 @@
                                     </span>
                                     <div class="relative w-40">
                                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium">$</span>
-                                        <input type="text" 
-                                               name="costo_otros"
-                                               x-model="formData.costo_otros"
-                                               @input="formData.costo_otros = $event.target.value.replace(/[^0-9]/g, '')"
+                                        <input type="hidden" name="costo_otros" :value="formData.costo_otros">
+                                        <input type="text"
+                                               :value="formData.costo_otros ? formatMiles(formData.costo_otros) : ''"
+                                               @input="formData.costo_otros = parseMiles($event.target.value)"
                                                class="w-full pl-7 pr-3 py-2 text-right font-mono font-semibold text-gray-800 rounded-lg border border-cream-300 focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 text-sm"
                                                placeholder="0"
                                                inputmode="numeric">
@@ -727,16 +727,16 @@
                                 <label class="form-label">¿A cuánto quieres vender esta receta? *</label>
                                 <div class="relative max-w-xs">
                                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-fuchsia-600 text-2xl font-bold">$</span>
-                                    <input type="text" 
-                                           name="precio_venta"
-                                           x-model="formData.precio_venta"
-                                           @input="formData.precio_venta = $event.target.value.replace(/[^0-9]/g, '')"
+                                    <input type="hidden" name="precio_venta" :value="formData.precio_venta">
+                                    <input type="text"
+                                           :value="formData.precio_venta ? formatMiles(formData.precio_venta) : ''"
+                                           @input="formData.precio_venta = parseMiles($event.target.value)"
                                            class="w-full pl-12 pr-4 py-4 text-right text-2xl font-mono font-bold text-fuchsia-700 rounded-xl border-2 border-fuchsia-300 focus:border-fuchsia-500 focus:ring-4 focus:ring-fuchsia-500/20 bg-fuchsia-50/50"
                                            placeholder="0"
                                            inputmode="numeric"
                                            required>
                                 </div>
-                                <p class="text-xs text-gray-500 mt-2">Ingresa el precio sin puntos ni comas (ej: 350000)</p>
+                                <p class="text-xs text-gray-500 mt-2">Los puntos se agregan automáticamente como separadores de miles</p>
                             </div>
                         </div>
                         

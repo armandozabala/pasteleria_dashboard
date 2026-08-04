@@ -57,12 +57,12 @@
                     <label class="form-label">Costo por hora de trabajo</label>
                     <div class="relative">
                         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">$</span>
-                        <input type="number" 
-                               name="costo_hora_trabajo" 
-                               value="{{ old('costo_hora_trabajo', auth()->user()->costo_hora_trabajo ?? 10) }}"
-                               step="0.01"
-                               min="0"
-                               class="form-input pl-8 @error('costo_hora_trabajo') border-red-500 @enderror" 
+                        <input type="text"
+                               name="costo_hora_trabajo"
+                               value="{{ old('costo_hora_trabajo', intval(auth()->user()->costo_hora_trabajo ?? 10)) }}"
+                               inputmode="numeric"
+                               data-money
+                               class="form-input pl-8 @error('costo_hora_trabajo') border-red-500 @enderror"
                                required>
                     </div>
                     <p class="text-sm text-gray-500 mt-1">

@@ -65,13 +65,13 @@
                     <label class="form-label">Monto</label>
                     <div class="relative">
                         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">$</span>
-                        <input type="number" 
-                               name="monto" 
-                               value="{{ old('monto', $gasto->monto) }}"
-                               step="0.01"
-                               min="0"
-                               class="form-input pl-8 @error('monto') border-red-500 @enderror" 
-                               placeholder="0.00"
+                        <input type="text"
+                               name="monto"
+                               value="{{ old('monto', intval($gasto->monto)) }}"
+                               inputmode="numeric"
+                               data-money
+                               class="form-input pl-8 @error('monto') border-red-500 @enderror"
+                               placeholder="0"
                                required>
                     </div>
                     @error('monto')

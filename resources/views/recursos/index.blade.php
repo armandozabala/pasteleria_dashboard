@@ -320,9 +320,10 @@
                                         <p class="text-xs text-gray-500 mb-1">Lo que pagaste por el paquete/bolsa completa</p>
                                         <div class="money-input-wrapper">
                                             <span class="currency-symbol">$</span>
-                                            <input type="number" name="precio_compra"
-                                                   @input="precioCompra = $event.target.value"
-                                                   step="any" min="0"
+                                            <input type="text" name="precio_compra"
+                                                   :value="precioCompra ? formatMiles(precioCompra) : ''"
+                                                   @input="precioCompra = parseMiles($event.target.value)"
+                                                   inputmode="numeric" data-money
                                                    class="money-input" placeholder="0" required>
                                         </div>
                                     </div>
@@ -529,10 +530,10 @@
                                         <p class="text-xs text-gray-500 mb-1">Lo que pagaste por el paquete completo</p>
                                         <div class="money-input-wrapper">
                                             <span class="currency-symbol">$</span>
-                                            <input type="number" name="precio_compra"
-                                                   :value="recursoEdit.precioCompra"
-                                                   @input="recursoEdit.precioCompra = $event.target.value"
-                                                   step="any" min="0"
+                                            <input type="text" name="precio_compra"
+                                                   :value="recursoEdit.precioCompra ? formatMiles(recursoEdit.precioCompra) : ''"
+                                                   @input="recursoEdit.precioCompra = parseMiles($event.target.value)"
+                                                   inputmode="numeric" data-money
                                                    class="money-input" placeholder="0" required>
                                         </div>
                                     </div>
