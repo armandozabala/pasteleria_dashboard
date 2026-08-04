@@ -134,7 +134,7 @@
 
         @if(auth()->user()->permiso_ingredientes || auth()->user()->isAdmin())
         <a href="{{ route('recursos.index') }}" @click="moreOpen = false"
-           class="flex items-center gap-3 px-3 py-3 rounded-xl transition-colors
+           class="flex items-center gap-3 px-3 py-3 min-h-[44px] rounded-xl transition-colors
                   {{ request()->routeIs('recursos.*') ? 'bg-brand-50 text-brand-600' : 'text-gray-700 hover:bg-cream-50' }}">
             <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -146,7 +146,7 @@
 
         @if(auth()->user()->permiso_recetas || auth()->user()->isAdmin())
         <a href="{{ route('preparaciones.index') }}" @click="moreOpen = false"
-           class="flex items-center gap-3 px-3 py-3 rounded-xl transition-colors
+           class="flex items-center gap-3 px-3 py-3 min-h-[44px] rounded-xl transition-colors
                   {{ request()->routeIs('preparaciones.*') ? 'bg-brand-50 text-brand-600' : 'text-gray-700 hover:bg-cream-50' }}">
             <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -158,7 +158,7 @@
 
         @if(auth()->user()->permiso_presupuestos || auth()->user()->isAdmin())
         <a href="{{ route('presupuestos.index') }}" @click="moreOpen = false"
-           class="flex items-center gap-3 px-3 py-3 rounded-xl transition-colors
+           class="flex items-center gap-3 px-3 py-3 min-h-[44px] rounded-xl transition-colors
                   {{ request()->routeIs('presupuestos.*') ? 'bg-brand-50 text-brand-600' : 'text-gray-700 hover:bg-cream-50' }}">
             <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -170,7 +170,7 @@
 
         @if(auth()->user()->permiso_reportes || auth()->user()->isAdmin())
         <a href="{{ route('reportes.index') }}" @click="moreOpen = false"
-           class="flex items-center gap-3 px-3 py-3 rounded-xl transition-colors
+           class="flex items-center gap-3 px-3 py-3 min-h-[44px] rounded-xl transition-colors
                   {{ request()->routeIs('reportes.*') ? 'bg-brand-50 text-brand-600' : 'text-gray-700 hover:bg-cream-50' }}">
             <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -181,7 +181,7 @@
         @endif
 
         <a href="{{ route('gastos-fijos.index') }}" @click="moreOpen = false"
-           class="flex items-center gap-3 px-3 py-3 rounded-xl transition-colors
+           class="flex items-center gap-3 px-3 py-3 min-h-[44px] rounded-xl transition-colors
                   {{ request()->routeIs('gastos-fijos.*') ? 'bg-brand-50 text-brand-600' : 'text-gray-700 hover:bg-cream-50' }}">
             <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
@@ -191,7 +191,7 @@
 
         @if(auth()->user()->isRoot())
         <a href="{{ route('admin.usuarios') }}" @click="moreOpen = false"
-           class="flex items-center gap-3 px-3 py-3 rounded-xl transition-colors
+           class="flex items-center gap-3 px-3 py-3 min-h-[44px] rounded-xl transition-colors
                   {{ request()->routeIs('admin.*') ? 'bg-brand-50 text-brand-600' : 'text-gray-700 hover:bg-cream-50' }}">
             <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
