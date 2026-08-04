@@ -883,3 +883,10 @@
 @media (max-width: 1023px) {
     [x-cloak] { display: none !important; }
 }
+
+/* Bottom nav — arbitrary-value classes no detectadas por JIT */
+@layer utilities {
+    .min-h-\[44px\] { min-height: 44px; }
+    .max-h-\[70vh\] { max-height: 70vh; }
+    .text-\[10px\] { font-size: 10px; line-height: 1; }
+}
