@@ -63,6 +63,7 @@ class AuthController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'empresa_nombre' => $request->empresa_nombre,
+            'rol' => 'admin',
         ]);
 
         Auth::login($user);

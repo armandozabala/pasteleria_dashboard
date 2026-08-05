@@ -92,7 +92,7 @@ class AdminController extends Controller
 
     public function negocios()
     {
-        $negocios = User::where('rol', 'admin')
+        $negocios = User::whereIn('rol', ['admin', 'usuario'])
             ->withCount(['recetas', 'ventas', 'clientes'])
             ->orderByDesc('ultimo_acceso')
             ->get();
