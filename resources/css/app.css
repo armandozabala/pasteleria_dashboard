@@ -324,11 +324,14 @@
     }
     
     .sidebar-link-dark.active {
-        @apply bg-gradient-to-r from-fuchsia-500 to-sky-500 text-white shadow-lg shadow-fuchsia-500/30;
+        background-color: rgba(250, 232, 255, 0.22);
+        @apply text-white;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15), 1px 1px 4px rgba(0,0,0,0.3);
+        border-radius: 2px 5px 3px 4px / 4px 2px 5px 3px;
     }
-    
+
     .sidebar-link-dark.active:hover {
-        @apply from-fuchsia-400 to-sky-400;
+        background-color: rgba(250, 232, 255, 0.28);
     }
     
     .sidebar-link-dark:not(.active):hover {
@@ -367,6 +370,37 @@
         height: 20px;
         background-color: rgba(168, 85, 247, 0.25);
         border-radius: 0 0 4px 4px;
+        z-index: 1;
+    }
+
+    /* Navbar — paper strip override */
+    header.fixed.top-0 {
+        background-color: #faf0f7 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-bottom: 2px solid #d4b896 !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Sidebar — keep dark gradient, add paper grain on top */
+    .sidebar-aside {
+        position: relative;
+    }
+
+    .sidebar-aside::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+            repeating-radial-gradient(circle at 2px 2px, rgba(255,255,255,0.04) 1px, transparent 0);
+        background-size: 6px 6px;
+    }
+
+    /* Ensure nav content sits above the texture overlay */
+    .sidebar-aside > * {
+        position: relative;
         z-index: 1;
     }
 }
