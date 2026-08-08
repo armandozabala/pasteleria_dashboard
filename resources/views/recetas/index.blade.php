@@ -94,11 +94,11 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <p class="text-xs text-gray-500">Costo</p>
-                            <p class="font-medium text-gray-700">$<span x-text="parseFloat(receta.costo_total || 0).toFixed(2)"></span></p>
+                            <p class="font-medium text-gray-700" x-text="'$' + formatNumber(receta.costo_total || 0)"></p>
                         </div>
                         <div class="text-right">
                             <p class="text-xs text-gray-500">Precio venta</p>
-                            <p class="font-bold text-brand-600 text-lg">$<span x-text="parseFloat(receta.precio_venta || 0).toFixed(2)"></span></p>
+                            <p class="font-bold text-brand-600 text-lg" x-text="'$' + formatNumber(receta.precio_venta || 0)"></p>
                         </div>
                     </div>
                     <div class="flex gap-2 mt-4">
