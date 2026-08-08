@@ -60,7 +60,7 @@
                 @endif
                 
                 {{-- Page Content --}}
-                <div class="bg-white/70 backdrop-blur-xl rounded-2xl lg:rounded-3xl shadow-lg p-4 lg:p-8 min-h-full border border-white/90 overflow-x-hidden">
+                <div class="paper-wrapper p-4 lg:p-8 min-h-full overflow-x-hidden">
                     {{ $slot }}
                 </div>
             </main>
