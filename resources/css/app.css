@@ -190,7 +190,7 @@
 
     .money-display {
         background-color: #f0fdf4;
-        border-bottom-color: #86efac;
+        border-bottom-color: #86efac !important;
         color: #15803d;
         font-weight: 700;
     }
@@ -354,7 +354,7 @@
         background-color: #faf0f7;
         border-radius: 4px;
         box-shadow: 3px 3px 10px rgba(0,0,0,0.22), -1px -1px 5px rgba(0,0,0,0.06);
-        overflow: hidden;
+        overflow-x: hidden;
         position: relative;
     }
 
