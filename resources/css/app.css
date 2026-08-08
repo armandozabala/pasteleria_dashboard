@@ -84,11 +84,23 @@
     }
     
     .card {
-        background-color: #faf0f7;
-        border-radius: 4px;
-        box-shadow: 3px 3px 8px rgba(0,0,0,0.18), -1px -1px 4px rgba(0,0,0,0.05);
+        background-color: #f5ead6;
+        border-radius: 3px 5px 4px 3px / 4px 3px 5px 4px;
+        box-shadow:
+            3px 3px 10px rgba(0,0,0,0.22),
+            -1px -1px 5px rgba(0,0,0,0.08),
+            inset 0 0 0 1px rgba(160, 120, 60, 0.18),
+            0 1px 0 rgba(255,255,255,0.6);
         border: none;
-        overflow: hidden;
+        overflow-x: hidden;
+        background-image:
+            repeating-linear-gradient(
+                -45deg,
+                rgba(160,120,60,0.03) 0px,
+                rgba(160,120,60,0.03) 1px,
+                transparent 1px,
+                transparent 6px
+            );
     }
 
     .card-body {
@@ -97,8 +109,8 @@
 
     .card-header {
         @apply px-6 py-4;
-        border-bottom: 1px solid rgba(212, 184, 150, 0.5);
-        background: transparent;
+        border-bottom: 1px solid rgba(160, 120, 60, 0.3);
+        background: rgba(160, 120, 60, 0.06);
     }
     
     .form-label {
