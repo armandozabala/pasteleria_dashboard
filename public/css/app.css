@@ -706,6 +706,10 @@ input:where([type='file']):focus{
   outline: 1px auto -webkit-focus-ring-color;
 }
 
+html {
+        font-size: 17px;
+    }
+
 body {
         background-color: #c8a97a;
         background-image:
