@@ -62,11 +62,12 @@ module.exports = {
                     dark: '#581c87',
                     medium: '#7c3aed',
                     light: '#a855f7',
-                }
+                },
+                'postit-yellow': '#fef9c3',
             },
             fontFamily: {
-                sans: ['DM Sans', ...defaultTheme.fontFamily.sans],
-                display: ['DM Serif Display', 'serif'],
+                sans: ['Patrick Hand', ...defaultTheme.fontFamily.sans],
+                display: ['Caveat', 'serif'],
             },
         },
     },
