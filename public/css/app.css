@@ -981,14 +981,14 @@ h1, h2, h3, h4, h5, h6{
 
 .card {
         background-color: #f5ead6;
-        border-radius: 3px 5px 4px 3px / 4px 3px 5px 4px;
+        border-radius: 1px 3px 1px 2px / 2px 1px 3px 1px;
         box-shadow:
             3px 3px 10px rgba(0,0,0,0.22),
             -1px -1px 5px rgba(0,0,0,0.08),
             inset 0 0 0 1px rgba(160, 120, 60, 0.18),
             0 1px 0 rgba(255,255,255,0.6);
         border: none;
-        overflow-x: hidden;
+        overflow: visible;
         background-image:
             repeating-linear-gradient(
                 -45deg,
@@ -997,6 +997,49 @@ h1, h2, h3, h4, h5, h6{
                 transparent 1px,
                 transparent 6px
             );
+    }
+
+/* Foto polaroid con chincheta */
+
+.photo-pin {
+        position: relative;
+        margin: 16px 14px 0;
+        transform: rotate(-1.5deg);
+        background: #fffef8;
+        padding: 6px 6px 22px;
+        box-shadow: 3px 5px 16px rgba(0,0,0,0.32), inset 0 0 0 1px rgba(200,170,100,0.2);
+        border-radius: 1px;
+    }
+
+/* Cabeza de la chincheta */
+
+.photo-pin::before {
+        content: '';
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 22px;
+        height: 22px;
+        background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.85) 8%, #d946ef 40%, #7c3aed 80%);
+        border-radius: 50%;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.45), inset 0 -2px 4px rgba(0,0,0,0.2);
+        z-index: 10;
+    }
+
+/* Sombra de la aguja sobre la foto */
+
+.photo-pin::after {
+        content: '';
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%) rotate(2deg);
+        width: 3px;
+        height: 14px;
+        background: rgba(0,0,0,0.12);
+        border-radius: 0 0 3px 3px;
+        z-index: 9;
     }
 
 .card-body{

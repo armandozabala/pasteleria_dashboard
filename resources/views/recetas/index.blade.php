@@ -77,7 +77,9 @@
         <template x-for="receta in recetasFiltradas" :key="receta.id">
             <div class="card hover:shadow-lg transition-shadow">
                 <template x-if="receta.imagen_url">
-                    <img :src="receta.imagen_url" :alt="receta.nombre" class="w-full h-48 object-cover">
+                    <div class="photo-pin">
+                        <img :src="receta.imagen_url" :alt="receta.nombre" class="w-full block" style="height:160px;object-fit:cover;">
+                    </div>
                 </template>
                 <template x-if="!receta.imagen_url">
                     <div class="w-full h-48 bg-gradient-to-br from-brand-100 to-brand-200 flex items-center justify-center">
