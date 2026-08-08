@@ -1011,37 +1011,6 @@ h1, h2, h3, h4, h5, h6{
         border-radius: 1px;
     }
 
-/* Cabeza de la chincheta */
-
-.photo-pin::before {
-        content: '';
-        position: absolute;
-        top: -12px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 22px;
-        height: 22px;
-        background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.85) 8%, #d946ef 40%, #7c3aed 80%);
-        border-radius: 50%;
-        box-shadow: 0 3px 8px rgba(0,0,0,0.45), inset 0 -2px 4px rgba(0,0,0,0.2);
-        z-index: 10;
-    }
-
-/* Sombra de la aguja sobre la foto */
-
-.photo-pin::after {
-        content: '';
-        position: absolute;
-        top: 8px;
-        left: 50%;
-        transform: translateX(-50%) rotate(2deg);
-        width: 3px;
-        height: 14px;
-        background: rgba(0,0,0,0.12);
-        border-radius: 0 0 3px 3px;
-        z-index: 9;
-    }
-
 .card-body{
   padding: 1.5rem;
 }
