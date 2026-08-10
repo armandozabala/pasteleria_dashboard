@@ -1047,7 +1047,7 @@ h1, h2, h3, h4, h5, h6{
   box-shadow: 2px 4px 12px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(200,170,100,0.15);
 }
 
-/* Tape sobre el polaroid */
+/* Tape sobre el polaroid — base */
 
 .photo-pin::before {
   content: '';
@@ -1055,12 +1055,45 @@ h1, h2, h3, h4, h5, h6{
   top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 48px;
+  width: 52px;
   height: 18px;
-  background-color: rgba(168, 85, 247, 0.28);
-  border-top: 1px solid rgba(168,85,247,0.15);
-  border-bottom: 1px solid rgba(168,85,247,0.15);
   z-index: 2;
+}
+
+.tape-violet::before  {
+  background-color: rgba(168,85,247,0.32);
+  border-top: 1px solid rgba(168,85,247,0.2);
+  border-bottom: 1px solid rgba(168,85,247,0.2);
+}
+
+.tape-pink::before    {
+  background-color: rgba(236,72,153,0.32);
+  border-top: 1px solid rgba(236,72,153,0.2);
+  border-bottom: 1px solid rgba(236,72,153,0.2);
+}
+
+.tape-amber::before   {
+  background-color: rgba(245,158,11,0.38);
+  border-top: 1px solid rgba(245,158,11,0.22);
+  border-bottom: 1px solid rgba(245,158,11,0.22);
+}
+
+.tape-sky::before     {
+  background-color: rgba(14,165,233,0.30);
+  border-top: 1px solid rgba(14,165,233,0.18);
+  border-bottom: 1px solid rgba(14,165,233,0.18);
+}
+
+.tape-mint::before    {
+  background-color: rgba(16,185,129,0.30);
+  border-top: 1px solid rgba(16,185,129,0.18);
+  border-bottom: 1px solid rgba(16,185,129,0.18);
+}
+
+.tape-rose::before    {
+  background-color: rgba(244,63,94,0.28);
+  border-top: 1px solid rgba(244,63,94,0.16);
+  border-bottom: 1px solid rgba(244,63,94,0.16);
 }
 
 .card-body{

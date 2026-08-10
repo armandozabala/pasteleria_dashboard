@@ -77,7 +77,7 @@
         <template x-for="receta in recetasFiltradas" :key="receta.id">
             <div class="card recipe-card">
                 <template x-if="receta.imagen_url">
-                    <div class="photo-pin">
+                    <div class="photo-pin" :class="['tape-violet','tape-pink','tape-amber','tape-sky','tape-mint','tape-rose'][receta.id % 6]">
                         <img :src="receta.imagen_url" :alt="receta.nombre" class="w-full block" style="height:200px;object-fit:cover;">
                     </div>
                 </template>
