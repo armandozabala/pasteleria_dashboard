@@ -1,7 +1,8 @@
 <x-app-layout>
     <x-slot name="title">Nueva Receta</x-slot>
-    
-    <div x-data="recetaFormWizard({{ Js::from($ingredientes) }}, {{ Js::from($materiales) }}, {{ $overhead }}, {{ $costoHoraCocina }}, {{ Js::from($preparaciones) }})" class="max-w-2xl mx-auto">
+
+    <div class="flex justify-center w-full">
+    <div x-data="recetaFormWizard({{ Js::from($ingredientes) }}, {{ Js::from($materiales) }}, {{ $overhead }}, {{ $costoHoraCocina }}, {{ Js::from($preparaciones) }})" class="w-full max-w-2xl">
         {{-- Header con Steps --}}
         <div class="mb-8">
             <div class="flex items-center gap-4 mb-8">
@@ -689,9 +690,9 @@
                                 @endif
                                 
                                 {{-- Costo Total Real --}}
-                                <div class="flex items-center justify-between py-3 bg-gradient-to-r from-fuchsia-500 to-pink-500 -mx-5 px-5 rounded-lg mt-2">
-                                    <span class="font-semibold text-white flex items-center gap-2">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="flex items-center justify-between py-3 -mx-5 px-5 mt-2" style="background-color:#a855f7;border-left:4px solid #7c3aed;box-shadow:3px 3px 0 rgba(0,0,0,0.2);">
+                                    <span class="font-semibold text-white flex items-center gap-2 text-sm tracking-wide">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
                                         </svg>
                                         COSTO TOTAL REAL
@@ -711,113 +712,106 @@
                             </h3>
                             
                             {{-- Calculadora de margen --}}
-                            <div class="mb-4 p-4 bg-slate-50 rounded-xl">
-                                <label class="form-label text-sm mb-3">Aplicar margen rápido</label>
+                            <div class="mb-5 p-4 border-l-2 border-brand-300" style="background-color:#fce8f3;background-image:repeating-linear-gradient(-45deg,rgba(200,100,150,0.02) 0px,rgba(200,100,150,0.02) 1px,transparent 1px,transparent 8px);">
+                                <label class="form-label text-xs text-gray-500 mb-2">Atajo — aplicar margen</label>
                                 <div class="grid grid-cols-4 gap-2">
-                                    <button type="button" @click="margenSeleccionado = 20; formData.precio_venta = calcularPrecioSugerido(20)" :class="margenSeleccionado == 20 ? 'bg-rose-500 text-white shadow-md shadow-rose-300/50 scale-105 ring-2 ring-rose-400 ring-offset-1' : 'bg-white border border-rose-200 hover:bg-rose-50 text-rose-700'" class="py-3 text-sm rounded-xl font-bold transition-all duration-200">20%</button>
-                                    <button type="button" @click="margenSeleccionado = 30; formData.precio_venta = calcularPrecioSugerido(30)" :class="margenSeleccionado == 30 ? 'bg-amber-500 text-white shadow-md shadow-amber-300/50 scale-105 ring-2 ring-amber-400 ring-offset-1' : 'bg-white border border-amber-200 hover:bg-amber-50 text-amber-700'" class="py-3 text-sm rounded-xl font-bold transition-all duration-200">30%</button>
-                                    <button type="button" @click="margenSeleccionado = 40; formData.precio_venta = calcularPrecioSugerido(40)" :class="margenSeleccionado == 40 ? 'bg-sky-500 text-white shadow-md shadow-sky-300/50 scale-105 ring-2 ring-sky-400 ring-offset-1' : 'bg-white border border-sky-200 hover:bg-sky-50 text-sky-700'" class="py-3 text-sm rounded-xl font-bold transition-all duration-200">40%</button>
-                                    <button type="button" @click="margenSeleccionado = 50; formData.precio_venta = calcularPrecioSugerido(50)" :class="margenSeleccionado == 50 ? 'bg-emerald-500 text-white shadow-md shadow-emerald-300/50 scale-105 ring-2 ring-emerald-400 ring-offset-1' : 'bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-700'" class="py-3 text-sm rounded-xl font-bold transition-all duration-200">50%</button>
+                                    <button type="button" @click="margenSeleccionado = 20; formData.precio_venta = calcularPrecioSugerido(20)" :class="margenSeleccionado == 20 ? 'bg-rose-500 text-white shadow-[2px_2px_0_rgba(0,0,0,0.2)]' : 'bg-white border border-rose-200 text-rose-600 hover:bg-rose-50'" class="py-2.5 text-sm font-bold transition-colors">20%</button>
+                                    <button type="button" @click="margenSeleccionado = 30; formData.precio_venta = calcularPrecioSugerido(30)" :class="margenSeleccionado == 30 ? 'bg-amber-500 text-white shadow-[2px_2px_0_rgba(0,0,0,0.2)]' : 'bg-white border border-amber-200 text-amber-600 hover:bg-amber-50'" class="py-2.5 text-sm font-bold transition-colors">30% ★</button>
+                                    <button type="button" @click="margenSeleccionado = 40; formData.precio_venta = calcularPrecioSugerido(40)" :class="margenSeleccionado == 40 ? 'bg-sky-500 text-white shadow-[2px_2px_0_rgba(0,0,0,0.2)]' : 'bg-white border border-sky-200 text-sky-600 hover:bg-sky-50'" class="py-2.5 text-sm font-bold transition-colors">40%</button>
+                                    <button type="button" @click="margenSeleccionado = 50; formData.precio_venta = calcularPrecioSugerido(50)" :class="margenSeleccionado == 50 ? 'bg-emerald-500 text-white shadow-[2px_2px_0_rgba(0,0,0,0.2)]' : 'bg-white border border-emerald-200 text-emerald-600 hover:bg-emerald-50'" class="py-2.5 text-sm font-bold transition-colors">50%</button>
                                 </div>
                                 <input type="hidden" name="margen_objetivo" :value="margenSeleccionado">
-                                <p class="text-xs text-gray-400 mt-2 text-center">Recomendado: 30% mínimo</p>
+                                <p class="text-xs text-gray-400 mt-2">★ mínimo recomendado</p>
                             </div>
-                            
-                        <div>
+
+                            <div>
                                 <label class="form-label">¿A cuánto quieres vender esta receta? *</label>
-                                <div class="relative max-w-xs">
-                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-fuchsia-600 text-2xl font-bold">$</span>
+                                <div class="relative">
+                                    <span class="absolute left-2 top-1/2 -translate-y-1/2 text-fuchsia-600 text-lg font-bold pointer-events-none">$</span>
                                     <input type="hidden" name="precio_venta" :value="formData.precio_venta">
                                     <input type="text"
                                            :value="formData.precio_venta ? formatMiles(formData.precio_venta) : ''"
                                            @input="formData.precio_venta = parseMiles($event.target.value)"
-                                           class="w-full pl-12 pr-4 py-4 text-right text-2xl font-mono font-bold text-fuchsia-700 rounded-xl border-2 border-fuchsia-300 focus:border-fuchsia-500 focus:ring-4 focus:ring-fuchsia-500/20 bg-fuchsia-50/50"
+                                           class="form-input pl-7 pr-4 py-3 text-right text-2xl font-bold text-fuchsia-700"
                                            placeholder="0"
                                            inputmode="numeric"
                                            required>
                                 </div>
-                                <p class="text-xs text-gray-500 mt-2">Los puntos se agregan automáticamente como separadores de miles</p>
+                                <p class="text-xs text-gray-400 mt-1">Los puntos se agregan solos como separadores de miles</p>
                             </div>
                         </div>
                         
-                        {{-- Análisis de Ganancia — fila única --}}
-                        <div class="rounded-xl overflow-hidden border"
-                             :class="calcularGanancia() >= 0 ? 'border-green-200' : 'border-red-200'">
-                            <div class="flex items-center gap-0 divide-x"
+                        {{-- Análisis de Ganancia --}}
+                        <div class="mt-5 border-l-4" :class="calcularGanancia() >= 0 ? 'border-green-500' : 'border-red-500'">
+
+                            {{-- Barra resumen Ganancia / Margen --}}
+                            <div class="flex items-stretch divide-x"
                                  :class="calcularGanancia() >= 0 ? 'bg-green-50 divide-green-200' : 'bg-red-50 divide-red-200'">
-
-                                {{-- Ganancia --}}
-                                <div class="flex items-center gap-2 px-3 py-3 flex-1 min-w-0">
-                                    <svg class="w-3.5 h-3.5 flex-shrink-0 opacity-50" :class="calcularGanancia() >= 0 ? 'text-green-600' : 'text-red-600'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-                                    </svg>
-                                    <div class="min-w-0 flex-1">
-                                        <p class="text-[10px] font-medium opacity-50 leading-none mb-0.5"
-                                           :class="calcularGanancia() >= 0 ? 'text-green-700' : 'text-red-700'">Ganancia</p>
-                                        <p class="font-bold tabular-nums leading-none truncate"
-                                           :class="[calcularGanancia() >= 0 ? 'text-green-600' : 'text-red-600',
-                                                    Math.abs(calcularGanancia()) >= 1000000 ? 'text-xs' : (Math.abs(calcularGanancia()) >= 100000 ? 'text-sm' : 'text-base')]"
-                                           x-text="(calcularGanancia() >= 0 ? '+$' : '-$') + formatMoney(Math.abs(calcularGanancia()))"></p>
-                                    </div>
+                                <div class="flex-1 px-4 py-4">
+                                    <p class="text-xs font-medium mb-1" :class="calcularGanancia() >= 0 ? 'text-green-600' : 'text-red-500'">Ganancia</p>
+                                    <p class="text-2xl font-bold tabular-nums"
+                                       :class="calcularGanancia() >= 0 ? 'text-green-700' : 'text-red-600'"
+                                       x-text="(calcularGanancia() >= 0 ? '+$' : '-$') + formatMoney(Math.abs(calcularGanancia()))"></p>
                                 </div>
-
-                                {{-- Margen --}}
-                                <div class="flex items-center gap-2 px-3 py-3 w-28 flex-shrink-0">
-                                    <div>
-                                        <p class="text-[10px] font-medium opacity-50 leading-none mb-0.5"
-                                           :class="calcularMargen() >= 0 ? 'text-green-700' : 'text-red-700'">Margen</p>
-                                        <p class="font-bold tabular-nums leading-none"
-                                           :class="[calcularMargen() >= 0 ? 'text-green-600' : 'text-red-600',
-                                                    Math.abs(calcularMargen()) >= 1000 ? 'text-xs' : 'text-base']"
-                                           x-text="(calcularMargen() >= 0 ? '+' : '-') + Math.abs(calcularMargen()).toFixed(1) + '%'"></p>
-                                    </div>
+                                <div class="px-4 py-4 w-36">
+                                    <p class="text-xs font-medium mb-1" :class="calcularMargen() >= 0 ? 'text-green-600' : 'text-red-500'">Margen</p>
+                                    <p class="text-2xl font-bold tabular-nums"
+                                       :class="calcularMargen() >= 0 ? 'text-green-700' : 'text-red-600'"
+                                       x-text="(calcularMargen() >= 0 ? '+' : '') + calcularMargen().toFixed(1) + '%'"></p>
                                 </div>
-
-                                {{-- Indicador --}}
-                                <div class="px-3 py-3 flex-shrink-0"
+                                <div class="px-4 py-4 flex items-center justify-center"
                                      :class="calcularMargen() >= 30 ? 'bg-green-100' : (calcularMargen() >= 15 ? 'bg-yellow-50' : 'bg-red-100')">
                                     <template x-if="calcularMargen() >= 30">
-                                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        <div class="text-center">
+                                            <svg class="w-6 h-6 text-green-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                            <p class="text-[10px] text-green-600 mt-0.5 font-medium">Bien</p>
+                                        </div>
                                     </template>
                                     <template x-if="calcularMargen() >= 15 && calcularMargen() < 30">
-                                        <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                        <div class="text-center">
+                                            <svg class="w-6 h-6 text-amber-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                            <p class="text-[10px] text-amber-600 mt-0.5 font-medium">Bajo</p>
+                                        </div>
                                     </template>
                                     <template x-if="calcularMargen() < 15">
-                                        <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        <div class="text-center">
+                                            <svg class="w-6 h-6 text-red-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                            <p class="text-[10px] text-red-500 mt-0.5 font-medium">Riesgo</p>
+                                        </div>
                                     </template>
                                 </div>
                             </div>
-                                
-                                {{-- Desglose rápido --}}
-                                <div class="mt-4 pt-4 border-t border-cream-200">
-                                    <p class="text-xs text-gray-500 mb-2 font-medium">Desglose con gastos fijos incluidos:</p>
-                                    <div class="flex items-center justify-between text-sm">
-                                        <span class="text-gray-600">Precio de venta</span>
-                                        <span class="font-medium tabular-nums">$<span x-text="formatMoney(parseInt(formData.precio_venta) || 0)"></span></span>
-                                    </div>
-                                    <div class="flex items-center justify-between text-sm">
-                                        <span class="text-gray-600">- Costo producción</span>
-                                        <span class="font-medium text-gray-600 tabular-nums">$<span x-text="formatMoney(calcularCostoTotal())"></span></span>
-                                    </div>
-                                    @if($overhead > 0)
-                                    <div class="flex items-center justify-between text-sm">
-                                        <span class="text-emerald-600">- Overhead (gastos fijos)</span>
-                                        <span class="font-medium text-emerald-600 tabular-nums">${{ number_format($overhead, 0) }}</span>
-                                    </div>
-                                    @endif
-                                    <div class="flex items-center justify-between text-sm bg-fuchsia-50 -mx-4 px-4 py-2 rounded-lg mt-2">
-                                        <span class="text-fuchsia-700 font-medium">= Costo total real</span>
-                                        <span class="font-bold text-fuchsia-700 tabular-nums">$<span x-text="formatMoney(calcularCostoTotalConOverhead())"></span></span>
-                                    </div>
-                                    <div class="flex items-center justify-between text-sm pt-2 border-t border-dashed border-cream-300 mt-2">
-                                        <span class="font-semibold" :class="calcularGanancia() >= 0 ? 'text-green-700' : 'text-red-700'">= Ganancia REAL</span>
-                                        <span class="font-bold tabular-nums text-lg" :class="calcularGanancia() >= 0 ? 'text-green-600' : 'text-red-600'">
-                                            <span x-text="calcularGanancia() >= 0 ? '+$' : '-$'"></span><span x-text="formatMoney(Math.abs(calcularGanancia()))"></span>
-                                            <span class="text-sm font-normal ml-1" x-text="'(' + calcularMargen().toFixed(1) + '%)'"></span>
-                                        </span>
-                                    </div>
+
+                            {{-- Desglose --}}
+                            <div class="px-4 pt-4 pb-4 border-t border-cream-200 space-y-2 text-sm">
+                                <div class="flex justify-between text-gray-600">
+                                    <span>Precio de venta</span>
+                                    <span class="tabular-nums font-medium">$<span x-text="formatMoney(parseInt(formData.precio_venta) || 0)"></span></span>
+                                </div>
+                                <div class="flex justify-between text-gray-600">
+                                    <span>− Costo producción</span>
+                                    <span class="tabular-nums">$<span x-text="formatMoney(calcularCostoTotal())"></span></span>
+                                </div>
+                                @if($overhead > 0)
+                                <div class="flex justify-between text-emerald-600">
+                                    <span>− Overhead (gastos fijos)</span>
+                                    <span class="tabular-nums">${{ number_format($overhead, 0) }}</span>
+                                </div>
+                                @endif
+                                <div class="flex justify-between text-fuchsia-700 font-medium pt-1 border-t border-cream-200">
+                                    <span>= Costo total real</span>
+                                    <span class="tabular-nums font-bold">$<span x-text="formatMoney(calcularCostoTotalConOverhead())"></span></span>
+                                </div>
+                                <div class="flex justify-between font-bold pt-2 border-t-2 border-dashed"
+                                     :class="calcularGanancia() >= 0 ? 'border-green-300 text-green-700' : 'border-red-300 text-red-600'">
+                                    <span>= Ganancia REAL</span>
+                                    <span class="tabular-nums text-base">
+                                        <span x-text="calcularGanancia() >= 0 ? '+$' : '-$'"></span><span x-text="formatMoney(Math.abs(calcularGanancia()))"></span>
+                                        <span class="text-xs font-normal ml-1 opacity-70" x-text="'(' + calcularMargen().toFixed(1) + '%)'"></span>
+                                    </span>
                                 </div>
                             </div>
+                        </div>
                         </div>
                         
                     </div>
@@ -949,7 +943,7 @@
                 validateCurrentStep() {
                     if (this.currentStep === 1) {
                         if (!this.formData.nombre.trim()) {
-                            alert('El nombre de la receta es requerido');
+                            Alpine.store('validation').show(['Nombre de la receta']);
                             return false;
                         }
                     }
@@ -1189,12 +1183,12 @@
                 
                 submitForm(event) {
                     if (!this.formData.nombre.trim()) {
-                        alert('El nombre de la receta es requerido');
+                        Alpine.store('validation').show(['Nombre de la receta']);
                         this.currentStep = 1;
                         return;
                     }
                     if (!this.formData.precio_venta) {
-                        alert('El precio de venta es requerido');
+                        Alpine.store('validation').show(['Precio de venta']);
                         this.currentStep = 4;
                         return;
                     }
@@ -1204,4 +1198,5 @@
         }
     </script>
     @endpush
+    </div>{{-- /flex justify-center --}}
 </x-app-layout>

@@ -24,7 +24,14 @@
 
     <div class="page-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="page-title">Gastos Fijos</h1>
+            <h1 class="page-title flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 flex-shrink-0" style="background-color: #10b981;">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </span>
+                Gastos Fijos
+            </h1>
             <p class="page-subtitle">Registra tus servicios públicos y gastos mensuales</p>
         </div>
         <div class="flex items-center gap-2">
@@ -45,7 +52,7 @@
     </div>
     
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <div class="card bg-white border-l-4 border-fuchsia-500 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="card border-l-4 border-fuchsia-500">
             <div class="p-6">
                 <div class="flex items-center justify-between">
                     <div>
@@ -62,7 +69,7 @@
             </div>
         </div>
         
-        <div class="card bg-white border-l-4 border-violet-500 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="card border-l-4 border-violet-500">
             <div class="p-6">
                 <div class="flex items-center justify-between">
                     <div>
@@ -79,7 +86,7 @@
             </div>
         </div>
         
-        <div class="card bg-white border-l-4 border-pink-500 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="card border-l-4 border-pink-500">
             <div class="p-6">
                 <div class="flex items-center justify-between">
                     <div>
@@ -101,12 +108,12 @@
         <div class="px-6 py-4 border-b border-cream-200">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <form method="GET" action="{{ route('gastos-fijos.index') }}" class="flex items-center gap-3">
-                    <select name="mes" class="form-select rounded-xl border-cream-300">
+                    <select name="mes" class="form-select">
                         @foreach($meses as $numMes => $nombreMes)
                             <option value="{{ $numMes }}" {{ $mes == $numMes ? 'selected' : '' }}>{{ $nombreMes }}</option>
                         @endforeach
                     </select>
-                    <select name="anio" class="form-select rounded-xl border-cream-300">
+                    <select name="anio" class="form-select">
                         @for($y = now()->year - 2; $y <= now()->year + 1; $y++)
                             <option value="{{ $y }}" {{ $anio == $y ? 'selected' : '' }}>{{ $y }}</option>
                         @endfor
@@ -133,7 +140,7 @@
             </div>
         </div>
         
-        <div class="table-container">
+        <div class="overflow-x-auto">
             <table class="table">
                 <thead>
                     <tr>
@@ -166,8 +173,12 @@
                                             'otro' => 'from-gray-100 to-slate-100 text-slate-600',
                                         ];
                                     @endphp
-                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br {{ $colores[$gasto->tipo] ?? $colores['otro'] }} flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    @php
+                                        $iconColor = ['servicio'=>'text-amber-600','alquiler'=>'text-indigo-600','seguro'=>'text-emerald-600','mantenimiento'=>'text-violet-600','otro'=>'text-slate-600'];
+                                        $iconBg    = ['servicio'=>'bg-amber-100','alquiler'=>'bg-indigo-100','seguro'=>'bg-emerald-100','mantenimiento'=>'bg-violet-100','otro'=>'bg-slate-100'];
+                                    @endphp
+                                    <div class="w-8 h-8 {{ $iconBg[$gasto->tipo] ?? $iconBg['otro'] }} {{ $iconColor[$gasto->tipo] ?? $iconColor['otro'] }} flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             {!! $iconos[$gasto->tipo] ?? $iconos['otro'] !!}
                                         </svg>
                                     </div>
@@ -180,22 +191,16 @@
                             <td class="font-bold text-emerald-600">${{ number_format($gasto->monto, 2) }}</td>
                             <td>
                                 @if($gasto->activo)
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-                                        Activo
-                                    </span>
+                                    <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium border-l-2 border-green-500 bg-green-50 text-green-700">Activo</span>
                                 @else
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>
-                                        Inactivo
-                                    </span>
+                                    <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium border-l-2 border-gray-400 bg-gray-50 text-gray-600">Inactivo</span>
                                 @endif
                             </td>
                             <td class="text-sm text-gray-500 max-w-[200px] truncate">{{ $gasto->notas ?? '-' }}</td>
                             <td class="!text-center">
                                 <div class="inline-flex items-center justify-center gap-1">
                                     <a href="{{ route('gastos-fijos.edit', $gasto) }}" 
-                                       class="tooltip inline-flex items-center justify-center w-9 h-9 text-fuchsia-600 bg-fuchsia-50 hover:bg-fuchsia-100 hover:text-fuchsia-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                       class="tooltip inline-flex items-center justify-center w-9 h-9 text-fuchsia-600 bg-fuchsia-50 hover:bg-fuchsia-100 hover:text-fuchsia-700 transition-colors duration-150"
                                        data-tooltip="Editar">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -203,7 +208,7 @@
                                     </a>
                                     <button type="button"
                                             @click="openDeleteModal({ id: {{ $gasto->id }}, nombre: {{ Js::from($gasto->nombre) }} })"
-                                            class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                            class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 transition-colors duration-150"
                                             data-tooltip="Eliminar">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>

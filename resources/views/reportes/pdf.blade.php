@@ -5,292 +5,223 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reporte - {{ $user->empresa_nombre ?? $user->nombre }}</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 12px;
             line-height: 1.5;
-            color: #333;
-            background: #fff;
+            color: #4a3728;
+            background-color: #e8dcc8;
+            background-image: repeating-linear-gradient(-45deg, rgba(160,120,60,0.04) 0px, rgba(160,120,60,0.04) 1px, transparent 1px, transparent 10px);
         }
-        
+
         .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 30px;
+            max-width: 820px;
+            margin: 30px auto;
+            padding: 36px;
+            background-color: #fdf6ef;
+            background-image: repeating-linear-gradient(-45deg, rgba(160,120,60,0.025) 0px, rgba(160,120,60,0.025) 1px, transparent 1px, transparent 8px);
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.2), -2px -2px 8px rgba(0,0,0,0.07);
         }
-        
+
         /* Header */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            border-bottom: 3px solid #a855f7;
+            border-bottom: 2px solid #d4b896;
             padding-bottom: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
-        
+
         .logo-section h1 {
-            font-size: 24px;
-            color: #581c87;
-            margin-bottom: 5px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #4a3728;
+            margin-bottom: 4px;
         }
-        
-        .logo-section p {
-            color: #666;
-            font-size: 11px;
-        }
-        
-        .report-info {
-            text-align: right;
-        }
-        
+
+        .logo-section p { color: #8a7060; font-size: 11px; }
+
+        .report-info { text-align: right; }
+
         .report-info h2 {
-            font-size: 18px;
+            font-size: 16px;
+            font-weight: 600;
             color: #a855f7;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
-        
+
         .report-info .date-range {
-            background: linear-gradient(135deg, #a855f7, #d946ef);
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
+            background-color: #fce8f3;
+            color: #7c3aed;
+            padding: 5px 12px;
+            border-left: 3px solid #a855f7;
             font-size: 11px;
+            font-weight: 600;
             display: inline-block;
         }
-        
+
         /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 12px;
+            margin-bottom: 28px;
         }
-        
+
         .stat-box {
-            background: linear-gradient(135deg, #faf5ff, #fdf4ff);
-            border: 1px solid #e9d5ff;
-            border-radius: 12px;
-            padding: 15px;
+            background-color: #fce8f3;
+            background-image: repeating-linear-gradient(-45deg, rgba(200,100,150,0.03) 0px, rgba(200,100,150,0.03) 1px, transparent 1px, transparent 6px);
+            border: none;
+            padding: 14px 12px;
             text-align: center;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.12);
         }
-        
-        .stat-box .value {
-            font-size: 22px;
-            font-weight: bold;
-            color: #581c87;
-        }
-        
-        .stat-box .label {
-            font-size: 10px;
-            color: #666;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
+
+        .stat-box .value { font-size: 20px; font-weight: 700; color: #581c87; }
+        .stat-box .label { font-size: 9px; color: #8a7060; margin-top: 3px; }
         .stat-box.green .value { color: #16a34a; }
         .stat-box.amber .value { color: #d97706; }
-        .stat-box.sky .value { color: #0284c7; }
-        
+        .stat-box.sky   .value { color: #0284c7; }
+
         /* Section */
-        .section {
-            margin-bottom: 25px;
-        }
-        
+        .section { margin-bottom: 24px; }
+
         .section-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #581c87;
-            border-bottom: 2px solid #e9d5ff;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a3728;
+            border-bottom: 2px solid #d4b896;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        
+
         .section-title::before {
             content: '';
             width: 4px;
-            height: 16px;
-            background: linear-gradient(180deg, #a855f7, #d946ef);
-            border-radius: 2px;
+            height: 14px;
+            background-color: #a855f7;
         }
-        
+
         /* Tables */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 15px;
-        }
-        
-        th, td {
-            padding: 10px 12px;
-            text-align: left;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+
+        th, td { padding: 9px 11px; text-align: left; }
+
         th {
-            background: #faf5ff;
-            font-size: 10px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #581c87;
-        }
-        
-        td {
+            background-color: #f5e6d8;
             font-size: 11px;
+            font-weight: 600;
+            color: #4a3728;
+            border-bottom: 2px solid #d4b896;
         }
-        
-        .text-right {
-            text-align: right;
-        }
-        
-        .text-center {
-            text-align: center;
-        }
-        
-        .text-green { color: #16a34a; }
-        .text-red { color: #dc2626; }
-        .text-brand { color: #a855f7; }
-        
-        .font-bold { font-weight: 600; }
-        
+
+        td { font-size: 11px; border-bottom: 1px solid rgba(212,184,150,0.4); }
+
+        .text-right  { text-align: right; }
+        .text-center { text-align: center; }
+        .text-green  { color: #16a34a; }
+        .text-red    { color: #dc2626; }
+        .text-brand  { color: #a855f7; }
+        .font-bold   { font-weight: 600; }
+
         /* Badge */
         .badge {
             display: inline-block;
-            padding: 3px 10px;
-            border-radius: 12px;
+            padding: 2px 8px;
             font-size: 10px;
-            font-weight: 500;
+            font-weight: 600;
+            border-left: 2px solid currentColor;
         }
-        
-        .badge-success {
-            background: #dcfce7;
-            color: #16a34a;
-        }
-        
-        .badge-warning {
-            background: #fef3c7;
-            color: #d97706;
-        }
-        
-        .badge-danger {
-            background: #fee2e2;
-            color: #dc2626;
-        }
-        
+
+        .badge-success { background: #dcfce7; color: #16a34a; }
+        .badge-warning { background: #fef3c7; color: #d97706; }
+        .badge-danger  { background: #fee2e2; color: #dc2626; }
+
         /* Comparison Box */
         .comparison-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
+            gap: 14px;
+            margin-bottom: 24px;
         }
-        
+
         .comparison-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 15px;
+            background-color: #fce8f3;
+            background-image: repeating-linear-gradient(-45deg, rgba(200,100,150,0.03) 0px, rgba(200,100,150,0.03) 1px, transparent 1px, transparent 6px);
+            border: none;
+            padding: 14px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
         }
-        
-        .comparison-box .title {
-            font-size: 10px;
-            color: #64748b;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-        
-        .comparison-box .values {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .comparison-box .current {
-            font-size: 20px;
-            font-weight: bold;
-            color: #581c87;
-        }
-        
+
+        .comparison-box .title { font-size: 10px; color: #8a7060; margin-bottom: 8px; }
+        .comparison-box .values { display: flex; justify-content: space-between; align-items: center; }
+        .comparison-box .current { font-size: 20px; font-weight: 700; color: #4a3728; }
+
         .comparison-box .change {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 15px;
+            padding: 3px 8px;
+            border-left: 2px solid currentColor;
         }
-        
-        .comparison-box .change.positive {
-            background: #dcfce7;
-            color: #16a34a;
-        }
-        
-        .comparison-box .change.negative {
-            background: #fee2e2;
-            color: #dc2626;
-        }
-        
+
+        .comparison-box .change.positive { background: #dcfce7; color: #16a34a; }
+        .comparison-box .change.negative { background: #fee2e2; color: #dc2626; }
+
         /* Two Column Layout */
-        .two-columns {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+        .two-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+        /* Summary box */
+        .summary-box {
+            background-color: #fce8f3;
+            background-image: repeating-linear-gradient(-45deg, rgba(200,100,150,0.03) 0px, rgba(200,100,150,0.03) 1px, transparent 1px, transparent 6px);
+            padding: 20px;
+            margin-top: 28px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
         }
-        
+
+        .summary-box h3 { color: #4a3728; margin-bottom: 14px; font-size: 13px; font-weight: 700; }
+
+        .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center; }
+
         /* Footer */
         .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #e5e7eb;
+            margin-top: 36px;
+            padding-top: 16px;
+            border-top: 2px solid #d4b896;
             text-align: center;
-            color: #9ca3af;
+            color: #8a7060;
             font-size: 10px;
         }
-        
-        /* Print styles */
-        @media print {
-            body {
-                print-color-adjust: exact;
-                -webkit-print-color-adjust: exact;
-            }
-            
-            .container {
-                padding: 20px;
-            }
-            
-            .no-print {
-                display: none;
-            }
-        }
-        
+
         /* Print button */
         .print-btn {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #a855f7, #d946ef);
+            background-color: #a855f7;
             color: white;
             border: none;
-            padding: 12px 24px;
-            border-radius: 25px;
+            padding: 10px 22px;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
-            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.25);
             z-index: 1000;
+            border-radius: 0;
         }
-        
-        .print-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+
+        .print-btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 rgba(0,0,0,0.25); }
+
+        @media print {
+            body { print-color-adjust: exact; -webkit-print-color-adjust: exact; background: #fdf6ef; }
+            .container { margin: 0; box-shadow: none; }
+            .no-print { display: none; }
         }
     </style>
 </head>
@@ -464,20 +395,20 @@
         </div>
         
         {{-- Resumen --}}
-        <div class="section" style="background: linear-gradient(135deg, #faf5ff, #fdf4ff); padding: 20px; border-radius: 12px; margin-top: 30px;">
-            <h3 style="color: #581c87; margin-bottom: 15px; font-size: 14px;">📊 Resumen Ejecutivo</h3>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center;">
+        <div class="summary-box">
+            <h3>Resumen Ejecutivo</h3>
+            <div class="summary-grid">
                 <div>
-                    <div style="font-size: 24px; font-weight: bold; color: #16a34a;">${{ number_format($stats['totalVentas'], 2) }}</div>
-                    <div style="font-size: 10px; color: #666;">Ingresos Totales</div>
+                    <div style="font-size: 22px; font-weight: 700; color: #16a34a;">${{ number_format($stats['totalVentas'], 2) }}</div>
+                    <div style="font-size: 10px; color: #8a7060; margin-top: 3px;">Ingresos Totales</div>
                 </div>
                 <div>
-                    <div style="font-size: 24px; font-weight: bold; color: #a855f7;">{{ $stats['cantidadVentas'] }}</div>
-                    <div style="font-size: 10px; color: #666;">Ventas Realizadas</div>
+                    <div style="font-size: 22px; font-weight: 700; color: #a855f7;">{{ $stats['cantidadVentas'] }}</div>
+                    <div style="font-size: 10px; color: #8a7060; margin-top: 3px;">Ventas Realizadas</div>
                 </div>
                 <div>
-                    <div style="font-size: 24px; font-weight: bold; color: #0ea5e9;">{{ $stats['tasaConversion'] }}%</div>
-                    <div style="font-size: 10px; color: #666;">Conversión</div>
+                    <div style="font-size: 22px; font-weight: 700; color: #0ea5e9;">{{ $stats['tasaConversion'] }}%</div>
+                    <div style="font-size: 10px; color: #8a7060; margin-top: 3px;">Conversión</div>
                 </div>
             </div>
         </div>

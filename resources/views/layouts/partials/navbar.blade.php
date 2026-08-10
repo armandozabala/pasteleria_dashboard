@@ -47,27 +47,28 @@
                      x-transition:leave="transition ease-in duration-75"
                      x-transition:leave-start="transform opacity-100 scale-100"
                      x-transition:leave-end="transform opacity-0 scale-95"
-                     class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-cream-200 py-1 z-50">
-                    
-                    <a href="{{ route('perfil') }}" class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-cream-100">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     class="absolute right-0 mt-2 w-48 py-1 z-50"
+                     style="background-color: #fdf6ef; background-image: repeating-linear-gradient(-45deg, rgba(160,120,60,0.025) 0px, rgba(160,120,60,0.025) 1px, transparent 1px, transparent 8px); box-shadow: 4px 4px 14px rgba(0,0,0,0.18), -1px -1px 6px rgba(0,0,0,0.06); border: 1px solid rgba(160,120,60,0.15);">
+
+                    <a href="{{ route('perfil') }}" class="flex items-center gap-2 px-4 py-2 text-sm text-pastry-dark hover:bg-cream-200/60 transition-colors">
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                         </svg>
                         Mi Perfil
                     </a>
-                    
-                    <a href="{{ route('empresa') }}" class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-cream-100">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                    <a href="{{ route('empresa') }}" class="flex items-center gap-2 px-4 py-2 text-sm text-pastry-dark hover:bg-cream-200/60 transition-colors">
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                         </svg>
                         Mi Empresa
                     </a>
-                    
-                    <hr class="my-1 border-cream-200">
-                    
+
+                    <hr class="my-1 border-cream-300">
+
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                        <button type="submit" class="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50/60 transition-colors">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                             </svg>

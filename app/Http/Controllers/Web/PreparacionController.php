@@ -16,7 +16,7 @@ class PreparacionController extends Controller
             ->activas()
             ->withCount('recetas')
             ->latest()
-            ->paginate(12);
+            ->get();
 
         return view('preparaciones.index', compact('preparaciones'));
     }

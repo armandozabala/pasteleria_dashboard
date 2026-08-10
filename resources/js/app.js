@@ -192,6 +192,22 @@ Alpine.data('moneyInput', (initialValue = 0) => ({
     }
 }));
 
+// ========================================
+// ✅ VALIDACIÓN DE FORMULARIOS — MODAL CUSTOM
+// ========================================
+Alpine.store('validation', {
+    open: false,
+    fields: [],
+    show(fields) {
+        this.fields = fields;
+        this.open = true;
+    },
+    close() {
+        this.open = false;
+        this.fields = [];
+    }
+});
+
 // Iniciar Alpine
 Alpine.start();
 
@@ -200,6 +216,35 @@ Alpine.start();
 // ========================================
 // Aplica separadores de miles (puntos) automáticamente a los inputs con data-money
 document.addEventListener('DOMContentLoaded', () => {
+    // Interceptar validación nativa y mostrar modal custom
+    document.querySelectorAll('form:not([data-no-validate])').forEach(form => {
+        form.setAttribute('novalidate', '');
+    });
+
+    document.addEventListener('submit', (e) => {
+        const form = e.target;
+        if (form.hasAttribute('data-no-validate')) return;
+
+        const missing = [];
+        form.querySelectorAll('[required]').forEach(field => {
+            if (!field.value || !field.value.trim()) {
+                const label = form.querySelector(`label[for="${field.id}"]`);
+                const name = label
+                    ? label.textContent.replace('*', '').trim()
+                    : (field.placeholder || field.name || 'Campo requerido');
+                if (!missing.includes(name)) missing.push(name);
+            }
+        });
+
+        if (missing.length > 0) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (window.Alpine && Alpine.store('validation')) {
+                Alpine.store('validation').show(missing);
+            }
+        }
+    }, true);
+
     const applyMask = (input) => {
         const raw = input.value.replace(/\./g, '').replace(/\D/g, '');
         input.value = raw ? raw.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';

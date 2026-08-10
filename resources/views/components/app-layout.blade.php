@@ -53,7 +53,7 @@
             @include('layouts.partials.navbar')
 
             {{-- Content --}}
-            <main class="flex-1 p-4 lg:p-8 pb-20 lg:pb-8 {{ session('impersonating_user_id') ? 'mt-24' : 'mt-16' }}">
+            <main class="flex-1 pb-20 lg:pb-0 {{ session('impersonating_user_id') ? 'mt-24' : 'mt-16' }} flex flex-col">
                 {{-- Flash Messages --}}
                 @if(session('success'))
                     <div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-800 rounded-xl animate-fade-in"
@@ -81,7 +81,7 @@
                 @endif
 
                 {{-- Page Content --}}
-                <div class="paper-wrapper p-4 lg:p-8 min-h-full overflow-x-hidden">
+                <div class="paper-wrapper p-4 lg:p-8 flex-1 overflow-x-hidden" style="min-height: calc(100vh - 4rem);">
                     {{ $slot }}
                 </div>
             </main>
@@ -95,6 +95,76 @@
             </footer>
         </div>
     </div>
+
+    {{-- Validación custom: store + intercept --}}
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('validation', { open: false, fields: [],
+                show(f) { this.fields = f; this.open = true; },
+                close() { this.open = false; this.fields = []; }
+            });
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('form:not([data-no-validate])').forEach(f => f.setAttribute('novalidate',''));
+            document.addEventListener('submit', (e) => {
+                const form = e.target;
+                if (form.hasAttribute('data-no-validate')) return;
+                const missing = [];
+                form.querySelectorAll('[required]').forEach(field => {
+                    if (!field.value || !field.value.trim()) {
+                        const lbl = form.querySelector('label[for="'+field.id+'"]');
+                        const name = lbl ? lbl.textContent.replace('*','').trim() : (field.placeholder || field.name || 'Campo requerido');
+                        if (!missing.includes(name)) missing.push(name);
+                    }
+                });
+                if (missing.length > 0) {
+                    e.preventDefault(); e.stopImmediatePropagation();
+                    Alpine.store('validation').show(missing);
+                }
+            }, true);
+        });
+    </script>
+
+    {{-- Modal de validación paper --}}
+    <template x-teleport="body">
+        <div x-data x-show="$store.validation.open" x-cloak
+             class="fixed inset-0 z-[99999] flex items-center justify-center p-4"
+             @keydown.escape.window="$store.validation.close()">
+            <div class="fixed inset-0 bg-black/40" @click="$store.validation.close()"></div>
+            <div class="relative w-full max-w-sm"
+                 x-transition:enter="transition ease-out duration-150"
+                 x-transition:enter-start="opacity-0 scale-95"
+                 x-transition:enter-end="opacity-100 scale-100"
+                 style="background-color:#fdf6ef;background-image:repeating-linear-gradient(-45deg,rgba(160,120,60,0.025) 0px,rgba(160,120,60,0.025) 1px,transparent 1px,transparent 8px);box-shadow:5px 5px 20px rgba(0,0,0,0.25),-2px -2px 8px rgba(0,0,0,0.08);position:relative;">
+                {{-- Cinta adhesiva --}}
+                <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:60px;height:20px;background-color:rgba(232,121,160,0.35);"></div>
+                <div class="p-6 pt-8">
+                    <div class="flex items-start gap-3 mb-4">
+                        <div class="w-8 h-8 bg-red-100 flex items-center justify-center flex-shrink-0" style="border-left:3px solid #ef4444;">
+                            <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-pastry-dark text-base">Campos requeridos</h3>
+                            <p class="text-sm text-gray-500 mt-0.5">Completá los siguientes campos para continuar:</p>
+                        </div>
+                    </div>
+                    <ul class="mb-5 space-y-1.5">
+                        <template x-for="field in $store.validation.fields" :key="field">
+                            <li class="flex items-center gap-2 text-sm text-pastry-dark">
+                                <span class="w-1.5 h-1.5 bg-brand-500 flex-shrink-0"></span>
+                                <span x-text="field"></span>
+                            </li>
+                        </template>
+                    </ul>
+                    <button @click="$store.validation.close()" class="btn btn-primary w-full">
+                        Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
 
     <script src="{{ mix('js/app.js') }}" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

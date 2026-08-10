@@ -24,7 +24,14 @@
     
     <div class="page-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="page-title">👥 Clientes</h1>
+            <h1 class="page-title flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 flex-shrink-0" style="background-color: #ec4899;">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </span>
+                Clientes
+            </h1>
             <p class="page-subtitle">Historial de clientes registrados automáticamente</p>
         </div>
     </div>
@@ -161,7 +168,7 @@
             </div>
 
         @else
-        <div class="table-container">
+        <div class="overflow-x-auto">
             <table class="table w-full">
                 <thead>
                     <tr>
@@ -174,12 +181,12 @@
                         <th class="text-center">Acciones</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-cream-100">
+                <tbody>
                     @foreach($clientes as $cliente)
                         <tr>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-100 to-pink-100 flex items-center justify-center">
+                                    <div class="w-8 h-8 bg-fuchsia-100 flex items-center justify-center">
                                         <span class="text-fuchsia-700 font-bold text-sm">{{ strtoupper(substr($cliente->nombre, 0, 2)) }}</span>
                                     </div>
                                     <div>
@@ -214,7 +221,7 @@
                                 </div>
                             </td>
                             <td class="text-center">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium {{ $cliente->total_pedidos > 1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">
+                                <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium border-l-2 {{ $cliente->total_pedidos > 1 ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-400 bg-gray-50 text-gray-600' }}">
                                     {{ $cliente->total_pedidos }} {{ $cliente->total_pedidos == 1 ? 'pedido' : 'pedidos' }}
                                 </span>
                             </td>
@@ -238,7 +245,7 @@
                             <td class="!text-center">
                                 <div class="inline-flex items-center justify-center gap-1">
                                     <a href="{{ route('clientes.show', $cliente) }}" 
-                                       class="tooltip inline-flex items-center justify-center w-9 h-9 text-sky-600 bg-sky-50 hover:bg-sky-100 hover:text-sky-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                       class="tooltip inline-flex items-center justify-center w-9 h-9 text-sky-600 bg-sky-50 hover:bg-sky-100 hover:text-sky-700 transition-colors duration-150"
                                        data-tooltip="Ver historial">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -246,7 +253,7 @@
                                         </svg>
                                     </a>
                                     <a href="{{ route('clientes.edit', $cliente) }}" 
-                                       class="tooltip inline-flex items-center justify-center w-9 h-9 text-fuchsia-600 bg-fuchsia-50 hover:bg-fuchsia-100 hover:text-fuchsia-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                       class="tooltip inline-flex items-center justify-center w-9 h-9 text-fuchsia-600 bg-fuchsia-50 hover:bg-fuchsia-100 hover:text-fuchsia-700 transition-colors duration-150"
                                        data-tooltip="Editar">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -254,7 +261,7 @@
                                     </a>
                                     <button type="button"
                                             @click="openDeleteModal({ id: {{ $cliente->id }}, nombre: {{ Js::from($cliente->nombre) }} })"
-                                            class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                            class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 transition-colors duration-150"
                                             data-tooltip="Eliminar">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -268,11 +275,7 @@
             </table>
         </div>
 
-        @if($clientes->hasPages())
-            <div class="px-6 py-4 border-t border-cream-200">
-                {{ $clientes->links() }}
-            </div>
-        @endif
+        <div class="border-t border-cream-200">{{ $clientes->links() }}</div>
         @endif
     </div>
     

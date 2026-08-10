@@ -2,7 +2,14 @@
     <x-slot name="title">Administrar Usuarios</x-slot>
     
     <div class="page-header">
-        <h1 class="page-title">Administrar Usuarios</h1>
+        <h1 class="page-title flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-9 h-9 flex-shrink-0" style="background-color: #6366f1;">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+            </span>
+            Administrar Usuarios
+        </h1>
         <p class="page-subtitle">Gestiona los usuarios del sistema</p>
     </div>
     
@@ -21,7 +28,7 @@
             this.userName = '';
         }
     }">
-        <div class="table-container">
+        <div class="overflow-x-auto">
             <table class="table">
                 <thead>
                     <tr>
@@ -38,7 +45,7 @@
                         <tr>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-full bg-brand-600 flex items-center justify-center text-white font-medium">
+                                    <div class="w-8 h-8 bg-brand-600 flex items-center justify-center text-white font-medium text-sm">
                                         {{ substr($usuario->nombre, 0, 1) }}
                                     </div>
                                     <div>
@@ -51,7 +58,7 @@
                             </td>
                             <td>{{ $usuario->email }}</td>
                             <td>
-                                <span class="badge {{ $usuario->rol === 'root' ? 'badge-danger' : ($usuario->rol === 'admin' ? 'badge-info' : 'badge-success') }}">
+                                <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium border-l-2 {{ $usuario->rol === 'root' ? 'border-red-500 bg-red-50 text-red-700' : ($usuario->rol === 'admin' ? 'border-sky-500 bg-sky-50 text-sky-700' : 'border-green-500 bg-green-50 text-green-700') }}">
                                     {{ ucfirst($usuario->rol) }}
                                 </span>
                             </td>
@@ -60,40 +67,14 @@
                                     <form action="{{ route('admin.usuarios.toggle', $usuario) }}" method="POST" class="inline">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" 
-                                                class="group relative inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 cursor-pointer
-                                                       {{ $usuario->activo 
-                                                          ? 'bg-gradient-to-r from-emerald-500 to-green-500 text-white shadow-lg shadow-green-200 hover:shadow-green-300 hover:from-emerald-600 hover:to-green-600' 
-                                                          : 'bg-gray-100 text-gray-500 hover:bg-gray-200 border border-gray-200' }}"
+                                        <button type="submit"
+                                                class="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium border-l-2 transition-colors cursor-pointer {{ $usuario->activo ? 'border-green-500 bg-green-50 text-green-700 hover:bg-green-100' : 'border-gray-400 bg-gray-50 text-gray-600 hover:bg-gray-100' }}"
                                                 title="Clic para {{ $usuario->activo ? 'desactivar' : 'activar' }} usuario">
-                                            {{-- Ícono de estado --}}
-                                            <span class="relative flex items-center justify-center w-5 h-5">
-                                                @if($usuario->activo)
-                                                    {{-- Círculo pulsante para activo --}}
-                                                    <span class="absolute inline-flex h-full w-full rounded-full bg-white/30 animate-ping"></span>
-                                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
-                                                @else
-                                                    {{-- Círculo estático para inactivo --}}
-                                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-gray-400"></span>
-                                                @endif
-                                            </span>
-                                            {{-- Texto del estado --}}
-                                            <span>{{ $usuario->activo ? 'Activo' : 'Inactivo' }}</span>
-                                            {{-- Ícono de acción --}}
-                                            <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity {{ $usuario->activo ? 'text-white/70' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                                            </svg>
+                                            {{ $usuario->activo ? 'Activo' : 'Inactivo' }}
                                         </button>
                                     </form>
                                 @else
-                                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 rounded-full">
-                                        <div class="w-5 h-5 rounded-full bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center shadow-sm">
-                                            <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
-                                            </svg>
-                                        </div>
-                                        <span class="text-sm font-medium text-amber-700">Siempre Activo</span>
-                                    </div>
+                                    <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium border-l-2 border-amber-500 bg-amber-50 text-amber-700">Siempre Activo</span>
                                 @endif
                             </td>
                             <td>{{ $usuario->ultimo_acceso ? $usuario->ultimo_acceso->diffForHumans() : 'Nunca' }}</td>
@@ -102,7 +83,7 @@
                                     <div class="inline-flex items-center justify-center gap-1">
                                         {{-- Botón Editar --}}
                                         <a href="{{ route('admin.usuarios.edit', $usuario) }}" 
-                                           class="tooltip inline-flex items-center justify-center w-9 h-9 text-fuchsia-600 bg-fuchsia-50 hover:bg-fuchsia-100 hover:text-fuchsia-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                           class="tooltip inline-flex items-center justify-center w-9 h-9 text-fuchsia-600 bg-fuchsia-50 hover:bg-fuchsia-100 hover:text-fuchsia-700 transition-colors duration-150"
                                            data-tooltip="Editar">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -111,7 +92,7 @@
                                         {{-- Botón Eliminar --}}
                                         <button type="button"
                                                 @click="openDeleteModal({{ $usuario->id }}, '{{ $usuario->nombre }}')"
-                                                class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                                class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 transition-colors duration-150"
                                                 data-tooltip="Eliminar">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -119,7 +100,7 @@
                                         </button>
                                     </div>
                                 @else
-                                    <span class="tooltip inline-flex items-center justify-center w-9 h-9 text-gray-400 bg-gray-100 rounded-xl cursor-not-allowed"
+                                    <span class="tooltip inline-flex items-center justify-center w-9 h-9 text-gray-400 bg-gray-100 cursor-not-allowed"
                                           data-tooltip="Protegido">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>

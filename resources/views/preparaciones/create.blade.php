@@ -1,10 +1,11 @@
 <x-app-layout>
     <x-slot name="title">Nueva Preparación</x-slot>
 
-    <div x-data="preparacionForm({{ Js::from($ingredientes) }})" class="max-w-2xl mx-auto">
+    <div class="flex justify-center w-full">
+    <div x-data="preparacionForm({{ Js::from($ingredientes) }})" class="w-full max-w-2xl">
 
         <div class="flex items-center gap-4 mb-8">
-            <a href="{{ route('preparaciones.index') }}" class="p-2 hover:bg-cream-200 rounded-xl transition-colors">
+            <a href="{{ route('preparaciones.index') }}" class="p-2 hover:bg-cream-200 transition-colors">
                 <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
@@ -50,7 +51,7 @@
                             <option value="unidades">unidades</option>
                             <option value="porciones">porciones</option>
                         </select>
-                        <div class="flex-1 bg-cream-50 border border-cream-200 rounded-xl px-4 py-2.5 flex items-center justify-between">
+                        <div class="flex-1 bg-cream-50 border-b border-cream-300 px-4 py-2.5 flex items-center justify-between">
                             <span class="text-sm text-gray-500">Rendimiento calculado:</span>
                             <span class="font-mono font-semibold text-pastry-dark"
                                   x-text="calcularRendimientoEnUnidad(rendimientoUnidad).toFixed(2) + ' ' + rendimientoUnidad"></span>
@@ -70,10 +71,10 @@
 
                 <div class="space-y-3">
                     <template x-for="(item, index) in selectedIngredientes" :key="index">
-                        <div class="p-4 bg-cream-50 rounded-xl border border-cream-200">
+                        <div class="p-4 bg-cream-50 border-l-2 border-cream-300">
                             <div class="flex justify-between items-start mb-3">
                                 <span class="text-xs font-medium text-gray-500">Ingrediente #<span x-text="index + 1"></span></span>
-                                <button type="button" @click="removeIngrediente(index)" class="p-1 text-red-500 hover:bg-red-100 rounded transition-colors">
+                                <button type="button" @click="removeIngrediente(index)" class="p-1 text-red-500 hover:bg-red-100 transition-colors">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                     </svg>
@@ -94,7 +95,7 @@
                                                    placeholder="Buscar ingrediente..." class="form-input pl-9" autocomplete="off">
                                         </div>
                                         <div x-show="open" x-cloak
-                                             class="absolute z-50 w-full mt-1 bg-white border border-cream-200 rounded-xl shadow-xl max-h-64 overflow-y-auto">
+                                             class="absolute z-50 w-full mt-1 border border-cream-200 max-h-64 overflow-y-auto" style="background-color:#fdf6ef;box-shadow:3px 3px 10px rgba(0,0,0,0.15);">
                                             <template x-for="ing in ingredientes.filter(i => !search || i.nombre.toLowerCase().includes(search.toLowerCase()))" :key="ing.id">
                                                 <button type="button"
                                                         @click="item.ingrediente_id = ing.id; updateUnidades(index); search = ing.nombre; open = false"
@@ -102,7 +103,7 @@
                                                         class="w-full text-left px-3 py-2.5 border-b border-gray-100 last:border-0 transition-colors">
                                                     <div class="flex items-center justify-between gap-3">
                                                         <div class="flex items-center gap-2.5 min-w-0">
-                                                            <div class="w-8 h-8 rounded-lg bg-fuchsia-100 flex items-center justify-center flex-shrink-0">
+                                                            <div class="w-8 h-8 bg-fuchsia-100 flex items-center justify-center flex-shrink-0">
                                                                 <span class="text-xs font-bold text-fuchsia-700" x-text="ing.nombre.substring(0,2).toUpperCase()"></span>
                                                             </div>
                                                             <div class="min-w-0">
@@ -160,6 +161,7 @@
             </div>
         </form>
     </div>
+    </div>{{-- /flex justify-center --}}
 
     <script>
     function preparacionForm(ingredientes) {

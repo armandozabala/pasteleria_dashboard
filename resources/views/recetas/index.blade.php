@@ -35,7 +35,14 @@
     
     <div class="page-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="page-title">🍰 Recetas</h1>
+            <h1 class="page-title flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 flex-shrink-0" style="background-color: #e879a0;">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.701 2.701 0 01-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z" />
+                    </svg>
+                </span>
+                Recetas
+            </h1>
             <p class="page-subtitle">Gestiona tus recetas y productos</p>
         </div>
         <a href="{{ route('recetas.create') }}" class="btn btn-primary">
@@ -47,27 +54,20 @@
     </div>
     
     {{-- Buscador --}}
-    <div class="card mb-6">
-        <div class="p-4">
-            <div class="relative">
-                <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+    <div class="relative mb-6 max-w-md">
+        <svg class="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text"
+               x-model="busqueda"
+               placeholder="Buscar recetas por nombre, descripción o etiqueta..."
+               class="form-input pl-10 pr-8 text-sm">
+        <div x-show="busqueda" class="absolute right-2 top-1/2 -translate-y-1/2">
+            <button @click="busqueda = ''" class="p-1 text-gray-400 hover:text-gray-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
-                <input type="text" 
-                       x-model="busqueda"
-                       placeholder="Buscar recetas por nombre, descripción o etiqueta..." 
-                       class="w-full pl-12 pr-4 py-3 rounded-xl border-cream-300 bg-white focus:border-brand-500 focus:ring-brand-500 text-sm transition-colors">
-                <div x-show="busqueda" class="absolute right-4 top-1/2 -translate-y-1/2">
-                    <button @click="busqueda = ''" class="p-1 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            <p class="text-xs text-gray-500 mt-2 ml-1" x-show="busqueda">
-                <span x-text="recetasFiltradas.length"></span> receta(s) encontrada(s)
-            </p>
+            </button>
         </div>
     </div>
     
@@ -75,10 +75,10 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {{-- Recetas filtradas con Alpine --}}
         <template x-for="receta in recetasFiltradas" :key="receta.id">
-            <div class="card hover:shadow-lg transition-shadow">
+            <div class="card recipe-card">
                 <template x-if="receta.imagen_url">
                     <div class="photo-pin">
-                        <img :src="receta.imagen_url" :alt="receta.nombre" class="w-full block" style="height:160px;object-fit:cover;">
+                        <img :src="receta.imagen_url" :alt="receta.nombre" class="w-full block" style="height:200px;object-fit:cover;">
                     </div>
                 </template>
                 <template x-if="!receta.imagen_url">
@@ -185,10 +185,8 @@
             </div>
         </div>
     </div>
-        @if($recetas->hasPages())
-        <div class="mt-6">
-            {{ $recetas->links() }}
-        </div>
+    @if($recetas->hasPages())
+        <div class="mt-4">{{ $recetas->links() }}</div>
     @endif
     
     </div>

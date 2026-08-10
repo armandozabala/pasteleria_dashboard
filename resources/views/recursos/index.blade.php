@@ -1,10 +1,17 @@
 <x-app-layout>
     <x-slot name="title">Recursos</x-slot>
 
-    <div x-data="recursosPage()" x-init="setTimeout(() => { loading = false; filterRecursos(); }, 500)">
+    <div x-data="recursosPage()" x-init="setTimeout(() => { loading = false; filterRecursos(); _applyView(); }, 500)">
         <div class="page-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h1 class="page-title">Recursos</h1>
+                <h1 class="page-title flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 flex-shrink-0" style="background-color: #a855f7;">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </span>
+                    Recursos
+                </h1>
                 <p class="page-subtitle">Ingredientes y materiales para tus recetas</p>
             </div>
             <button @click="openModal = true" class="btn btn-primary">
@@ -53,12 +60,12 @@
                     <div class="flex flex-wrap items-center gap-3">
                         {{-- Buscador --}}
                         <div class="relative flex-1 min-w-[200px]">
-                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                             </svg>
                             <input type="text" x-model="searchQuery" @input="filterRecursos()"
                                    placeholder="Buscar por nombre..."
-                                   class="w-full pl-12 pr-10 py-2.5 rounded-xl border border-cream-300 bg-white focus:border-brand-500 focus:ring-brand-500 text-sm transition-colors shadow-sm">
+                                   class="form-input pl-10 pr-10 text-sm">
                             <div x-show="searchQuery.length > 0" class="absolute right-3 top-1/2 -translate-y-1/2">
                                 <button @click="searchQuery = ''; filterRecursos()" class="p-1 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -69,7 +76,7 @@
                         </div>
                         {{-- Filtro tipo --}}
                         <select x-model="tipoFiltro" @change="filterRecursos()"
-                                class="py-2.5 px-4 rounded-xl border border-cream-300 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm transition-all shadow-sm w-44">
+                                class="form-select text-sm w-44">
                             <option value="">Todos los tipos</option>
                             <option value="ingrediente">🧂 Ingrediente</option>
                             <option value="recurso_fijo">📦 Recurso fijo</option>
@@ -77,7 +84,7 @@
                     </div>
                 </div>
 
-                <div class="table-container">
+                <div class="overflow-x-auto">
                     <table class="table">
                         <thead>
                             <tr>
@@ -91,7 +98,7 @@
                                 <th class="text-center">Acciones</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-cream-100">
+                        <tbody>
                             @foreach($recursos as $recurso)
                                 @php
                                     $precioCompra = $recurso['precio_compra'] ?? null;
@@ -188,6 +195,15 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{-- Paginación --}}
+                    <div x-show="totalVisible > perPage" class="flex items-center justify-between px-4 py-3 border-t border-cream-200">
+                        <span class="text-sm text-gray-500" x-text="`Mostrando ${Math.min((currentPage-1)*perPage+1, totalVisible)}–${Math.min(currentPage*perPage, totalVisible)} de ${totalVisible}`"></span>
+                        <div class="flex items-center gap-2">
+                            <button @click="goToPage(currentPage - 1)" :disabled="currentPage === 1" class="btn btn-secondary btn-sm" :class="currentPage === 1 ? 'opacity-40 cursor-not-allowed' : ''">←</button>
+                            <span class="text-sm text-gray-600 px-1" x-text="`${currentPage} / ${totalPages}`"></span>
+                            <button @click="goToPage(currentPage + 1)" :disabled="currentPage >= totalPages" class="btn btn-secondary btn-sm" :class="currentPage >= totalPages ? 'opacity-40 cursor-not-allowed' : ''">→</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         @endif
@@ -205,14 +221,14 @@
                         <div x-show="openModal"
                              x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                              x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                             class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden" @click.stop>
+                             class="relative w-full max-w-2xl overflow-hidden" style="background-color:#fdf6ef;background-image:repeating-linear-gradient(-45deg,rgba(160,120,60,0.025) 0px,rgba(160,120,60,0.025) 1px,transparent 1px,transparent 8px);box-shadow:5px 5px 20px rgba(0,0,0,0.25),-2px -2px 8px rgba(0,0,0,0.08);" @click.stop>
 
                             <div class="flex items-center justify-between px-6 py-4 border-b border-cream-200 bg-gradient-to-r from-fuchsia-50 via-pink-50 to-cream-50">
                                 <div>
                                     <h2 class="text-xl font-display font-bold text-pastry-dark">Nuevo Recurso</h2>
                                     <p class="text-sm text-gray-500">Ingrediente o recurso fijo</p>
                                 </div>
-                                <button @click="openModal = false" class="p-2 hover:bg-cream-200 rounded-xl transition-colors">
+                                <button @click="openModal = false" class="p-2 hover:bg-cream-200 transition-colors">
                                     <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                     </svg>
@@ -439,14 +455,14 @@
                         <div x-show="editModal"
                              x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                              x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                             class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden" @click.stop>
+                             class="relative w-full max-w-2xl overflow-hidden" style="background-color:#fdf6ef;background-image:repeating-linear-gradient(-45deg,rgba(160,120,60,0.025) 0px,rgba(160,120,60,0.025) 1px,transparent 1px,transparent 8px);box-shadow:5px 5px 20px rgba(0,0,0,0.25),-2px -2px 8px rgba(0,0,0,0.08);" @click.stop>
 
                             <div class="flex items-center justify-between px-6 py-4 border-b border-cream-200 bg-gradient-to-r from-fuchsia-50 via-pink-50 to-cream-50">
                                 <div>
                                     <h2 class="text-xl font-display font-bold text-pastry-dark">Editar Recurso</h2>
                                     <p class="text-sm text-gray-500" x-text="recursoEdit.tipo === 'ingrediente' ? 'Ingrediente' : 'Recurso fijo'"></p>
                                 </div>
-                                <button @click="editModal = false" class="p-2 hover:bg-cream-200 rounded-xl transition-colors">
+                                <button @click="editModal = false" class="p-2 hover:bg-cream-200 transition-colors">
                                     <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                     </svg>
@@ -667,7 +683,7 @@
                     <div x-show="deleteModal"
                          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                          x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                         class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden" @click.stop>
+                         class="w-full max-w-sm overflow-hidden" style="background-color:#fdf6ef;background-image:repeating-linear-gradient(-45deg,rgba(160,120,60,0.025) 0px,rgba(160,120,60,0.025) 1px,transparent 1px,transparent 8px);box-shadow:5px 5px 20px rgba(0,0,0,0.25),-2px -2px 8px rgba(0,0,0,0.08);" @click.stop>
 
                         <div class="px-6 pt-8 pb-6 text-center">
                             <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
@@ -709,6 +725,10 @@
                 tipoFiltro: localStorage.getItem('recursos_tipo_filtro') || '',
                 sortCol: 'nombre',
                 sortDir: 'asc',
+                currentPage: 1,
+                perPage: 20,
+                totalVisible: 0,
+                get totalPages() { return Math.max(1, Math.ceil(this.totalVisible / this.perPage)); },
                 recursoDelete: { tipo: '', id: null, nombre: '' },
                 recursoEdit: {
                     tipo: 'ingrediente',
@@ -724,17 +744,34 @@
                 },
                 editFactores: [{ unidad_destino: '', factor: '' }],
 
-                filterRecursos() {
+                _filteredRows() {
                     const query = this.searchQuery.toLowerCase().trim();
                     const tipo = this.tipoFiltro;
-                    localStorage.setItem('recursos_tipo_filtro', tipo);
-                    document.querySelectorAll('.recurso-row').forEach(row => {
-                        const data = row.dataset.search || '';
-                        const rowTipo = row.dataset.tipo || '';
-                        const matchQuery = query === '' || data.includes(query);
-                        const matchTipo = tipo === '' || rowTipo === tipo;
-                        row.style.display = (matchQuery && matchTipo) ? '' : 'none';
+                    return Array.from(document.querySelectorAll('.recurso-row')).filter(row => {
+                        const matchQuery = query === '' || (row.dataset.search || '').includes(query);
+                        const matchTipo  = tipo === '' || row.dataset.tipo === tipo;
+                        return matchQuery && matchTipo;
                     });
+                },
+
+                _applyView() {
+                    const filtered = this._filteredRows();
+                    this.totalVisible = filtered.length;
+                    const start = (this.currentPage - 1) * this.perPage;
+                    const end   = start + this.perPage;
+                    document.querySelectorAll('.recurso-row').forEach(r => r.style.display = 'none');
+                    filtered.forEach((r, i) => { r.style.display = (i >= start && i < end) ? '' : 'none'; });
+                },
+
+                filterRecursos() {
+                    localStorage.setItem('recursos_tipo_filtro', this.tipoFiltro);
+                    this.currentPage = 1;
+                    this._applyView();
+                },
+
+                goToPage(page) {
+                    this.currentPage = Math.max(1, Math.min(page, this.totalPages));
+                    this._applyView();
                 },
 
                 confirmarEliminar(tipo, id, nombre) {
@@ -771,6 +808,8 @@
                         return this.sortDir === 'asc' ? cmp : -cmp;
                     });
                     rows.forEach(r => tbody.appendChild(r));
+                    this.currentPage = 1;
+                    this._applyView();
                 },
 
                 editarRecurso(recurso) {

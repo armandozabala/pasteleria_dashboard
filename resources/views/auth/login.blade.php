@@ -6,7 +6,7 @@
     </h2>
     
     @if($errors->any())
-        <div class="mb-4 p-4 bg-red-100 border border-red-300 text-red-700 rounded-xl text-sm">
+        <div class="mb-4 p-4 text-sm" style="background-color: #fee2e2; border-left: 3px solid #dc2626; color: #b91c1c;">
             @foreach($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
@@ -56,7 +56,7 @@
         
         <div class="flex items-center justify-between">
             <label class="flex items-center gap-2 text-sm text-gray-600">
-                <input type="checkbox" name="remember" class="rounded border-cream-300 text-brand-600 focus:ring-brand-500">
+                <input type="checkbox" name="remember" class="border-cream-300 text-brand-600 focus:ring-brand-500" style="border-radius: 0;">
                 Recordarme
             </label>
         </div>

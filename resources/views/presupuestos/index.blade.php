@@ -41,7 +41,14 @@
 
     <div class="page-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="page-title">Presupuestos</h1>
+            <h1 class="page-title flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 flex-shrink-0" style="background-color: #8b5cf6;">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </span>
+                Presupuestos
+            </h1>
             <p class="page-subtitle">Gestiona las cotizaciones para tus clientes</p>
         </div>
         <a href="{{ route('presupuestos.create') }}" class="btn btn-primary">
@@ -65,18 +72,18 @@
                 <div class="flex flex-wrap items-center gap-3">
                     {{-- Buscador --}}
                     <div class="relative flex-1 min-w-[180px] max-w-sm">
-                        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
-                        <input type="text" 
+                        <input type="text"
                                name="buscar"
                                value="{{ request('buscar') }}"
-                               placeholder="Buscar cliente..." 
-                               class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-cream-300 bg-white focus:border-fuchsia-500 focus:ring-fuchsia-500 text-sm transition-colors shadow-sm">
+                               placeholder="Buscar cliente..."
+                               class="form-input pl-10 pr-4 text-sm">
                     </div>
                     
                     {{-- Estado --}}
-                    <select name="estado" class="py-2.5 px-4 rounded-xl border border-cream-300 bg-white focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 text-sm transition-all shadow-sm w-36">
+                    <select name="estado" class="form-select text-sm w-36">
                         <option value="">Estado</option>
                         <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
                         <option value="aprobado" {{ request('estado') == 'aprobado' ? 'selected' : '' }}>Aprobado</option>
@@ -85,30 +92,30 @@
                     
                     {{-- Selector de rango de fecha de entrega --}}
                     <div class="relative">
-                        <div class="absolute left-3 top-1/2 -translate-y-1/2 text-fuchsia-500 pointer-events-none">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
                         </div>
-                        <input type="text" 
+                        <input type="text"
                                id="dateRangeEntrega"
-                               placeholder="Fecha entrega..." 
+                               placeholder="Fecha entrega..."
                                readonly
-                               class="w-48 pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 bg-white focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 text-sm transition-all shadow-sm cursor-pointer">
+                               class="form-input w-48 pl-8 pr-4 text-sm cursor-pointer">
                     </div>
                     
                     {{-- Selector de rango de fecha de creación --}}
                     <div class="relative">
-                        <div class="absolute left-3 top-1/2 -translate-y-1/2 text-fuchsia-500 pointer-events-none">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
-                        <input type="text" 
+                        <input type="text"
                                id="dateRangeCreacion"
-                               placeholder="Fecha creación..." 
+                               placeholder="Fecha creación..."
                                readonly
-                               class="w-48 pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 bg-white focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 text-sm transition-all shadow-sm cursor-pointer">
+                               class="form-input w-48 pl-8 pr-4 text-sm cursor-pointer">
                     </div>
                     
                     {{-- Botón buscar --}}
@@ -208,7 +215,7 @@
 
         @else
             {{-- Tabla con datos --}}
-            <div class="table-container">
+            <div class="overflow-x-auto">
                 <table class="table">
                     <thead>
                         <tr>
@@ -226,14 +233,14 @@
                         @foreach($presupuestos as $presupuesto)
                             <tr>
                                 <td>
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-fuchsia-100 text-fuchsia-700 font-mono font-semibold text-sm">
+                                    <span class="font-semibold text-sm text-fuchsia-700">
                                         {{ $presupuesto->numero_formateado }}
                                     </span>
                                 </td>
                                 <td>
                                     <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-100 to-pink-100 flex items-center justify-center flex-shrink-0">
-                                            <span class="text-fuchsia-600 font-semibold">{{ substr($presupuesto->cliente_nombre, 0, 1) }}</span>
+                                        <div class="w-8 h-8 flex items-center justify-center flex-shrink-0 bg-fuchsia-100">
+                                            <span class="text-fuchsia-600 font-semibold text-sm">{{ substr($presupuesto->cliente_nombre, 0, 1) }}</span>
                                         </div>
                                         <div>
                                             <p class="font-medium text-pastry-dark">{{ $presupuesto->cliente_nombre }}</p>
@@ -244,8 +251,8 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="inline-flex items-center gap-1 px-2 py-1 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium" title="Pedido #{{ $presupuesto->numero_pedido_cliente }} de este cliente">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <span class="inline-flex items-center gap-1 text-sm text-gray-600" title="Pedido #{{ $presupuesto->numero_pedido_cliente }} de este cliente">
+                                        <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                                         </svg>
                                         {{ $presupuesto->numero_pedido_cliente_formateado }}
@@ -274,15 +281,14 @@
                                             'rechazado' => 'bg-red-100 text-red-700',
                                         ];
                                     @endphp
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium {{ $estadoStyles[$presupuesto->estado] ?? 'bg-gray-100 text-gray-700' }}">
-                                        <span class="w-1.5 h-1.5 rounded-full {{ $presupuesto->estado === 'aprobado' ? 'bg-green-500' : ($presupuesto->estado === 'pendiente' ? 'bg-amber-500' : 'bg-red-500') }}"></span>
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium border-l-2 {{ $presupuesto->estado === 'aprobado' ? 'border-green-500 bg-green-50 text-green-700' : ($presupuesto->estado === 'pendiente' ? 'border-amber-500 bg-amber-50 text-amber-700' : 'border-red-500 bg-red-50 text-red-700') }}">
                                         {{ ucfirst($presupuesto->estado) }}
                                     </span>
                                 </td>
                                 <td class="!text-center">
                                     <div class="inline-flex items-center justify-center gap-1">
                                         <a href="{{ route('presupuestos.show', $presupuesto) }}"
-                                           class="tooltip inline-flex items-center justify-center w-9 h-9 text-sky-600 bg-sky-50 hover:bg-sky-100 hover:text-sky-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                           class="tooltip inline-flex items-center justify-center w-9 h-9 text-sky-600 bg-sky-50 hover:bg-sky-100 hover:text-sky-700 transition-colors duration-150"
                                            data-tooltip="Ver detalle">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -290,14 +296,14 @@
                                             </svg>
                                         </a>
                                         <a href="{{ route('presupuestos.pdf', $presupuesto) }}" target="_blank"
-                                           class="tooltip inline-flex items-center justify-center w-9 h-9 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                           class="tooltip inline-flex items-center justify-center w-9 h-9 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-700 transition-colors duration-150"
                                            data-tooltip="Generar PDF">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                                             </svg>
                                         </a>
                                         <a href="{{ route('presupuestos.edit', $presupuesto) }}"
-                                           class="tooltip inline-flex items-center justify-center w-9 h-9 text-fuchsia-600 bg-fuchsia-50 hover:bg-fuchsia-100 hover:text-fuchsia-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                           class="tooltip inline-flex items-center justify-center w-9 h-9 text-fuchsia-600 bg-fuchsia-50 hover:bg-fuchsia-100 hover:text-fuchsia-700 transition-colors duration-150"
                                            data-tooltip="Editar">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -305,7 +311,7 @@
                                         </a>
                                         <button type="button"
                                                 @click="openDeleteModal('{{ route('presupuestos.destroy', $presupuesto) }}', '{{ addslashes($presupuesto->cliente_nombre) }}', '{{ $presupuesto->numero_formateado }}')"
-                                                class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 rounded-xl transition-all duration-200 hover:shadow-md"
+                                                class="tooltip inline-flex items-center justify-center w-9 h-9 text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 transition-colors duration-150"
                                                 data-tooltip="Eliminar">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -319,11 +325,7 @@
                 </table>
             </div>
 
-            @if($presupuestos->hasPages())
-                <div class="px-6 py-4 border-t border-cream-200">
-                    {{ $presupuestos->links() }}
-                </div>
-            @endif
+            <div class="border-t border-cream-200">{{ $presupuestos->links() }}</div>
         @endif
     </div>
     
