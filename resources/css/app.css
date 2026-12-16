@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,7 @@
 
 @layer base {
     html {
-        font-size: 17px;
+        font-size: 16px;
     }
 
     body {
@@ -15,12 +15,11 @@
             repeating-radial-gradient(circle at 1px 1px, rgba(0,0,0,0.07) 1px, transparent 0),
             repeating-radial-gradient(circle at 9px 9px, rgba(255,255,255,0.05) 1px, transparent 0);
         background-size: 4px 4px, 18px 18px;
-        @apply text-gray-700 font-sans antialiased min-h-screen;
-        font-size: 15px;
+        @apply text-gray-700 font-sans antialiased min-h-screen leading-relaxed;
     }
 
     h1, h2, h3, h4, h5, h6 {
-        @apply font-display text-pastry-dark;
+        @apply font-display text-pastry-dark tracking-tight;
     }
     
     /* Ocultar elementos con x-cloak hasta que Alpine cargue */
@@ -318,23 +317,15 @@
     .stat-card {
         background-color: #f3e8ff;
         border-radius: 4px;
-        box-shadow: 3px 3px 8px rgba(0,0,0,0.18), -1px -1px 4px rgba(0,0,0,0.05);
+        box-shadow: 2px 2px 8px rgba(0,0,0,0.12), -1px -1px 4px rgba(0,0,0,0.04);
         border: none;
         @apply p-6;
-        transition: box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    .stat-card:nth-child(odd) {
-        transform: rotate(0.8deg);
-    }
-
-    .stat-card:nth-child(even) {
-        transform: rotate(-1.2deg);
+        transition: box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .stat-card:hover {
-        box-shadow: 5px 5px 16px rgba(0,0,0,0.22), -2px -2px 6px rgba(0,0,0,0.06);
-        transform: rotate(0deg) translateY(-2px);
+        box-shadow: 0 6px 16px rgba(88, 28, 135, 0.12), 0 2px 6px rgba(0,0,0,0.06);
+        transform: translateY(-2px);
     }
 
     /* Post-it color variants — apply to .card or .stat-card */
@@ -457,29 +448,27 @@
 
 /* Tooltips personalizados */
 .recipe-card {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    will-change: transform;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .recipe-card:hover {
-    transform: rotate(1.5deg) scale(1.04);
+    transform: translateY(-3px);
     box-shadow:
-        6px 10px 24px rgba(0,0,0,0.22),
-        -2px -2px 8px rgba(0,0,0,0.07);
+        0 8px 20px rgba(88, 28, 135, 0.12),
+        0 2px 6px rgba(0, 0, 0, 0.06);
     z-index: 10;
     position: relative;
 }
 
 .postit-card {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    will-change: transform;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
 }
 
 
 .postit-card:hover {
-    transform: rotate(0deg) scale(1.03) !important;
-    box-shadow: 5px 8px 20px rgba(0,0,0,0.2), -2px -2px 8px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(88, 28, 135, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
     z-index: 10;
 }
 

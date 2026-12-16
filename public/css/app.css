@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap');
 
 *, ::before, ::after{
   --tw-border-spacing-x: 0;
@@ -156,7 +156,7 @@ html,
   -o-tab-size: 4;
      tab-size: 4;
   /* 3 */
-  font-family: Patrick Hand, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   /* 4 */
   font-feature-settings: normal;
   /* 5 */
@@ -752,7 +752,7 @@ input:where([type='file']):focus{
 }
 
 html {
-  font-size: 17px;
+  font-size: 16px;
 }
 
 body {
@@ -762,7 +762,7 @@ body {
             repeating-radial-gradient(circle at 9px 9px, rgba(255,255,255,0.05) 1px, transparent 0);
   background-size: 4px 4px, 18px 18px;
   min-height: 100vh;
-  font-family: Patrick Hand, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --tw-text-opacity: 1;
   color: rgb(55 65 81 / var(--tw-text-opacity, 1));
   -webkit-font-smoothing: antialiased;
@@ -771,7 +771,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6{
-  font-family: Caveat, serif;
+  font-family: "Quicksand", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --tw-text-opacity: 1;
   color: rgb(88 28 135 / var(--tw-text-opacity, 1));
 }
@@ -1118,7 +1118,7 @@ h1, h2, h3, h4, h5, h6{
 .form-label{
   margin-bottom: 0.25rem;
   display: block;
-  font-family: Caveat, serif;
+  font-family: "Quicksand", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
@@ -1268,7 +1268,7 @@ h1, h2, h3, h4, h5, h6{
   padding-bottom: 0.75rem;
   text-align: left;
   vertical-align: middle;
-  font-family: Caveat, serif;
+  font-family: "Quicksand", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
@@ -1321,7 +1321,7 @@ header.fixed.report-table thead {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
   text-align: left;
-  font-family: Caveat, serif;
+  font-family: "Quicksand", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
@@ -1423,20 +1423,12 @@ header.fixed.report-table thead {
 }
 
 .stat-card {
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.stat-card:nth-child(odd) {
-  transform: rotate(0.8deg);
-}
-
-.stat-card:nth-child(even) {
-  transform: rotate(-1.2deg);
+  transition: box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stat-card:hover {
-  box-shadow: 5px 5px 16px rgba(0,0,0,0.22), -2px -2px 6px rgba(0,0,0,0.06);
-  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 6px 16px rgba(88, 28, 135, 0.12), 0 2px 6px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
 }
 
 /* Post-it color variants — apply to .card or .stat-card */
@@ -1520,7 +1512,7 @@ header.fixed.report-table thead {
 }
 
 .page-title{
-  font-family: Caveat, serif;
+  font-family: "Quicksand", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 700;
@@ -4309,7 +4301,7 @@ header.fixed.top-0 {
 }
 
 .font-display{
-  font-family: Caveat, serif;
+  font-family: "Quicksand", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 .font-mono{
@@ -5182,28 +5174,26 @@ header.fixed.top-0 {
 /* Tooltips personalizados */
 
 .recipe-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .recipe-card:hover {
-  transform: rotate(1.5deg) scale(1.04);
+  transform: translateY(-3px);
   box-shadow:
-        6px 10px 24px rgba(0,0,0,0.22),
-        -2px -2px 8px rgba(0,0,0,0.07);
+        0 8px 20px rgba(88, 28, 135, 0.12),
+        0 2px 6px rgba(0, 0, 0, 0.06);
   z-index: 10;
   position: relative;
 }
 
 .postit-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
 }
 
 .postit-card:hover {
-  transform: rotate(0deg) scale(1.03) !important;
-  box-shadow: 5px 8px 20px rgba(0,0,0,0.2), -2px -2px 8px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(88, 28, 135, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
   z-index: 10;
 }
 
@@ -5709,7 +5699,7 @@ header.fixed.top-0 {
 
 .loader-text{
   margin-top: 2rem;
-  font-family: Caveat, serif;
+  font-family: "Quicksand", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.5rem;
   font-weight: 600;

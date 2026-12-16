@@ -66,8 +66,8 @@ module.exports = {
                 'postit-yellow': '#fef9c3',
             },
             fontFamily: {
-                sans: ['Patrick Hand', ...defaultTheme.fontFamily.sans],
-                display: ['Caveat', 'serif'],
+                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+                display: ['"Quicksand"', '"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
             },
         },
     },

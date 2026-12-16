@@ -1,196 +1,180 @@
-# 🍰 Pastelería App - Laravel Full Stack
+# 🍰 Pastelería Dashboard — Sistema de Gestión Integral
 
-Sistema completo de gestión para pastelerías desarrollado en Laravel 8 con Blade, Tailwind CSS y Alpine.js.
+Sistema web full-stack para la administración completa de pastelerías y negocios de repostería. Permite gestionar **recursos (ingredientes y materiales)**, **recetas con cálculo automático de costos y márgenes**, **preparaciones base**, **presupuestos**, **ventas**, **clientes**, **gastos fijos** y **reportes financieros**, todo desde un panel moderno, limpio y responsivo.
 
-## 📋 Requisitos
+![Vista del módulo de Recetas](docs/screenshots/recetas-dashboard.jpg)
 
-- PHP >= 7.4
-- Composer
-- MySQL 5.7+
-- Node.js y NPM
+---
 
-## 🚀 Instalación
+## ✨ Características principales
 
-### 1. Instalar dependencias de PHP
+### 📦 Gestión y Producción
+- **Dashboard:** resumen ejecutivo con métricas clave, ventas recientes y estado general del negocio.
+- **Recursos (Ingredientes + Materiales):** módulo unificado para controlar inventario, costos unitarios, unidades de medida, categorías y descripciones detalladas tanto de materias primas como de empaques, decoración, papelería y utensilios.
+- **Recetas:** catálogo visual de productos con fotografía, ingredientes, materiales asociados, tiempo de preparación, rendimiento, cálculo automático de costo total (incluyendo overhead y mano de obra), precio de venta y margen de ganancia.
+- **Preparaciones:** sub-recetas reutilizables (rellenos, cremas, bizcochos, coberturas) que pueden incorporarse dentro de múltiples recetas finales.
+
+### 💰 Ventas y Finanzas
+- **Presupuestos:** creación y seguimiento de cotizaciones personalizadas para clientes, con ítems detallados y conversión rápida a venta.
+- **Ventas:** registro de pedidos y ventas confirmadas, control de estados y totales.
+- **Clientes:** directorio de clientes con historial de cotizaciones y compras.
+- **Gastos Fijos:** administración de costos operativos mensuales (alquiler, servicios, suscripciones) para prorrateo automático en el costo real de cada receta.
+- **Reportes:** visualización de ingresos, costos, rentabilidad y tendencias con gráficos interactivos (`Chart.js`).
+
+### 🔐 Administración y Multiusuario
+- **Usuarios y Permisos:** control granular por roles (`root`, `admin`, `usuario`) y permisos por módulo (`ingredientes`, `recetas`, `presupuestos`, `ventas`, `reportes`).
+- **Negocios / Perfil de Empresa:** personalización de nombre comercial, logotipo, dirección, teléfono, costo por hora de trabajo y volumen mensual estimado.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Capa | Tecnología |
+|------|------------|
+| **Backend** | PHP 8.2 / Laravel 8 |
+| **Base de Datos** | MySQL / MariaDB |
+| **Frontend** | Blade, Tailwind CSS 3, Alpine.js 3 |
+| **Tipografía** | Plus Jakarta Sans (UI) & Quicksand (encabezados) |
+| **Gráficos** | Chart.js 4 |
+| **Compilación de Assets** | Laravel Mix 6 (Webpack) |
+
+---
+
+## 📋 Requisitos Previos
+
+- **PHP** >= 8.0 (probado con PHP 8.2)
+- **Composer** 2.x
+- **MySQL 5.7+** o **MariaDB 10.4+**
+- **Node.js** y **NPM** (solo si deseas recompilar assets de frontend)
+
+---
+
+## 🚀 Instalación y Puesta en Marcha
+
+### 1. Clonar el repositorio
 
 ```bash
-cd pasteleria-laravel
+git clone https://github.com/armandozabala/pasteleria_dashboard.git
+cd pasteleria_dashboard
+```
+
+### 2. Instalar dependencias de PHP
+
+```bash
 composer install
 ```
 
-### 2. Configurar entorno
+### 3. Configurar variables de entorno
 
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-### 3. Configurar base de datos
-
-Editar `.env` con tus credenciales MySQL:
+Edita `.env` con las credenciales de tu base de datos local:
 
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=pasteleria_db
+DB_DATABASE=pasteleriabur
 DB_USERNAME=root
-DB_PASSWORD=tu_password
+DB_PASSWORD=
 ```
 
-### 4. Crear base de datos
+### 4. Crear base de datos y ejecutar migraciones
 
 ```sql
-CREATE DATABASE pasteleria_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE pasteleriabur CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
-
-### 5. Ejecutar migraciones y seeders
 
 ```bash
 php artisan migrate
 php artisan db:seed
 ```
 
-### 6. Instalar dependencias de frontend y compilar assets
+### 5. Enlazar el almacenamiento público (imágenes de recetas, avatares y logos)
+
+```bash
+php artisan storage:link
+```
+
+### 6. Compilar assets de frontend *(opcional, el repo ya incluye `public/css/app.css` compilado)*
 
 ```bash
 npm install
 npm run dev
 ```
 
-Para desarrollo con hot reload:
+Para desarrollo con recarga automática:
+
 ```bash
 npm run watch
 ```
 
-### 7. Crear enlace simbólico para storage
-
-```bash
-php artisan storage:link
-```
-
-### 8. Iniciar servidor
+### 7. Iniciar el servidor de desarrollo
 
 ```bash
 php artisan serve
 ```
 
-La aplicación estará disponible en `http://localhost:8000`
+Abre la aplicación en: **http://127.0.0.1:8000**
 
-## 👤 Usuarios de prueba
+---
 
-| Email | Password | Rol |
-|-------|----------|-----|
-| admin@pasteleria.com | admin123 | root |
-| usuario@pasteleria.com | usuario123 | usuario |
+## 👤 Usuarios de Prueba
+
+| Email | Contraseña | Rol |
+|-------|------------|-----|
+| `admin@pasteleria.com` | `admin123` | `root` |
+| `usuario@pasteleria.com` | `usuario123` | `usuario` |
+
+---
 
 ## 📁 Estructura del Proyecto
 
-```
-pasteleria-laravel/
+```text
+pasteleria_dashboard/
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/
-│   │   │   ├── Api/           # Controladores API REST
-│   │   │   └── Web/           # Controladores Web (vistas)
-│   │   └── Middleware/
-│   ├── Models/                 # Modelos Eloquent
+│   │   │   ├── Api/            # Controladores API REST
+│   │   │   └── Web/            # Controladores de vistas Blade
+│   │   └── Middleware/         # Middlewares de roles y permisos
+│   ├── Models/                 # Modelos Eloquent (Receta, Ingrediente, Material, Venta, etc.)
 │   └── Policies/               # Políticas de autorización
 ├── database/
-│   ├── migrations/             # Migraciones de BD
-│   └── seeders/               # Datos de prueba
+│   ├── migrations/             # Esquema relacional de la base de datos
+│   └── seeders/                # Seeders de datos iniciales
+├── docs/
+│   └── screenshots/            # Capturas de pantalla de la aplicación
+├── public/
+│   ├── css/                    # CSS compilado listo para producción
+│   └── js/                     # JS compilado
 ├── resources/
-│   ├── css/                   # Estilos (Tailwind)
-│   ├── js/                    # JavaScript (Alpine.js)
-│   └── views/                 # Vistas Blade
-│       ├── auth/              # Login, Register
-│       ├── components/        # Componentes reutilizables
-│       ├── ingredientes/      # CRUD Ingredientes
-│       ├── recetas/           # CRUD Recetas
-│       ├── presupuestos/      # CRUD Presupuestos
-│       ├── ventas/            # CRUD Ventas
-│       ├── reportes/          # Dashboard de reportes
-│       ├── admin/             # Panel de administración
-│       └── layouts/           # Layouts principales
+│   ├── css/                    # Estilos fuente (Tailwind + componentes)
+│   ├── js/                     # Lógica frontend (Alpine.js)
+│   └── views/                  # Vistas Blade organizadas por módulo
+│       ├── admin/              # Usuarios y Negocios
+│       ├── auth/               # Login y Registro
+│       ├── clientes/           # Gestión de clientes
+│       ├── dashboard/          # Panel principal
+│       ├── gastos-fijos/       # Costos operativos
+│       ├── layouts/            # Layout principal, sidebar y navbar
+│       ├── preparaciones/      # Sub-recetas base
+│       ├── presupuestos/       # Cotizaciones
+│       ├── recetas/            # Catálogo y costeo de recetas
+│       ├── recursos/           # Ingredientes + Materiales unificados
+│       ├── reportes/           # Métricas y gráficos
+│       └── ventas/             # Registro y seguimiento de ventas
 ├── routes/
-│   ├── web.php                # Rutas web
-│   └── api.php                # Rutas API REST
-└── public/
+│   ├── web.php                 # Rutas web autenticadas
+│   └── api.php                 # Endpoints API REST
+└── tailwind.config.js          # Paleta de colores y tipografía
 ```
 
-## 🎨 Características
-
-### Funcionalidades
-- ✅ **Autenticación** - Login, Registro, Gestión de sesiones
-- ✅ **Ingredientes** - CRUD completo con factores de conversión
-- ✅ **Recetas** - Creación con ingredientes, pasos, costos y precios
-- ✅ **Presupuestos** - Cotizaciones para clientes con estados
-- ✅ **Ventas** - Registro de ventas (directas o desde presupuestos)
-- ✅ **Reportes** - Dashboard con gráficos y estadísticas
-- ✅ **Admin** - Gestión de usuarios y permisos (solo root)
-- ✅ **Perfil** - Configuración de usuario y empresa
-
-### Tecnologías
-- **Backend**: Laravel 8, Eloquent ORM
-- **Frontend**: Blade Templates, Tailwind CSS 3, Alpine.js
-- **Base de datos**: MySQL
-- **Gráficos**: Chart.js
-- **Autenticación**: Laravel Sanctum
-
-## 📊 Base de Datos
-
-### Tablas principales:
-- `users` - Usuarios con roles y permisos
-- `ingredientes` - Ingredientes con costos
-- `factor_conversiones` - Conversiones de unidades
-- `recetas` - Recetas con costos y precios
-- `receta_ingrediente` - Relación N:M
-- `receta_pasos` - Pasos de preparación
-- `presupuestos` - Cotizaciones
-- `presupuesto_items` - Items de presupuestos
-- `ventas` - Ventas realizadas
-- `venta_items` - Items de ventas
-
-## 🔐 Roles y Permisos
-
-| Rol | Descripción |
-|-----|-------------|
-| root | Acceso total, gestión de usuarios |
-| admin | Todos los módulos |
-| usuario | Módulos según permisos asignados |
-
-### Permisos disponibles:
-- `permiso_ingredientes`
-- `permiso_recetas`
-- `permiso_presupuestos`
-- `permiso_ventas`
-- `permiso_reportes`
-
-## 🔧 Comandos útiles
-
-```bash
-# Limpiar cachés
-php artisan cache:clear
-php artisan config:clear
-php artisan view:clear
-
-# Regenerar autoload
-composer dump-autoload
-
-# Ejecutar migraciones fresh
-php artisan migrate:fresh --seed
-
-# Compilar assets para producción
-npm run production
-```
-
-## 📝 Notas
-
-- El sistema usa borrado lógico (soft delete) para ingredientes, recetas, presupuestos y ventas
-- Los precios y costos usan 2 decimales
-- Las imágenes se almacenan en `storage/app/public`
-- Los factores de conversión permiten usar diferentes unidades en recetas
+---
 
 ## 📄 Licencia
 
-MIT
+Este proyecto es de uso privado / educativo. Todos los derechos reservados.

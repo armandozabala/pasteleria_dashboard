@@ -14,3 +14,5 @@ yarn-error.log
 /.idea
 /.vscode
 .superpowers/
+.DS_Store
+**/.DS_Store
