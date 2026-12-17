@@ -373,21 +373,55 @@
                      x-transition:leave-start="opacity-100 translate-x-0"
                      x-transition:leave-end="opacity-0 -translate-x-8">
                 <div class="card card-body">
-                        <h3 class="font-semibold text-pastry-dark text-lg border-b border-cream-200 pb-3 mb-4">Procedimiento</h3>
+                        <div class="flex items-center justify-between border-b border-cream-200 pb-3 mb-4">
+                            <h3 class="font-semibold text-pastry-dark text-lg">Procedimiento</h3>
+                            <span class="text-xs text-gray-400">Arrastra o usa las flechas para reordenar</span>
+                        </div>
                     
                         <div class="space-y-4">
                         <template x-for="(paso, index) in pasos" :key="index">
-                                <div class="p-4 bg-cream-50 rounded-xl border border-cream-200">
+                                <div class="p-4 bg-cream-50 rounded-xl border border-cream-200 transition-all duration-150"
+                                     draggable="true"
+                                     @dragstart="onPasoDragStart(index, $event)"
+                                     @dragover.prevent="onPasoDragOver(index)"
+                                     @dragleave="if (dragOverPasoIndex === index) dragOverPasoIndex = null"
+                                     @drop.prevent="onPasoDrop(index)"
+                                     @dragend="onPasoDragEnd()"
+                                     :class="{
+                                         'opacity-50': draggedPasoIndex === index,
+                                         'ring-2 ring-brand-400 bg-brand-50/50': dragOverPasoIndex === index && draggedPasoIndex !== index
+                                     }">
                                     <div class="flex items-center justify-between mb-3">
-                                        <div class="flex items-center gap-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="cursor-grab active:cursor-grabbing text-gray-400 hover:text-brand-600 p-1" title="Arrastrar para reordenar">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M7 4a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm6 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM7 8.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm6 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM7 13a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm6 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/>
+                                                </svg>
+                                            </span>
                                             <div class="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center flex-shrink-0 font-semibold text-sm" x-text="index + 1"></div>
                                             <span class="text-sm font-medium text-pastry-dark">Paso <span x-text="index + 1"></span></span>
-                                </div>
-                                        <button type="button" @click="removePaso(index)" class="p-1 text-red-500 hover:bg-red-100 rounded transition-colors">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                    </svg>
-                                </button>
+                                        </div>
+                                        <div class="flex items-center gap-1">
+                                            <button type="button" @click="movePaso(index, index - 1)" :disabled="index === 0"
+                                                    class="p-1 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                                                    title="Subir paso">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+                                                </svg>
+                                            </button>
+                                            <button type="button" @click="movePaso(index, index + 1)" :disabled="index === pasos.length - 1"
+                                                    class="p-1 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                                                    title="Bajar paso">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                                </svg>
+                                            </button>
+                                            <button type="button" @click="removePaso(index)" class="p-1 text-red-500 hover:bg-red-100 rounded transition-colors" title="Eliminar paso">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="space-y-3">
                                         <textarea x-model="paso.descripcion" rows="3" class="form-input" placeholder="Describe este paso..."></textarea>
@@ -878,6 +912,34 @@
                 selectedIngredientes: [{ ingrediente_id: '', cantidad: '', unidad: '', unidades: [] }],
                 selectedMateriales: [],
                 pasos: [{ descripcion: '', tiempo_estimado: null }],
+                draggedPasoIndex: null,
+                dragOverPasoIndex: null,
+                movePaso(fromIndex, toIndex) {
+                    if (toIndex < 0 || toIndex >= this.pasos.length || fromIndex === toIndex) return;
+                    const [moved] = this.pasos.splice(fromIndex, 1);
+                    this.pasos.splice(toIndex, 0, moved);
+                },
+                onPasoDragStart(index, e) {
+                    this.draggedPasoIndex = index;
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', String(index));
+                },
+                onPasoDragOver(index) {
+                    if (this.draggedPasoIndex !== null && this.draggedPasoIndex !== index) {
+                        this.dragOverPasoIndex = index;
+                    }
+                },
+                onPasoDrop(index) {
+                    if (this.draggedPasoIndex !== null && this.draggedPasoIndex !== index) {
+                        this.movePaso(this.draggedPasoIndex, index);
+                    }
+                    this.draggedPasoIndex = null;
+                    this.dragOverPasoIndex = null;
+                },
+                onPasoDragEnd() {
+                    this.draggedPasoIndex = null;
+                    this.dragOverPasoIndex = null;
+                },
                 imagePreview: null,
                 formData: {
                     nombre: '',
