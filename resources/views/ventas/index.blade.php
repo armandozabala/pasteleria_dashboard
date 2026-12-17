@@ -1,27 +1,12 @@
 <x-app-layout>
     <x-slot name="title">Ventas</x-slot>
-    
-    {{-- Flatpickr CSS --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/airbnb.css">
+
     <style>
-        .flatpickr-calendar {
-            border-radius: 16px !important;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
-            border: 1px solid #e5e7eb !important;
-        }
-        .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
-            background: #f59e0b !important;
-            border-color: #f59e0b !important;
-        }
         .flatpickr-day.inRange {
-            background: #fef3c7 !important;
-            border-color: #fef3c7 !important;
-            box-shadow: -5px 0 0 #fef3c7, 5px 0 0 #fef3c7 !important;
-        }
-        .flatpickr-day:hover {
-            background: #fde68a !important;
-            border-color: #fde68a !important;
+            background: #f3e8ff !important;
+            border-color: #f3e8ff !important;
+            color: #581c87 !important;
+            box-shadow: -5px 0 0 #f3e8ff, 5px 0 0 #f3e8ff !important;
         }
     </style>
     
@@ -358,9 +343,8 @@
 
     </div>{{-- end x-data --}}
 
-    {{-- Flatpickr JS --}}
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    {{-- Flatpickr Range Picker (usa assets locales del layout) --}}
+    @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const fechaDesde = document.getElementById('fecha_desde');
@@ -372,6 +356,7 @@
                 locale: "es",
                 allowInput: false,
                 disableMobile: true,
+                monthSelectorType: "static",
                 defaultDate: [
                     @if(request('fecha_desde'))"{{ request('fecha_desde') }}"@endif,
                     @if(request('fecha_hasta'))"{{ request('fecha_hasta') }}"@endif
@@ -392,6 +377,44 @@
                     if (selectedDates.length === 2) {
                         instance.input.value = formatDateForDisplay(selectedDates[0]) + ' - ' + formatDateForDisplay(selectedDates[1]);
                     }
+                    if (!instance.calendarContainer.querySelector('.fp-range-footer')) {
+                        const footer = document.createElement('div');
+                        footer.className = 'fp-range-footer flex flex-wrap items-center justify-between gap-1 px-2 pt-2 mt-2 border-t border-purple-100';
+
+                        const presets = [
+                            { label: 'Hoy', range: () => { const d = new Date(); return [d, d]; } },
+                            { label: '7 días', range: () => { const e = new Date(); const s = new Date(); s.setDate(e.getDate() - 6); return [s, e]; } },
+                            { label: 'Este mes', range: () => { const n = new Date(); return [new Date(n.getFullYear(), n.getMonth(), 1), n]; } },
+                        ];
+
+                        presets.forEach(p => {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.textContent = p.label;
+                            btn.className = 'text-xs font-semibold text-brand-600 hover:text-brand-800 px-2 py-1 rounded-lg hover:bg-brand-50 transition-colors';
+                            btn.addEventListener('click', () => {
+                                const [s, e] = p.range();
+                                instance.setDate([s, e], true);
+                                instance.input.value = formatDateForDisplay(s) + ' - ' + formatDateForDisplay(e);
+                                instance.close();
+                            });
+                            footer.appendChild(btn);
+                        });
+
+                        const clearBtn = document.createElement('button');
+                        clearBtn.type = 'button';
+                        clearBtn.textContent = 'Limpiar';
+                        clearBtn.className = 'text-xs font-medium text-gray-400 hover:text-red-500 px-2 py-1 rounded-lg hover:bg-red-50 transition-colors';
+                        clearBtn.addEventListener('click', () => {
+                            instance.clear();
+                            fechaDesde.value = '';
+                            fechaHasta.value = '';
+                            instance.close();
+                        });
+                        footer.appendChild(clearBtn);
+
+                        instance.calendarContainer.appendChild(footer);
+                    }
                 }
             });
             
@@ -410,4 +433,5 @@
             }
         });
     </script>
+    @endpush
 </x-app-layout>
