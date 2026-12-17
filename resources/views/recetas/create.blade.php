@@ -1,8 +1,10 @@
 <x-app-layout>
     <x-slot name="title">Nueva Receta</x-slot>
 
-    <div class="flex justify-center w-full">
-    <div x-data="recetaFormWizard({{ Js::from($ingredientes) }}, {{ Js::from($materiales) }}, {{ $overhead }}, {{ $costoHoraCocina }}, {{ Js::from($preparaciones) }})" class="w-full max-w-2xl">
+    <div class="w-full flex justify-center">
+    <div x-data="recetaFormWizard({{ Js::from($ingredientes) }}, {{ Js::from($materiales) }}, {{ $overhead }}, {{ $costoHoraCocina }}, {{ Js::from($preparaciones) }})"
+         class="w-full mx-auto"
+         style="max-width: 56rem;">
         {{-- Header con Steps --}}
         <div class="mb-8">
             <div class="flex items-center gap-4 mb-8">
@@ -74,6 +76,28 @@
                      x-transition:leave-end="opacity-0 -translate-x-8">
                     <div class="card card-body space-y-5">
                         <h3 class="font-semibold text-pastry-dark text-lg border-b border-cream-200 pb-3">Información básica</h3>
+
+                    <div>
+                        <label class="form-label">Imagen</label>
+                        <div class="space-y-3">
+                            <div x-show="imagePreview" class="relative">
+                                <img :src="imagePreview" class="w-full h-64 sm:h-72 object-cover rounded-xl border-2 border-cream-200">
+                                <button type="button" @click="removeImage()" class="absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <label x-show="!imagePreview" class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-cream-300 rounded-xl cursor-pointer hover:bg-cream-50 hover:border-brand-400 transition-all">
+                                <svg class="w-12 h-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="text-sm text-gray-500">Click para subir imagen</span>
+                                <span class="text-xs text-gray-400 mt-1">PNG, JPG hasta 5MB</span>
+                                <input type="file" name="imagen" accept="image/*" class="hidden" @change="previewImage($event)" x-ref="imageInput">
+                            </label>
+                        </div>
+                    </div>
                     
                     <div>
                             <label class="form-label">Nombre de la receta *</label>
@@ -83,28 +107,6 @@
                     <div>
                         <label class="form-label">Descripción</label>
                             <textarea name="descripcion" x-model="formData.descripcion" rows="3" class="form-input" placeholder="Describe brevemente tu receta..."></textarea>
-                    </div>
-                    
-                    <div>
-                        <label class="form-label">Imagen</label>
-                        <div class="space-y-3">
-                            <div x-show="imagePreview" class="relative">
-                                <img :src="imagePreview" class="w-full h-48 object-cover rounded-xl border-2 border-cream-200">
-                                <button type="button" @click="removeImage()" class="absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                    </svg>
-                                </button>
-                            </div>
-                                <label x-show="!imagePreview" class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-cream-300 rounded-xl cursor-pointer hover:bg-cream-50 hover:border-brand-400 transition-all">
-                                    <svg class="w-12 h-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                                <span class="text-sm text-gray-500">Click para subir imagen</span>
-                                    <span class="text-xs text-gray-400 mt-1">PNG, JPG hasta 5MB</span>
-                                <input type="file" name="imagen" accept="image/*" class="hidden" @change="previewImage($event)" x-ref="imageInput">
-                            </label>
-                        </div>
                     </div>
                     
                     <div class="grid grid-cols-2 gap-4">
