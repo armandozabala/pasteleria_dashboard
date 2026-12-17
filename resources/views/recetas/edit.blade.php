@@ -389,22 +389,12 @@
             <div class="space-y-6 lg-main-col lg:col-span-2 lg:order-1">
                 <div class="card card-body space-y-4">
                     <h3 class="font-semibold text-pastry-dark">Información Básica</h3>
-                    
-                    <div>
-                        <label class="form-label">Nombre *</label>
-                        <input type="text" name="nombre" value="{{ old('nombre', $receta->nombre) }}" class="form-input" required>
-                    </div>
-                    
-                    <div>
-                        <label class="form-label">Descripción</label>
-                        <textarea name="descripcion" rows="3" class="form-input">{{ old('descripcion', $receta->descripcion) }}</textarea>
-                    </div>
-                    
+
                     <div>
                         <label class="form-label">Imagen</label>
                         <div class="space-y-3">
                             <div x-show="imagePreview" class="relative">
-                                <img :src="imagePreview" class="w-full h-48 object-cover rounded-xl border-2 border-cream-200">
+                                <img :src="imagePreview" class="w-full h-72 sm:h-80 object-cover rounded-xl border-2 border-cream-200">
                             </div>
                             <div class="relative">
                                 <input type="file" 
@@ -414,6 +404,16 @@
                                        @change="previewImage($event)">
                             </div>
                         </div>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Nombre *</label>
+                        <input type="text" name="nombre" value="{{ old('nombre', $receta->nombre) }}" class="form-input" required>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Descripción</label>
+                        <textarea name="descripcion" rows="3" class="form-input">{{ old('descripcion', $receta->descripcion) }}</textarea>
                     </div>
                     
                     <div class="grid grid-cols-2 gap-4">
