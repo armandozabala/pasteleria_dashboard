@@ -1,10 +1,9 @@
 <x-app-layout>
     <x-slot name="title">Nueva Receta</x-slot>
 
-    <div class="w-full flex justify-center">
     <div x-data="recetaFormWizard({{ Js::from($ingredientes) }}, {{ Js::from($materiales) }}, {{ $overhead }}, {{ $costoHoraCocina }}, {{ Js::from($preparaciones) }})"
          class="w-full mx-auto"
-         style="max-width: 56rem;">
+         style="max-width: 56rem; margin-left: auto; margin-right: auto;">
         {{-- Header con Steps --}}
         <div class="mb-8">
             <div class="flex items-center gap-4 mb-8">
@@ -1262,5 +1261,4 @@
         }
     </script>
     @endpush
-    </div>{{-- /flex justify-center --}}
 </x-app-layout>
