@@ -30,6 +30,15 @@ foreach (["$base/bootstrap/cache/config.php", "$base/bootstrap/cache/routes-v7.p
     if (file_exists($f)) { unlink($f); $ok[] = "Eliminado cache: $f"; }
 }
 
+// Limpiar vistas compiladas (equivalente a php artisan view:clear)
+$viewsCleared = 0;
+foreach (glob("$base/storage/framework/views/*.php") ?: [] as $viewFile) {
+    if (is_file($viewFile) && unlink($viewFile)) {
+        $viewsCleared++;
+    }
+}
+$ok[] = "Vistas compiladas limpiadas: $viewsCleared";
+
 // Crear storage/logs/laravel.log si no existe
 $log = "$base/storage/logs/laravel.log";
 if (!file_exists($log)) { file_put_contents($log, ""); chmod($log, 0664); $ok[] = "Log creado"; }
