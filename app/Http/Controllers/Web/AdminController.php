@@ -130,9 +130,12 @@ class AdminController extends Controller
             ->with('success', "Negocio '{$etiqueta}' actualizado correctamente");
     }
 
-    public function toggleNegocio(User $usuario)
+    public function toggleNegocio(Request $request, User $usuario)
     {
         if ($usuario->rol === 'root') {
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'message' => 'No se puede desactivar un usuario root'], 403);
+            }
             return back()->with('error', 'No se puede desactivar un usuario root');
         }
 
@@ -141,8 +144,17 @@ class AdminController extends Controller
 
         $etiqueta = $usuario->empresa_nombre ?: $usuario->nombre;
         $estado = $usuario->activo ? 'activado' : 'desactivado';
-        return redirect()->route('admin.negocios')
-            ->with('success', "Negocio '{$etiqueta}' {$estado} correctamente");
+        $msg = "Negocio '{$etiqueta}' {$estado} correctamente";
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'activo' => (bool) $usuario->activo,
+                'message' => $msg,
+            ]);
+        }
+
+        return redirect()->route('admin.negocios')->with('success', $msg);
     }
 
     public function destroyNegocio(User $usuario)

@@ -3,14 +3,16 @@
 
     @php
         $totalNegocios = $negocios->count();
-        $activosCount = $negocios->where('activo', true)->count();
-        $inactivosCount = $negocios->where('activo', false)->count();
         $totalRecetas = $negocios->sum('recetas_count');
+        $estadosIniciales = $negocios->mapWithKeys(fn($n) => [$n->id => (bool) $n->activo]);
     @endphp
 
     <div x-data="{
         search: '',
         estadoFiltro: 'todos',
+        estados: @js($estadosIniciales),
+        toggling: {},
+        toast: '',
         showEditModal: false,
         showDeleteModal: false,
         editForm: {
@@ -23,6 +25,39 @@
             activo: true
         },
         deleteTarget: { id: null, label: '' },
+        get activosCount() {
+            return Object.values(this.estados).filter(Boolean).length;
+        },
+        get inactivosCount() {
+            return Object.values(this.estados).filter(v => !v).length;
+        },
+        async toggleEstado(id) {
+            if (this.toggling[id]) return;
+            const prev = !!this.estados[id];
+            this.estados[id] = !prev;
+            this.toggling[id] = true;
+            try {
+                const res = await fetch('/admin/negocios/' + id + '/toggle', {
+                    method: 'PATCH',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+                        'Accept': 'application/json'
+                    }
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    this.estados[id] = prev;
+                } else {
+                    this.estados[id] = !!data.activo;
+                    this.toast = data.message;
+                    setTimeout(() => { this.toast = ''; }, 3000);
+                }
+            } catch (e) {
+                this.estados[id] = prev;
+            } finally {
+                this.toggling[id] = false;
+            }
+        },
         openEdit(n) {
             this.editForm = {
                 id: n.id,
@@ -31,7 +66,7 @@
                 email: n.email || '',
                 empresa_telefono: n.empresa_telefono || '',
                 empresa_direccion: n.empresa_direccion || '',
-                activo: !!n.activo
+                activo: !!this.estados[n.id]
             };
             this.showEditModal = true;
         },
@@ -39,7 +74,8 @@
             this.deleteTarget = { id, label };
             this.showDeleteModal = true;
         },
-        matches(text, activo) {
+        matches(text, id) {
+            const activo = !!this.estados[id];
             const q = this.search.trim().toLowerCase();
             const okText = !q || text.includes(q);
             const okEstado = this.estadoFiltro === 'todos'
@@ -48,6 +84,14 @@
             return okText && okEstado;
         }
     }">
+        {{-- Toast dinámico --}}
+        <div x-show="toast"
+             x-cloak
+             x-transition.opacity.duration.200ms
+             class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-pastry-dark text-white text-sm font-medium shadow-xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span x-text="toast"></span>
+        </div>
         {{-- Header --}}
         <div class="page-header">
             <div>
@@ -69,11 +113,11 @@
             </div>
             <div class="stat-card">
                 <p class="text-xs font-medium text-gray-500">Activos</p>
-                <p class="text-2xl font-bold text-emerald-600 mt-1">{{ $activosCount }}</p>
+                <p class="text-2xl font-bold text-emerald-600 mt-1" x-text="activosCount"></p>
             </div>
             <div class="stat-card">
                 <p class="text-xs font-medium text-gray-500">Inactivos</p>
-                <p class="text-2xl font-bold text-red-500 mt-1">{{ $inactivosCount }}</p>
+                <p class="text-2xl font-bold text-red-500 mt-1" x-text="inactivosCount"></p>
             </div>
             <div class="stat-card">
                 <p class="text-xs font-medium text-gray-500">Recetas Totales</p>
@@ -137,8 +181,9 @@
                             'activo' => (bool) $negocio->activo,
                         ];
                     @endphp
-                    <div x-show="matches(@js($searchBlob), {{ $negocio->activo ? 'true' : 'false' }})"
-                         class="card overflow-hidden transition-all duration-150 {{ !$negocio->activo ? 'opacity-75' : '' }}">
+                    <div x-show="matches(@js($searchBlob), {{ $negocio->id }})"
+                         :class="!estados[{{ $negocio->id }}] ? 'opacity-75' : ''"
+                         class="card overflow-hidden transition-all duration-200">
                         <div class="p-5 flex flex-col lg:flex-row lg:items-center gap-5">
 
                             {{-- Logo + info negocio --}}
@@ -160,15 +205,12 @@
                                         <p class="font-bold text-pastry-dark text-base truncate">
                                             {{ $negocio->empresa_nombre ?: '(Sin nombre de negocio)' }}
                                         </p>
-                                        @if($negocio->activo)
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-semibold">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Activo
-                                            </span>
-                                        @else
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-red-100 text-red-600 rounded-full text-xs font-semibold">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Inactivo
-                                            </span>
-                                        @endif
+                                        <span x-show="estados[{{ $negocio->id }}]" class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Activo
+                                        </span>
+                                        <span x-show="!estados[{{ $negocio->id }}]" x-cloak class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-red-100 text-red-600 rounded-full text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Inactivo
+                                        </span>
                                     </div>
                                     <p class="text-sm text-gray-600 truncate mt-0.5">{{ $negocio->nombre }} · {{ $negocio->email }}</p>
                                     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-gray-400">
@@ -230,22 +272,24 @@
                                     Editar
                                 </button>
 
-                                <form method="POST" action="{{ route('admin.negocios.toggle', $negocio) }}" class="inline-flex items-center">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit"
-                                            role="switch"
-                                            aria-checked="{{ $negocio->activo ? 'true' : 'false' }}"
-                                            title="{{ $negocio->activo ? 'Desactivar negocio' : 'Activar negocio' }}"
-                                            class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white/80 hover:bg-cream-50 transition-colors cursor-pointer">
-                                        <span class="relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors duration-200 {{ $negocio->activo ? 'bg-emerald-500' : 'bg-gray-300' }}">
-                                            <span class="inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition-transform duration-200 {{ $negocio->activo ? 'translate-x-4' : 'translate-x-1' }}"></span>
-                                        </span>
-                                        <span class="text-xs font-semibold {{ $negocio->activo ? 'text-emerald-700' : 'text-gray-500' }}">
-                                            {{ $negocio->activo ? 'Activo' : 'Inactivo' }}
-                                        </span>
-                                    </button>
-                                </form>
+                                <button type="button"
+                                        role="switch"
+                                        :aria-checked="estados[{{ $negocio->id }}] ? 'true' : 'false'"
+                                        @click="toggleEstado({{ $negocio->id }})"
+                                        :disabled="toggling[{{ $negocio->id }}]"
+                                        :title="estados[{{ $negocio->id }}] ? 'Desactivar negocio' : 'Activar negocio'"
+                                        class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl border border-cream-200 bg-white/90 hover:bg-cream-50 transition-all cursor-pointer select-none">
+                                    <span class="relative inline-flex items-center rounded-full flex-shrink-0"
+                                          style="width: 40px; height: 22px; transition: background-color 0.25s ease;"
+                                          :style="{ backgroundColor: estados[{{ $negocio->id }}] ? '#10b981' : '#d1d5db' }">
+                                        <span class="inline-block rounded-full bg-white shadow-md"
+                                              style="width: 18px; height: 18px; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);"
+                                              :style="{ transform: estados[{{ $negocio->id }}] ? 'translateX(20px)' : 'translateX(2px)' }"></span>
+                                    </span>
+                                    <span class="text-xs font-semibold min-w-[46px] text-left transition-colors duration-200"
+                                          :class="estados[{{ $negocio->id }}] ? 'text-emerald-700' : 'text-gray-500'"
+                                          x-text="estados[{{ $negocio->id }}] ? 'Activo' : 'Inactivo'"></span>
+                                </button>
 
                                 <button type="button"
                                         @click='openDelete({{ $negocio->id }}, @json($negocio->empresa_nombre ?: $negocio->nombre))'
