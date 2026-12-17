@@ -87,15 +87,48 @@
                 if (typeof flatpickr === 'undefined') return;
                 (root || document).querySelectorAll('input[type="date"]:not([data-fp-init])').forEach(function (el) {
                     el.setAttribute('data-fp-init', '1');
-                    flatpickr(el, {
+                    var fp = flatpickr(el, {
                         locale: 'es',
                         dateFormat: 'Y-m-d',
                         altInput: true,
-                        altFormat: 'd / m / Y',
+                        altFormat: 'j \\d\\e F, Y',
                         altInputClass: el.className + ' fp-alt-input cursor-pointer',
                         disableMobile: true,
                         allowInput: false,
                         monthSelectorType: 'static',
+                        onReady: function (selectedDates, dateStr, instance) {
+                            if (instance.altInput) {
+                                instance.altInput.placeholder = el.getAttribute('placeholder') || 'Selecciona una fecha...';
+                            }
+                            if (!instance.calendarContainer.querySelector('.fp-footer')) {
+                                var footer = document.createElement('div');
+                                footer.className = 'fp-footer flex items-center justify-between px-3 pt-2 mt-2 border-t border-purple-100';
+
+                                var btnToday = document.createElement('button');
+                                btnToday.type = 'button';
+                                btnToday.textContent = 'Hoy';
+                                btnToday.className = 'text-xs font-semibold text-brand-600 hover:text-brand-800 px-2.5 py-1 rounded-lg hover:bg-brand-50 transition-colors';
+                                btnToday.addEventListener('click', function () {
+                                    instance.setDate(new Date(), true);
+                                    instance.close();
+                                });
+
+                                var btnClear = document.createElement('button');
+                                btnClear.type = 'button';
+                                btnClear.textContent = 'Limpiar';
+                                btnClear.className = 'text-xs font-medium text-gray-400 hover:text-red-500 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-colors';
+                                btnClear.addEventListener('click', function () {
+                                    instance.clear();
+                                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                                    instance.close();
+                                });
+
+                                footer.appendChild(btnToday);
+                                footer.appendChild(btnClear);
+                                instance.calendarContainer.appendChild(footer);
+                            }
+                        },
                         onChange: function (selectedDates, dateStr, instance) {
                             el.dispatchEvent(new Event('input', { bubbles: true }));
                             el.dispatchEvent(new Event('change', { bubbles: true }));
@@ -104,7 +137,7 @@
                 });
             }
 
-            document.addEventListener('DOMContentLoaded', function () {
+            function boot() {
                 initDatePickers(document);
                 var observer = new MutationObserver(function (mutations) {
                     mutations.forEach(function (m) {
@@ -114,7 +147,13 @@
                     });
                 });
                 observer.observe(document.body, { childList: true, subtree: true });
-            });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', boot);
+            } else {
+                boot();
+            }
         })();
     </script>
     @stack('scripts')

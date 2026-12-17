@@ -230,23 +230,20 @@
                                     Editar
                                 </button>
 
-                                <form method="POST" action="{{ route('admin.negocios.toggle', $negocio) }}">
+                                <form method="POST" action="{{ route('admin.negocios.toggle', $negocio) }}" class="inline-flex items-center">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit"
-                                            class="btn text-xs !px-3 !py-2 flex items-center gap-1.5 whitespace-nowrap {{ $negocio->activo ? 'bg-amber-50 text-amber-700 border-amber-300 hover:bg-amber-100' : 'btn-success' }}"
-                                            title="{{ $negocio->activo ? 'Desactivar negocio' : 'Activar negocio' }}">
-                                        @if($negocio->activo)
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
-                                            </svg>
-                                            Desactivar
-                                        @else
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                            </svg>
-                                            Activar
-                                        @endif
+                                            role="switch"
+                                            aria-checked="{{ $negocio->activo ? 'true' : 'false' }}"
+                                            title="{{ $negocio->activo ? 'Desactivar negocio' : 'Activar negocio' }}"
+                                            class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white/80 hover:bg-cream-50 transition-colors cursor-pointer">
+                                        <span class="relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors duration-200 {{ $negocio->activo ? 'bg-emerald-500' : 'bg-gray-300' }}">
+                                            <span class="inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition-transform duration-200 {{ $negocio->activo ? 'translate-x-4' : 'translate-x-1' }}"></span>
+                                        </span>
+                                        <span class="text-xs font-semibold {{ $negocio->activo ? 'text-emerald-700' : 'text-gray-500' }}">
+                                            {{ $negocio->activo ? 'Activo' : 'Inactivo' }}
+                                        </span>
                                     </button>
                                 </form>
 
