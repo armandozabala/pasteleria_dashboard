@@ -226,30 +226,64 @@
         {{-- Ventas por mes --}}
         <div class="card">
             <div class="card-header flex items-center justify-between">
-                <h3 class="font-semibold text-pastry-dark flex items-center gap-2">
-                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-                    </svg>
-                    Tendencia de Ventas
-                </h3>
+                <div>
+                    <h3 class="font-semibold text-pastry-dark flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                        Tendencia de Ventas
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Evolución de ingresos en el período seleccionado</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700">
+                    Ingresos ($)
+                </span>
             </div>
             <div class="card-body">
-                <canvas id="ventasChart" height="250"></canvas>
+                <div class="relative h-64">
+                    <canvas id="ventasChart"></canvas>
+                    <div id="ventasChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center text-gray-400">
+                        <div class="w-12 h-12 rounded-full bg-brand-50 flex items-center justify-center mb-2">
+                            <svg class="w-6 h-6 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500">Sin ventas en este período</p>
+                        <p class="text-xs text-gray-400 mt-0.5">Los ingresos aparecerán aquí al registrar ventas</p>
+                    </div>
+                </div>
             </div>
         </div>
         
         {{-- Ventas por día de la semana --}}
         <div class="card">
             <div class="card-header flex items-center justify-between">
-                <h3 class="font-semibold text-pastry-dark flex items-center gap-2">
-                    <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    Ventas por Día
-                </h3>
+                <div>
+                    <h3 class="font-semibold text-pastry-dark flex items-center gap-2">
+                        <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        Ventas por Día
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Distribución de pedidos por día de la semana</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cream-200 text-pastry-dark">
+                    Cantidad
+                </span>
             </div>
             <div class="card-body">
-                <canvas id="ventasDiaChart" height="250"></canvas>
+                <div class="relative h-64">
+                    <canvas id="ventasDiaChart"></canvas>
+                    <div id="ventasDiaChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center text-gray-400">
+                        <div class="w-12 h-12 rounded-full bg-brand-50 flex items-center justify-center mb-2">
+                            <svg class="w-6 h-6 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500">Sin pedidos registrados</p>
+                        <p class="text-xs text-gray-400 mt-0.5">Aquí verás qué días tienen mayor demanda</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -265,9 +299,16 @@
                     </svg>
                     Presupuestos
                 </h3>
+                <p class="text-xs text-gray-500 mt-0.5">Distribución por estado actual</p>
             </div>
             <div class="card-body">
-                <canvas id="presupuestosChart" height="200"></canvas>
+                <div class="relative h-56">
+                    <canvas id="presupuestosChart"></canvas>
+                    <div id="presupuestosChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center text-gray-400">
+                        <p class="text-sm font-medium text-gray-500">Sin presupuestos</p>
+                        <p class="text-xs text-gray-400 mt-0.5">Crea cotizaciones para ver el resumen</p>
+                    </div>
+                </div>
             </div>
         </div>
         
@@ -328,16 +369,26 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         {{-- Rentabilidad por Receta --}}
         <div class="card">
-            <div class="card-header">
-                <h3 class="font-semibold text-pastry-dark flex items-center gap-2">
-                    <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    Rentabilidad por Receta
-                </h3>
+            <div class="card-header flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-semibold text-pastry-dark flex items-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Rentabilidad por Receta
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Margen de ganancia porcentual</p>
+                </div>
+                <div class="flex items-center gap-2 text-[11px] font-medium">
+                    <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>≥50%</span>
+                    <span class="inline-flex items-center gap-1 text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-400"></span>30-49%</span>
+                    <span class="inline-flex items-center gap-1 text-red-700"><span class="w-2 h-2 rounded-full bg-red-500"></span>&lt;30%</span>
+                </div>
             </div>
             <div class="card-body">
-                <canvas id="rentabilidadChart" height="250"></canvas>
+                <div class="relative h-64">
+                    <canvas id="rentabilidadChart"></canvas>
+                </div>
             </div>
         </div>
         
@@ -406,9 +457,12 @@
                     </svg>
                     Ingredientes Más Usados
                 </h3>
+                <p class="text-xs text-gray-500 mt-0.5">Cantidad de recetas en las que participa cada ingrediente</p>
             </div>
             <div class="card-body">
-                <canvas id="ingredientesChart" height="250"></canvas>
+                <div class="relative h-64">
+                    <canvas id="ingredientesChart"></canvas>
+                </div>
             </div>
         </div>
         
@@ -484,99 +538,152 @@
                 red: '#ef4444',
             };
             
+            // Tipografía y estilo global de Chart.js
+            Chart.defaults.font.family = '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif';
+            Chart.defaults.color = '#6b7280';
+
+            const tooltipStyle = {
+                backgroundColor: '#3b0764',
+                titleColor: '#ffffff',
+                bodyColor: '#f3e8ff',
+                borderColor: '#7c3aed',
+                borderWidth: 1,
+                padding: 12,
+                cornerRadius: 10,
+                displayColors: true,
+                boxPadding: 5,
+            };
+
+            const gridStyle = {
+                color: 'rgba(88, 28, 135, 0.08)',
+                drawBorder: false,
+            };
+
             // Opciones comunes
             const commonOptions = {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        display: false
-                    }
+                    legend: { display: false },
+                    tooltip: tooltipStyle,
                 }
             };
             
-            // 1. Ventas por Mes (Line Chart)
+            // 1. Ventas por Mes (Line Chart con gradiente y estado vacío)
             const ventasData = @json($ventasPorMes);
-            new Chart(document.getElementById('ventasChart'), {
-                type: 'line',
-                data: {
-                    labels: ventasData.map(v => v.mes_label || v.mes),
-                    datasets: [{
-                        label: 'Ingresos',
-                        data: ventasData.map(v => v.total),
-                        borderColor: colors.brand,
-                        backgroundColor: 'rgba(168, 85, 247, 0.1)',
-                        borderWidth: 3,
-                        fill: true,
-                        tension: 0.4,
-                        pointBackgroundColor: colors.brand,
-                        pointBorderColor: '#fff',
-                        pointBorderWidth: 2,
-                        pointRadius: 5,
-                        pointHoverRadius: 7,
-                    }]
-                },
-                options: {
-                    ...commonOptions,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: function(value) {
-                                    return '$' + value.toLocaleString();
-                                }
-                            }
-                        }
+            const hasVentasData = ventasData.length > 0 && ventasData.some(v => Number(v.total) > 0);
+            if (!hasVentasData) {
+                document.getElementById('ventasChart').classList.add('hidden');
+                document.getElementById('ventasChartEmpty').classList.remove('hidden');
+            } else {
+                const vCtx = document.getElementById('ventasChart').getContext('2d');
+                const vGradient = vCtx.createLinearGradient(0, 0, 0, 240);
+                vGradient.addColorStop(0, 'rgba(124, 58, 237, 0.24)');
+                vGradient.addColorStop(1, 'rgba(124, 58, 237, 0.0)');
+
+                new Chart(vCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ventasData.map(v => v.mes_label || v.mes),
+                        datasets: [{
+                            label: 'Ingresos',
+                            data: ventasData.map(v => Number(v.total)),
+                            borderColor: '#7c3aed',
+                            backgroundColor: vGradient,
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.35,
+                            pointBackgroundColor: '#7c3aed',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                        }]
                     },
-                    plugins: {
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return '$' + context.parsed.y.toLocaleString();
+                    options: {
+                        ...commonOptions,
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                border: { display: false },
+                            },
+                            y: {
+                                beginAtZero: true,
+                                border: { display: false },
+                                grid: gridStyle,
+                                ticks: {
+                                    padding: 8,
+                                    callback: value => '$' + Number(value).toLocaleString()
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                ...tooltipStyle,
+                                callbacks: {
+                                    label: ctx => ' Ingresos: $' + Number(ctx.parsed.y).toLocaleString()
                                 }
                             }
                         }
                     }
-                }
-            });
+                });
+            }
             
-            // 2. Ventas por Día de la Semana (Bar Chart)
+            // 2. Ventas por Día de la Semana (Bar Chart limpio con día pico resaltado)
             const ventasDiaData = @json($ventasPorDia);
-            new Chart(document.getElementById('ventasDiaChart'), {
-                type: 'bar',
-                data: {
-                    labels: ventasDiaData.map(v => v.dia),
-                    datasets: [{
-                        label: 'Ventas',
-                        data: ventasDiaData.map(v => v.cantidad),
-                        backgroundColor: [
-                            'rgba(239, 68, 68, 0.8)',   // Dom - Rojo
-                            'rgba(168, 85, 247, 0.8)', // Lun - Violeta
-                            'rgba(217, 70, 239, 0.8)', // Mar - Fucsia
-                            'rgba(14, 165, 233, 0.8)', // Mie - Celeste
-                            'rgba(34, 197, 94, 0.8)',  // Jue - Verde
-                            'rgba(251, 191, 36, 0.8)', // Vie - Amarillo
-                            'rgba(249, 115, 22, 0.8)', // Sab - Naranja
-                        ],
-                        borderRadius: 8,
-                        borderSkipped: false,
-                    }]
-                },
-                options: {
-                    ...commonOptions,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                stepSize: 1
+            const maxDia = Math.max(...ventasDiaData.map(v => Number(v.cantidad) || 0), 0);
+            if (maxDia === 0) {
+                document.getElementById('ventasDiaChart').classList.add('hidden');
+                document.getElementById('ventasDiaChartEmpty').classList.remove('hidden');
+            } else {
+                new Chart(document.getElementById('ventasDiaChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ventasDiaData.map(v => (v.dia || '').substring(0, 3)),
+                        datasets: [{
+                            label: 'Pedidos',
+                            data: ventasDiaData.map(v => Number(v.cantidad)),
+                            backgroundColor: ventasDiaData.map(v =>
+                                Number(v.cantidad) === maxDia ? '#7c3aed' : 'rgba(168, 85, 247, 0.35)'
+                            ),
+                            hoverBackgroundColor: '#6d28d9',
+                            borderRadius: { topLeft: 8, topRight: 8 },
+                            borderSkipped: 'bottom',
+                            maxBarThickness: 38,
+                        }]
+                    },
+                    options: {
+                        ...commonOptions,
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                border: { display: false },
+                            },
+                            y: {
+                                beginAtZero: true,
+                                border: { display: false },
+                                grid: gridStyle,
+                                ticks: { stepSize: 1, precision: 0, padding: 8 }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                ...tooltipStyle,
+                                callbacks: {
+                                    title: items => ventasDiaData[items[0].dataIndex]?.dia || items[0].label,
+                                    label: ctx => ` ${ctx.parsed.y} ${ctx.parsed.y === 1 ? 'venta' : 'ventas'}`
+                                }
                             }
                         }
                     }
-                }
-            });
+                });
+            }
             
-            // 3. Presupuestos por Estado (Doughnut Chart)
+            // 3. Presupuestos por Estado (Doughnut Chart con total en el centro)
             const presData = @json($presupuestosPorEstado);
+            const presTotal = Object.values(presData).reduce((a, b) => a + Number(b), 0);
             const presLabels = {
                 'pendiente': 'Pendiente',
                 'aprobado': 'Aprobado',
@@ -584,56 +691,94 @@
                 'convertido': 'Convertido'
             };
             const presColors = {
-                'pendiente': colors.amber,
-                'aprobado': colors.green,
-                'rechazado': colors.red,
-                'convertido': colors.sky
+                'pendiente': '#f59e0b',
+                'aprobado': '#10b981',
+                'rechazado': '#ef4444',
+                'convertido': '#0ea5e9'
             };
-            new Chart(document.getElementById('presupuestosChart'), {
-                type: 'doughnut',
-                data: {
-                    labels: Object.keys(presData).map(k => presLabels[k] || k),
-                    datasets: [{
-                        data: Object.values(presData),
-                        backgroundColor: Object.keys(presData).map(k => presColors[k] || '#6b7280'),
-                        borderWidth: 0,
-                        hoverOffset: 10
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '65%',
-                    plugins: {
-                        legend: {
-                            display: true,
-                            position: 'bottom',
-                            labels: {
-                                padding: 15,
-                                usePointStyle: true,
-                                pointStyle: 'circle'
+            if (presTotal === 0) {
+                document.getElementById('presupuestosChart').classList.add('hidden');
+                document.getElementById('presupuestosChartEmpty').classList.remove('hidden');
+            } else {
+                const centerTextPlugin = {
+                    id: 'centerText',
+                    afterDraw(chart) {
+                        const { ctx, chartArea: { left, right, top, bottom } } = chart;
+                        const cx = (left + right) / 2;
+                        const cy = (top + bottom) / 2;
+                        ctx.save();
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.font = '700 24px "Quicksand", sans-serif';
+                        ctx.fillStyle = '#581c87';
+                        ctx.fillText(String(presTotal), cx, cy - 8);
+                        ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+                        ctx.fillStyle = '#6b7280';
+                        ctx.fillText('Total', cx, cy + 12);
+                        ctx.restore();
+                    }
+                };
+
+                new Chart(document.getElementById('presupuestosChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(presData).map(k => presLabels[k] || k),
+                        datasets: [{
+                            data: Object.values(presData),
+                            backgroundColor: Object.keys(presData).map(k => presColors[k] || '#6b7280'),
+                            borderWidth: 2,
+                            borderColor: '#ffffff',
+                            hoverOffset: 6
+                        }]
+                    },
+                    plugins: [centerTextPlugin],
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'bottom',
+                                labels: {
+                                    padding: 14,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle',
+                                    font: { size: 12 }
+                                }
+                            },
+                            tooltip: {
+                                ...tooltipStyle,
+                                callbacks: {
+                                    label: ctx => {
+                                        const val = Number(ctx.parsed);
+                                        const pct = Math.round((val / presTotal) * 100);
+                                        return ` ${ctx.label}: ${val} (${pct}%)`;
+                                    }
+                                }
                             }
                         }
                     }
-                }
-            });
+                });
+            }
             
             // 4. Rentabilidad por Receta (Horizontal Bar)
             const rentabilidadData = @json($rentabilidadRecetas);
             new Chart(document.getElementById('rentabilidadChart'), {
                 type: 'bar',
                 data: {
-                    labels: rentabilidadData.map(r => r.nombre.substring(0, 20) + (r.nombre.length > 20 ? '...' : '')),
+                    labels: rentabilidadData.map(r => r.nombre.substring(0, 22) + (r.nombre.length > 22 ? '…' : '')),
                     datasets: [{
                         label: 'Margen %',
                         data: rentabilidadData.map(r => r.margen_ganancia),
                         backgroundColor: rentabilidadData.map(r => {
-                            if (r.margen_ganancia >= 50) return 'rgba(34, 197, 94, 0.8)';
-                            if (r.margen_ganancia >= 30) return 'rgba(251, 191, 36, 0.8)';
-                            return 'rgba(239, 68, 68, 0.8)';
+                            if (r.margen_ganancia >= 50) return 'rgba(16, 185, 129, 0.85)';
+                            if (r.margen_ganancia >= 30) return 'rgba(245, 158, 11, 0.85)';
+                            return 'rgba(239, 68, 68, 0.85)';
                         }),
                         borderRadius: 6,
                         borderSkipped: false,
+                        maxBarThickness: 22,
                     }]
                 },
                 options: {
@@ -643,22 +788,29 @@
                         x: {
                             beginAtZero: true,
                             max: 100,
+                            border: { display: false },
+                            grid: gridStyle,
                             ticks: {
-                                callback: function(value) {
-                                    return value + '%';
-                                }
+                                callback: value => value + '%'
                             }
+                        },
+                        y: {
+                            grid: { display: false },
+                            border: { display: false },
                         }
                     },
                     plugins: {
+                        legend: { display: false },
                         tooltip: {
+                            ...tooltipStyle,
                             callbacks: {
-                                label: function(context) {
+                                title: items => rentabilidadData[items[0].dataIndex]?.nombre || items[0].label,
+                                label: context => {
                                     const receta = rentabilidadData[context.dataIndex];
                                     return [
-                                        `Margen: ${context.parsed.x.toFixed(1)}%`,
-                                        `Ganancia: $${receta.ganancia.toFixed(2)}`,
-                                        `Precio: $${receta.precio_venta.toFixed(2)}`
+                                        ` Margen: ${Number(context.parsed.x).toFixed(1)}%`,
+                                        ` Ganancia: $${Number(receta.ganancia).toLocaleString()}`,
+                                        ` Precio venta: $${Number(receta.precio_venta).toLocaleString()}`
                                     ];
                                 }
                             }
@@ -667,18 +819,20 @@
                 }
             });
             
-            // 5. Ingredientes más usados (Bar Chart)
+            // 5. Ingredientes más usados (Horizontal Bar)
             const ingredientesData = @json($topIngredientes);
             new Chart(document.getElementById('ingredientesChart'), {
                 type: 'bar',
                 data: {
-                    labels: ingredientesData.map(i => i.nombre.substring(0, 15) + (i.nombre.length > 15 ? '...' : '')),
+                    labels: ingredientesData.map(i => i.nombre.substring(0, 20) + (i.nombre.length > 20 ? '…' : '')),
                     datasets: [{
                         label: 'En recetas',
                         data: ingredientesData.map(i => i.en_recetas),
-                        backgroundColor: 'rgba(249, 115, 22, 0.8)',
+                        backgroundColor: 'rgba(124, 58, 237, 0.78)',
+                        hoverBackgroundColor: '#6d28d9',
                         borderRadius: 6,
                         borderSkipped: false,
+                        maxBarThickness: 22,
                     }]
                 },
                 options: {
@@ -687,8 +841,22 @@
                     scales: {
                         x: {
                             beginAtZero: true,
-                            ticks: {
-                                stepSize: 1
+                            border: { display: false },
+                            grid: gridStyle,
+                            ticks: { stepSize: 1, precision: 0 }
+                        },
+                        y: {
+                            grid: { display: false },
+                            border: { display: false },
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            ...tooltipStyle,
+                            callbacks: {
+                                title: items => ingredientesData[items[0].dataIndex]?.nombre || items[0].label,
+                                label: ctx => ` Usado en ${ctx.parsed.x} ${ctx.parsed.x === 1 ? 'receta' : 'recetas'}`
                             }
                         }
                     }
