@@ -16,3 +16,4 @@ yarn-error.log
 .superpowers/
 .DS_Store
 **/.DS_Store
+database/sync/
