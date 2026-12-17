@@ -123,6 +123,9 @@ Route::middleware('auth')->group(function () {
         Route::patch('/usuarios/{usuario}/toggle', [AdminController::class, 'toggleEstado'])->name('usuarios.toggle');
         Route::delete('/usuarios/{usuario}', [AdminController::class, 'eliminarUsuario'])->name('usuarios.destroy');
         Route::get('/negocios', [AdminController::class, 'negocios'])->name('negocios');
+        Route::put('/negocios/{usuario}', [AdminController::class, 'updateNegocio'])->name('negocios.update');
+        Route::patch('/negocios/{usuario}/toggle', [AdminController::class, 'toggleNegocio'])->name('negocios.toggle');
+        Route::delete('/negocios/{usuario}', [AdminController::class, 'destroyNegocio'])->name('negocios.destroy');
         Route::post('/negocios/{usuario}/impersonar', [AdminController::class, 'impersonar'])->name('negocios.impersonar');
         Route::post('/negocios/desimpersonar', [AdminController::class, 'desimpersonar'])->name('negocios.desimpersonar');
     });

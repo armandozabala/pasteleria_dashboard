@@ -94,10 +94,68 @@ class AdminController extends Controller
     {
         $negocios = User::whereIn('rol', ['admin', 'usuario'])
             ->withCount(['recetas', 'ventas', 'clientes'])
+            ->orderByDesc('activo')
             ->orderByDesc('ultimo_acceso')
             ->get();
 
         return view('admin.negocios.index', compact('negocios'));
+    }
+
+    public function updateNegocio(Request $request, User $usuario)
+    {
+        if ($usuario->rol === 'root') {
+            return back()->with('error', 'No se puede modificar un usuario root');
+        }
+
+        $validated = $request->validate([
+            'empresa_nombre'    => 'nullable|string|max:255',
+            'nombre'            => 'required|string|max:255',
+            'email'             => 'required|email|max:255|unique:users,email,' . $usuario->id,
+            'empresa_telefono'  => 'nullable|string|max:50',
+            'empresa_direccion' => 'nullable|string|max:255',
+            'activo'            => 'nullable|boolean',
+        ]);
+
+        $usuario->update([
+            'empresa_nombre'    => $validated['empresa_nombre'] ?? null,
+            'nombre'            => $validated['nombre'],
+            'email'             => $validated['email'],
+            'empresa_telefono'  => $validated['empresa_telefono'] ?? null,
+            'empresa_direccion' => $validated['empresa_direccion'] ?? null,
+            'activo'            => $request->boolean('activo'),
+        ]);
+
+        $etiqueta = $usuario->empresa_nombre ?: $usuario->nombre;
+        return redirect()->route('admin.negocios')
+            ->with('success', "Negocio '{$etiqueta}' actualizado correctamente");
+    }
+
+    public function toggleNegocio(User $usuario)
+    {
+        if ($usuario->rol === 'root') {
+            return back()->with('error', 'No se puede desactivar un usuario root');
+        }
+
+        $usuario->activo = !$usuario->activo;
+        $usuario->save();
+
+        $etiqueta = $usuario->empresa_nombre ?: $usuario->nombre;
+        $estado = $usuario->activo ? 'activado' : 'desactivado';
+        return redirect()->route('admin.negocios')
+            ->with('success', "Negocio '{$etiqueta}' {$estado} correctamente");
+    }
+
+    public function destroyNegocio(User $usuario)
+    {
+        if ($usuario->rol === 'root' || $usuario->id === auth()->id()) {
+            return back()->with('error', 'No se puede eliminar este usuario');
+        }
+
+        $etiqueta = $usuario->empresa_nombre ?: $usuario->nombre;
+        $usuario->delete();
+
+        return redirect()->route('admin.negocios')
+            ->with('success', "Negocio '{$etiqueta}' eliminado correctamente");
     }
 
     public function impersonar(User $usuario)
