@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="{{ asset('vendor/flatpickr/flatpickr.min.css') }}">
     <link href="{{ mix('css/app.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
@@ -79,15 +79,18 @@
     
     <script src="{{ mix('js/app.js') }}" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    <script src="{{ asset('vendor/flatpickr/flatpickr.min.js') }}"></script>
+    <script src="{{ asset('vendor/flatpickr/es.js') }}"></script>
     <script>
         (function () {
             function initDatePickers(root) {
                 if (typeof flatpickr === 'undefined') return;
                 (root || document).querySelectorAll('input[type="date"]:not([data-fp-init])').forEach(function (el) {
                     el.setAttribute('data-fp-init', '1');
-                    var fp = flatpickr(el, {
+                    var initialVal = el.value || '';
+                    el.setAttribute('type', 'text');
+                    el.value = initialVal;
+                    flatpickr(el, {
                         locale: 'es',
                         dateFormat: 'Y-m-d',
                         altInput: true,
