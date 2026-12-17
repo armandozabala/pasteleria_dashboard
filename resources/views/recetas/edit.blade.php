@@ -660,7 +660,7 @@
                     
                     <div class="space-y-3">
                         <template x-for="(paso, index) in pasos" :key="index">
-                            <div class="flex gap-3 items-start p-2 -mx-2 rounded-xl transition-all duration-150"
+                            <div class="flex gap-3 items-center p-3 rounded-xl bg-white/70 border border-cream-200 transition-all duration-150"
                                  draggable="true"
                                  @dragstart="onPasoDragStart(index, $event)"
                                  @dragover.prevent="onPasoDragOver(index)"
@@ -669,43 +669,46 @@
                                  @dragend="onPasoDragEnd()"
                                  :class="{
                                      'opacity-50 bg-cream-100': draggedPasoIndex === index,
-                                     'ring-2 ring-brand-400 bg-brand-50/50': dragOverPasoIndex === index && draggedPasoIndex !== index
+                                     'ring-2 ring-brand-400 bg-brand-50/50 border-brand-300': dragOverPasoIndex === index && draggedPasoIndex !== index
                                  }">
-                                <div class="flex items-center gap-1.5 mt-2 flex-shrink-0">
-                                    <span class="cursor-grab active:cursor-grabbing text-gray-400 hover:text-brand-600 p-1" title="Arrastrar para reordenar">
+                                <div class="flex items-center gap-1.5 flex-shrink-0">
+                                    <span class="cursor-grab active:cursor-grabbing text-gray-400 hover:text-brand-600 p-1 rounded-lg hover:bg-brand-50 transition-colors" title="Arrastrar para reordenar">
                                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                             <path d="M7 4a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm6 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM7 8.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm6 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM7 13a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm6 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/>
                                         </svg>
                                     </span>
-                                    <div class="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center font-bold" x-text="index + 1"></div>
+                                    <div class="w-7 h-7 bg-brand-600 text-white rounded-full flex items-center justify-center text-xs font-bold shadow-sm" x-text="index + 1"></div>
                                 </div>
-                                <div class="flex-1">
-                                    <textarea x-model="paso.descripcion" rows="2" class="form-input" placeholder="Describe el paso..."></textarea>
+                                <div class="flex-1 min-w-0">
+                                    <textarea x-model="paso.descripcion" rows="2" class="form-input !py-2 text-sm leading-snug resize-none" placeholder="Describe el paso..."></textarea>
                                 </div>
-                                <div class="w-20">
-                                    <input type="number" x-model="paso.tiempo_estimado" class="form-input" placeholder="Min">
-                                </div>
-                                <div class="flex flex-col gap-0.5 mt-1 flex-shrink-0">
-                                    <button type="button" @click="movePaso(index, index - 1)" :disabled="index === 0"
-                                            class="p-1 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                                            title="Subir paso">
+                                <div class="flex items-center gap-1.5 flex-shrink-0">
+                                    <div class="relative w-20">
+                                        <input type="number" x-model="paso.tiempo_estimado" min="0" class="form-input !py-1.5 !pr-8 text-sm text-center" placeholder="0">
+                                        <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-medium text-gray-400 pointer-events-none">min</span>
+                                    </div>
+                                    <div class="flex flex-col border border-cream-200 rounded-lg bg-cream-50/70 overflow-hidden">
+                                        <button type="button" @click="movePaso(index, index - 1)" :disabled="index === 0"
+                                                class="px-1.5 py-0.5 text-gray-500 hover:text-brand-600 hover:bg-brand-50 disabled:opacity-25 disabled:pointer-events-none transition-colors"
+                                                title="Subir paso">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7"/>
+                                            </svg>
+                                        </button>
+                                        <button type="button" @click="movePaso(index, index + 1)" :disabled="index === pasos.length - 1"
+                                                class="px-1.5 py-0.5 text-gray-500 hover:text-brand-600 hover:bg-brand-50 border-t border-cream-200 disabled:opacity-25 disabled:pointer-events-none transition-colors"
+                                                title="Bajar paso">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <button type="button" @click="pasos.splice(index, 1)" class="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Eliminar paso">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                         </svg>
                                     </button>
-                                    <button type="button" @click="movePaso(index, index + 1)" :disabled="index === pasos.length - 1"
-                                            class="p-1 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                                            title="Bajar paso">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                                        </svg>
-                                    </button>
                                 </div>
-                                <button type="button" @click="pasos.splice(index, 1)" class="p-2 text-red-500 hover:bg-red-100 rounded-lg mt-2" title="Eliminar paso">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                    </svg>
-                                </button>
                             </div>
                         </template>
                     </div>
